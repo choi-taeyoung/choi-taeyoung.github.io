@@ -3,7 +3,7 @@
 - **Live Portfolio**: [https://choi-taeyoung.github.io](https://choi-taeyoung.github.io)
 - **Contact**: `codetree2@gmail.com`
 
-정산·회계·공공 표준연계 등 업무 규칙이 복잡한 B2B SaaS와 관계형 데이터 시각화를 개발하는 7년차 백엔드·풀스택 엔지니어 최태영의 포트폴리오 사이트입니다.
+정산·회계·공공 표준연계 등 업무 규칙이 복잡한 B2B SaaS와 관계형 데이터 시각화를 개발하는 6년차 백엔드·풀스택 엔지니어 최태영의 포트폴리오 사이트입니다.
 
 ## 수록 프로젝트 및 문서
 
