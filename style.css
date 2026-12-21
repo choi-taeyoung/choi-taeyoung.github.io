@@ -748,7 +748,8 @@ svg{
   box-shadow: var(--shadow-card);
 }
 
-.project-figure img{
+.project-figure img,
+.project-figure-link img{
   display: block;
   width: 100%;
   height: auto;
@@ -894,6 +895,18 @@ svg{
   display: block;
   width: 100%;
   height: auto;
+}
+
+.showcase-slide .project-figure-link{
+  background-color: #FFFFFF;
+}
+
+.showcase-slide img{
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 325px;
+  object-fit: contain;
 }
 
 .showcase-slide figcaption{
