@@ -689,10 +689,10 @@ const totalCopay = copayItems.reduce(
   new BigNumber(0),
 );</code></pre>
 
-          <h4 class="cs-h4">2. 왜 <code>NestJS</code>를 도입했고, 580여 개 DB 프로시저 단일 파일을 왜 <code>Prisma + Kysely</code>로 바꿨는가</h4>
+          <h4 class="cs-h4">2. 프로시저 매핑 명세·단일 루틴 파일로 먼저 관리한 뒤 <code>NestJS · Prisma · Kysely</code>로 바꾼 과정</h4>
           <ul class="cs-list">
-            <li><strong>DB부터 <code>React·RN·Next</code> 호출 코드까지 타입 일치</strong>: 기존 PHP 확장안과 가벼운 <code>Express</code>도 검토했으나, PHP를 유지하면 프론트(<code>React·RN·Next</code>)와 언어가 나뉘어 응답 스펙 불일치가 계속됐고 <code>Express</code>는 작업자마다 권한·예외 구조가 갈라졌습니다. 복잡한 도메인의 계층을 통일하고 <code>Prisma → NestJS DTO → Nestia 프론트 SDK</code>까지 컴파일 단계에서 타입 불일치를 잡기 위해 <strong>NestJS</strong>를 도입했습니다.</li>
-            <li><strong>DB 프로시저 580여 개 → 2.8만 줄 단일 파일 추출의 한계 → <code>Prisma + Kysely</code> 병행</strong>: 초기에는 <code>Prisma Migrate</code>가 관리하지 못하는 DB 프로시저·함수 583개를 단일 파일(<code>create-if-not-exists-routines.ts</code>, 약 2.8만 줄)로 뽑아 실서버 <code>mysqldump</code>와 정규식 비교로 관리했습니다. 하지만 거대한 SQL 문자열 파일 하나를 여러 개발자가 건드리다 보니 충돌이 잦았고, 컬럼 변경 시 컴파일 검증이 안 되며 모호한 숫자 반환값(<code>rtn_code: -1~-20</code>)에만 의존해야 했습니다. 이를 해결하기 위해 일반 CRUD·스키마는 <code>Prisma</code>로 관리하되, 프로시저가 맡던 복잡한 다중 조인·집계 쿼리는 <strong><code>.prisma</code> 스키마에서 DB 타입을 자동 생성해 쓰는 타입 안전 SQL 빌더 <code>Kysely</code></strong>로 도메인별 코드로 쪼개어 이관했습니다.</li>
+            <li><strong>1단계 · 두 가지 프로시저 관리 파일로 먼저 영향 범위와 이력 통제</strong>: 기존 PHP 서버는 REST 주소가 아니라 5자리 호출 코드(예: <code>C0127 · F0001 · H0023</code>)를 받아 설정 파일에서 경로를 찾고 DB 스토어드 프로시저(524개)·함수(59개)를 호출하는 구조라 코드만 봐서는 연결 관계를 찾기 어려웠습니다. 그래서 <strong>① <code>화면 위치 ↔ 5자리 호출 코드 ↔ 프로시저명(sp_...) ↔ 입출력 JSON·반환 코드</code>와 수정 이력을 정리한 프로시저 관리 문서</strong>를 만들어 수정할 때마다 먼저 열어 확인했고, <strong>② 버전 관리 밖 583개 루틴 본문을 단일 코드 파일(<code>create-if-not-exists-routines.ts</code>, 약 2.8만 줄)</strong>로 추출해 실서버 <code>mysqldump</code>와 정규식 비교(Diff) 후 반영했습니다.</li>
+            <li><strong>2단계 · 관리 파일 운영의 한계를 겪고 <code>NestJS + Prisma + Kysely</code>로 전환</strong>: 관리 파일 덕분에 실서버 임의 수정 사고는 막았지만, 기능 하나를 고칠 때마다 매핑 명세 파일과 2.8만 줄짜리 SQL 문자열 파일을 함께 뒤져야 했고 동시 수정 충돌과 컬럼 오타 미검증, 모호한 정수 반환값(<code>rtn_code: -1~-20</code>) 의존 한계가 남았습니다. 이를 해결하기 위해 <code>/api/v2</code>로 <strong>NestJS</strong>를 도입하면서 일반 스키마·CRUD는 <code>Prisma</code>로, 기존 프로시저가 맡던 복잡한 다중 조인·집계는 <strong><code>.prisma</code> 스키마에서 DB 타입을 자동 생성해 쓰는 <code>Kysely</code></strong>로 쪼개 옮겼고, 수기 매핑 명세표는 <code>Nestia</code> 자동 생성 타입 SDK(<code>@bodumcare/api-sdk</code>)와 Swagger가 대신하게 바꿨습니다.</li>
           </ul>
         `,
       },
