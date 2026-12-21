@@ -127,7 +127,7 @@ const CASE_STUDIES = {
     kicker: "자체 서비스 개발 · 1인 기획 · 데이터 모델링 · 풀스택 구축 및 예비창업패키지 발표 심사 (2025.12 ~ 진행 중)",
     title: "Papyrus — 사건·국가·인물을 시간과 관계로 엮은 아카이브",
     summary:
-      "위키나 뉴스 기사에서 문서 한 장짜리 줄글로 끊겨 있는 과거 역사부터 현대 정치·외교·경제·기술 이슈까지의 사건·국가·인물·조직(정당·군부대)을 기간과 역할이 있는 관계형 테이블과 외래키(ID)로 묶어, 시대별 정세 지도·3D 지구본, 가계도·촌수, 2D·3D 인과 흐름도를 화면 이동 없이 넘나들며 탐색하는 서비스입니다. 정형 ID 연결 구조의 데이터 입력 병목과 오연결 위험을 줄이기 위해 Java·Spring Boot·JPA 서버 검증 기반의 입력 보조 AI를 구축했으며, 예비창업패키지 사업계획서 작성·발표 심사를 거치며 사용자 탐색 동선까지 점검했습니다.",
+      "위키나 뉴스 기사에서 문서 한 장짜리 줄글로 끊겨 있는 과거 역사부터 현대 정치·외교·경제·기술 이슈까지의 사건·국가·인물·조직(정당·군부대)을 기간과 역할이 있는 관계형 테이블과 외래키(ID)로 묶어, 시대별 정세 지도·3D 지구본, 가계도·촌수, 2D·3D 인과 흐름도를 화면 이동 없이 넘나들며 탐색하는 서비스입니다. 새 사건을 등록할 때마다 기존 국가·인물·사건 수십 건을 일일이 찾아 연결해야 하는 번거로움과 오연결을 줄이기 위해 원문에서 초안을 뽑되 실제 DB 연결은 서버 코드가 검증하는 입력 보조 AI를 함께 만들었고, 예비창업패키지 사업계획서 작성·발표 심사를 거치며 사용자 탐색 동선까지 점검했습니다.",
     links: [],
     tabs: [
       {
@@ -396,7 +396,7 @@ public static boolean isNearSpelling(String left, String right, int minLen) {
       {
         id: "ai-schema-ops",
         badge: "07",
-        label: "빈 칸 보강·진영 편성·전환기",
+        label: "빈 칸 채우기·부대 분리·한도 우회",
         title: "빈 칸 채우기·진영 편성·3탭 요약을 운영하며 프롬프트 대신 스키마와 테이블을 고친 기록",
         meta: "AiEventGapFillService.java · MilitaryUnitMatcher.java · GeminiClientService.java",
         html: `
@@ -451,7 +451,7 @@ public static boolean isNearSpelling(String left, String right, int minLen) {
             </figure>
           </div>
 
-          <h4 class="cs-h4">커넥션 점유 분리(<code>@Transactional</code> 외부 호출)와 에러 원인별 모델 전환기 (<code>GeminiClientService</code>)</h4>
+          <h4 class="cs-h4">DB 커넥션 점유 분리(<code>@Transactional</code> 밖 호출)와 한도 초과 시 대체 모델 자동 우회 (<code>GeminiClientService</code>)</h4>
           <p class="cs-p">
             외부 Gemini HTTP 호출은 응답까지 10~25초가 걸릴 수 있어, <code>@Transactional</code> 안에서 호출하면 대기 시간 내내 <code>HikariCP</code> DB 커넥션을 붙잡아 풀이 고갈됩니다. 후보·현재 상태 조회는 짧은 읽기 트랜잭션으로 먼저 끝내 커넥션을 반납하고, 외부 LLM 호출과 검증은 무트랜잭션 상태에서 타임아웃을 걸어 처리한 뒤 사용자가 저장을 확정할 때만 짧은 쓰기 트랜잭션을 열도록 분리했습니다. 또한 <strong>일일 한도 소진(<code>PerDay 429</code>)은 60분 제외</strong>, <strong>분당 혼잡(<code>429/503</code>)은 90초 제외</strong>, <strong>절단 응답(<code>422</code>)은 5분 제외</strong>로 쿨다운을 나누고 모든 모델이 막히면 규칙 기반 초안으로 폴백합니다.
           </p>
@@ -645,7 +645,7 @@ const totalCopay = copayItems.reduce(
             </figure>
           </div>
 
-          <h4 class="cs-h4">2. PKI 단일 컨테이너 과금 격리와 3개 물리 DB 개발 환경 컨테이너화</h4>
+          <h4 class="cs-h4">2. 공동인증 모듈 단일 컨테이너 분리(추가 과금 방지)와 3개 물리 DB 개발 환경 컨테이너화</h4>
           <ul class="cs-list">
             <li><strong><code>WAS 수 × 도메인 수</code> 라이선스 리스크 해소</strong>: 양대 공동인증 벤더(KICA·CrossCert) 사전 검증에서 NestJS API 파드를 2~6개로 오토스케일링하면 라이선스 비용이 비례 증가하는 과금 구조를 확인했습니다. 리눅스 C 모듈(<code>libUSToolkit.so</code>)을 <strong>단일 <code>crosscert(:9090)</code> 컨테이너 1대에 격리</strong>하고 내부 REST로만 호출해 추가 과금과 Node 파드의 네이티브 의존성을 동시에 없앴습니다.</li>
             <li><strong>온보딩 이틀 → 당일 착수</strong>: 운영·감사로그·인지재활 3개 물리 MariaDB 스키마 자동 시딩과 전환 과도기 호환 서버까지 Docker Compose 하나로 묶어, 수동 설정에 이틀씩 걸리던 신규 개발 환경 구성을 당일 착수로 표준화했습니다.</li>
@@ -920,7 +920,7 @@ stage('3. BuildKit & Push')  { sh 'docker buildx build --secret id=verdaccio_tok
           <h4 class="cs-h4">1. 쿠스 (Coos · 엠게임 · <code>2023.04 ~ 2024.04</code>)</h4>
           <ul class="cs-list">
             <li><strong>세계관·캐릭터 문맥 관리와 외부 LLM 연동</strong>: 작가가 설정한 작품 세계관·등장인물 설정 데이터를 관리하고, 외부 LLM API와 연동해 소설 이어쓰기 보조 및 캐릭터 대화 응답을 내려주는 백엔드 API를 개발했습니다.</li>
-            <li><strong>파피루스 AI 설계의 밑거름</strong>: 이때 외부 모델 응답 지연과 출력 형식 흔들림을 서버 단에서 다뤄본 경험이, 이후 개인 프로젝트(Papyrus)에서 스키마 강제와 원인별 모델 쿨다운 전환기를 직접 설계하는 바탕이 됐습니다.</li>
+            <li><strong>파피루스 AI 설계의 밑거름</strong>: 이때 외부 모델 응답 지연과 출력 형식 흔들림을 서버 단에서 다뤄본 경험이, 이후 개인 프로젝트(Papyrus)에서 응답 형식을 고정하고 한도 초과·장애 원인에 따라 대체 모델로 자동 우회하는 로직을 직접 짜는 바탕이 됐습니다.</li>
           </ul>
 
           <h4 class="cs-h4">2. 핑고 (㈜핑고 개발팀 팀장 · <code>2026.05 ~ 2026.07</code> · 회사 폐업)</h4>
