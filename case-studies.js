@@ -88,7 +88,7 @@ const BODUMCARE_ARCH_SVG = `
     <text x="288" y="94" font-size="9.4" fill="#334155">· 공단 서식 4종 양방향 연동 · BigNumber 수가 정산</text>
     <text x="288" y="110" font-size="9.4" fill="#334155">· 앱별 독립 JWT · W4C 표준연계 · 바로빌 입출금 연동</text>
     <text x="288" y="129" font-size="9.7" font-weight="700" fill="#0F172A">단일 PKI 컨테이너 (:9090 · 서버 증설 추가 과금 방지)</text>
-    <text x="288" y="147" font-size="9.2" fill="#64748B">초기 구형 구간은 /api/v2 경로 분기로 중단 없이 단계 대체</text>
+    <text x="288" y="147" font-size="9.2" fill="#64748B">기존 PHP API와 /api/v2 경로 분기 공존으로 중단 없이 단계 대체</text>
 
     <line x1="566" y1="102" x2="588" y2="102" stroke="#334687" stroke-width="1.7" marker-end="url(#csArchArr)" />
 
@@ -498,7 +498,7 @@ public static boolean isNearSpelling(String left, String right, int minLen) {
     kicker: "실무 프로젝트 · ㈜엠게임 개발팀 대리 (2023.04 ~ 2025.11 · 2년 8개월)",
     title: "보듬케어 — 웹·모바일 장기요양 통합 SaaS 아키텍처와 청구·인프라 설계",
     summary:
-      "주야간보호·방문요양 기관의 송영 출결, 현장 요양·간호 기록, 국민건강보험공단 급여 청구, 보호자 소통 앱, 비로그인 알림톡 명세서·법정 PDF 웹이 하나로 맞물려 돌아가는 TypeScript · NestJS · React/Next.js · Kubernetes 기반 상용 B2B SaaS입니다. 2년 8개월 동안 핵심 백엔드·청구 도메인 개발과 멀티 앱 아키텍처·무중단 배포 체계 구축을 주도했습니다.",
+      "원래 프레임워크 없는 PHP API(DB 프로시저 의존) + React(JS) 단일 웹으로만 운영되던 장기요양 ERP에서 정산 검증 불가·타입 단절·파일 세션 기반 모바일 확장 한계·주간 90분 배포 중단을 해결하기 위해, 일일 센터 운영 중단 없이 NestJS 백엔드를 도입(/api/v2 경로 분기)하고 5개 제품군 웹·모바일 멀티 앱(React · RN · Next.js · Nx)과 Kubernetes 무중단 배포 플랫폼으로 전환·확장한 2년 8개월의 기록입니다.",
     links: [
       { label: "서비스 사이트 (bodumcare.com)", href: "https://www.bodumcare.com" },
     ],
@@ -506,12 +506,12 @@ public static boolean isNearSpelling(String left, String right, int minLen) {
       {
         id: "roadmap",
         badge: "01",
-        label: "멀티 앱 아키텍처와 점진 전환 구조",
-        title: "웹·모바일 멀티 앱 아키텍처 설계와 일일 센터 운영 중단 없는 단계별 전환 구조",
-        meta: "TypeScript · NestJS · React/Next.js/RN · Nx Monorepo · MariaDB 물리 분리 · Kubernetes",
+        label: "PHP+React 한계와 NestJS 점진 전환",
+        title: "왜 기존 PHP + React 구조에 NestJS를 도입했고, 센터 운영 중단 없이 어떻게 전환했나",
+        meta: "기존 PHP + React(JS) → TypeScript · NestJS · React/RN/Next.js · Nx Monorepo · MariaDB 물리 분리 · K8s",
         html: `
           <p class="cs-lead">
-            보듬케어는 센터 직원용 통합 ERP 웹·현장 모바일 앱(<code>staff</code>), 보호자 소통 앱(<code>protector</code>), 비로그인 알림톡 명세서·법정 벡터 PDF 웹(<code>website</code>), 세무·회계 파트너 웹(<code>partner · bas</code>), 그리고 이를 뒷받침하는 <code>NestJS</code> API·배치 서버로 구성된 멀티 앱 플랫폼입니다. 매일 운영되는 센터 출결·돌봄 기록과 월초 공단 청구를 멈추지 않으면서 초기 구형 환경을 현재의 단일 타입 모노레포·K8s 구조로 옮겼습니다.
+            합류 당시 보듬케어는 <strong>프레임워크 없는 <code>PHP</code> API(DB 프로시저 의존) + <code>React(JS)</code> 센터 단일 웹</strong>으로만 운영되고 있었습니다. 백엔드와 프론트 간 응답 타입 불일치, 버전 관리 밖 프로시저에 묻힌 정산 로직의 테스트 불가, 도메인에 묶인 PHP 파일 세션으로 인한 모바일·세무 앱 확장 한계, <code>wkhtmltopdf</code> 출력 장애와 주간 90분 점검 배포가 한꺼번에 발목을 잡았습니다. 매일 센터가 출결·돌봄 기록과 월초 공단 청구에 쓰는 서비스라 멈추고 새로 짤 수 없었기 때문에, <code>/api/v2</code> 경로 분기로 <strong><code>NestJS</code> 서버를 도입</strong>해 기존 <code>PHP + React</code>와 공존시키며 현재의 5개 제품군 모노레포·K8s 구조로 옮겼습니다.
           </p>
 
           ${BODUMCARE_ARCH_SVG}
@@ -535,20 +535,20 @@ public static boolean isNearSpelling(String left, String right, int minLen) {
             <thead>
               <tr>
                 <th>아키텍처 계층</th>
-                <th>현재 플랫폼 구성 및 설계 의도</th>
-                <th>운영 중단 없이 대체한 초기 한계</th>
+                <th><code>NestJS</code> 도입 후 현재 플랫폼 구성</th>
+                <th>기존 <code>PHP + React</code> 구조에서 해결한 한계</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>1. 백엔드 · 인증 · 정산 서버</strong></td>
                 <td><code>NestJS(api · biz-api)</code> + <code>Prisma·Kysely</code> 기반 도메인 서버, 앱별 독립 JWT 분리, 공단 서식 4종 연동 및 고시 수가 정산</td>
-                <td>파일 세션과 버전 관리 밖 DB 루틴에 묶여 있던 구형 엔드포인트를 <code>/api/v2/*</code> 경로 분기로 하나씩 무중단 대체</td>
+                <td>PHP 파일 세션과 버전 관리 밖 DB 프로시저에 묶여 있던 기존 <code>PHP</code> API를 <code>/api/v2/*</code> 경로 분기로 중단 없이 단계 대체</td>
               </tr>
               <tr>
                 <td><strong>2. 멀티 클라이언트 &amp; 타입 SDK</strong></td>
-                <td><code>Nx 20</code> 단일 모노레포에서 <code>@bodumcare/api-sdk(Nestia)</code>로 서버 DTO와 웹·모바일 앱 타입을 자동 일치시키고 외주사에는 사내 <code>Verdaccio</code>로 읽기 전용 배포</td>
-                <td>8개 개별 저장소 파편화로 반복되던 API 응답 불일치와 개인 PC에 흩어져 있던 장기요양 고시·질의회신 문서를 단일 저장소로 통합</td>
+                <td><code>Nx 20</code> 단일 모노레포에서 <code>@bodumcare/api-sdk(Nestia)</code>로 서버 DTO와 <code>React·RN·Next.js</code> 앱 타입을 자동 일치시키고 외주사에는 사내 <code>Verdaccio</code>로 읽기 전용 배포</td>
+                <td><code>PHP ↔ React(JS)</code> 언어 분리와 개별 저장소 파편화로 반복되던 API 응답 타입 불일치, 개인 PC에 흩어진 고시·기획 문서를 단일 저장소로 통합</td>
               </tr>
               <tr>
                 <td><strong>3. 물리 DB 분리 &amp; PKI 컨테이너</strong></td>
@@ -605,9 +605,9 @@ const totalCopay = copayItems.reduce(
   new BigNumber(0),
 );</code></pre>
 
-          <h4 class="cs-h4">2. 왜 <code>NestJS</code>를 택했는가, 그리고 전환 과도기 DB 루틴 관리</h4>
+          <h4 class="cs-h4">2. 왜 기존 <code>PHP</code>를 유지하지 않고 <code>NestJS</code>를 도입했는가, 그리고 과도기 DB 루틴 관리</h4>
           <ul class="cs-list">
-            <li><strong>DB부터 프론트 호출 코드까지 타입 일치</strong>: 초기 백엔드 설계 시 가벼운 <code>Express</code>와 기존 코드 호환용 프레임워크도 검토했으나, 회계·청구처럼 규모가 큰 도메인의 디렉터리·권한 구조를 통일하고 <code>Prisma → NestJS DTO → Nestia 프론트 SDK</code>까지 컴파일 단계에서 타입 불일치를 잡기 위해 <strong>NestJS</strong>를 채택했습니다.</li>
+            <li><strong>DB부터 <code>React·RN·Next</code> 호출 코드까지 타입 일치</strong>: 기존 PHP 확장안과 가벼운 <code>Express</code>도 검토했으나, PHP를 유지하면 프론트(<code>React·RN·Next</code>)와 언어가 나뉘어 응답 스펙 불일치가 계속되고 <code>Express</code>는 작업자마다 권한·예외 구조가 갈라졌습니다. 청구·회계처럼 규칙이 복잡한 도메인의 계층을 통일하고 <code>Prisma → NestJS DTO → Nestia 프론트 SDK</code>까지 컴파일 단계에서 타입 불일치를 잡기 위해 <strong>NestJS</strong>를 도입했습니다.</li>
             <li><strong>점진 전환 중 미이관 DB 루틴 사각지대 해소</strong>: 도메인을 단계별로 <code>NestJS</code>로 옮기는 과도기 동안에도 아직 DB에 남아 있던 프로시저·함수(<code>Prisma Migrate</code> 미지원 영역)가 임의 수정되지 않도록, 전수 코드 추출(<code>create-if-not-exists-routines.ts</code>)과 배포 전 실서버 <code>mysqldump</code> 정규식 Diff 검증(<code>updateRoutines:live</code>) 절차를 함께 운영했습니다.</li>
           </ul>
         `,
@@ -716,10 +716,10 @@ stage('3. BuildKit & Push')  { sh 'docker buildx build --secret id=verdaccio_tok
             </figure>
           </div>
 
-          <h4 class="cs-h4">1. 로더 소요 시간 측정으로 잡은 빌드 지연과 7개월간의 타입·린트 정비</h4>
+          <h4 class="cs-h4">1. 기존 <code>React(JS)</code> 웹의 로더 병목 측정과 7개월간의 TypeScript·린트 정비</h4>
           <ul class="cs-list">
-            <li><strong><code>babel-loader</code> 병목 제거</strong>: <code>SpeedMeasurePlugin</code>으로 약 100초가 걸리던 웹 빌드를 측정해 외부 패키지까지 다시 변환하며 약 70초를 쓰던 원인을 확인하고, <code>node_modules</code> 제외·<code>@mui</code> 트리셰이킹·무거운 엑셀 모듈 지연 로딩을 적용했습니다.</li>
-            <li><strong>매 배포마다 정적 분석 에러 추이 기록</strong>: 모호한 네이밍(<code>Info·Data·Record</code>)과 원본 배열 변이를 막는 커스텀 린트 규칙을 넣고, 7개월 동안 배포마다 에러 건수를 기록하며 누적된 타입·린트 에러를 꾸준히 줄였습니다.</li>
+            <li><strong><code>babel-loader</code> 병목 제거</strong>: 기존 <code>React(Webpack)</code> 웹이 빌드에 약 100초씩 걸리던 원인을 <code>SpeedMeasurePlugin</code>으로 측정해 외부 패키지까지 다시 변환하며 약 70초를 쓰던 병목을 확인하고, <code>node_modules</code> 제외·<code>@mui</code> 트리셰이킹·무거운 엑셀 모듈 지연 로딩을 적용했습니다.</li>
+            <li><strong>매 배포마다 정적 분석 에러 추이 기록</strong>: 초기 JS 기반 <code>React</code> 코드에 <code>NestJS</code> 도입과 맞춰 TypeScript 및 커스텀 린트 규칙(모호한 <code>Info·Data·Record</code> 금지·원본 배열 변이 차단)을 걸고, 7개월 동안 매 배포마다 에러 건수를 기록하며 누적된 타입·린트 에러(약 1,700건)를 꾸준히 줄였습니다.</li>
           </ul>
 
           <figure class="cs-fig">
@@ -731,7 +731,7 @@ stage('3. BuildKit & Push')  { sh 'docker buildx build --secret id=verdaccio_tok
 
           <h4 class="cs-h4">2. <code>wkhtmltopdf</code> 좀비 프로세스 제거와 어르신·종사자 개인정보 보호</h4>
           <ul class="cs-list">
-            <li><strong>핵심 법정 서식 20종 벡터 PDF 단계 전환</strong>: 가상 디스플레이(<code>xvfb-run + wkhtmltopdf</code>) 좀비 프로세스를 주기적으로 강제 종료해야 하고 OS 배율마다 직인 위치가 밀리던 문제를 해결하기 위해, 출력 빈도와 법적 규격 민감도가 높은 급여명세서·인건비 비율 등 핵심 서식 20종부터 Next.js <code>@react-pdf/renderer</code> 벡터 PDF와 청크 분할 출력으로 전환했습니다.</li>
+            <li><strong>기존 PHP <code>wkhtmltopdf</code> 좀비 프로세스를 대체한 핵심 법정 서식 20종 벡터 PDF 단계 전환</strong>: 기존 PHP 서버에서 가상 디스플레이(<code>xvfb-run + wkhtmltopdf</code>)로 문서를 찍어내며 좀비 프로세스를 주기적으로 강제 종료해야 하고 OS 배율마다 직인 위치가 밀리던 문제를 해결하기 위해, 출력 빈도와 법적 규격 민감도가 높은 급여명세서·인건비 비율 등 핵심 서식 20종부터 Next.js <code>@react-pdf/renderer</code> 벡터 PDF와 청크 분할 출력으로 전환했습니다.</li>
             <li><strong>민감 개인정보 보호</strong>: ① 주민등록번호 <code>AES-256-GCM</code>(16바이트 위변조 검증 태그) 암호화 및 API 응답 기본 마스킹(<code>mask=1</code>), ② 어드민 토큰 브라우저 노출을 막는 Next.js <code>iron-session</code> 서버 쿠키 BFF, ③ 감사로그 전용 물리 DB 분리 및 90일 자동 파기, ④ 비로그인 알림톡 명세서 26자리 <code>ULID</code> 및 생년월일 5회 오류 시 당일 잠금(<code>HTTP 429</code>)을 적용했습니다.</li>
           </ul>
         `,
