@@ -263,11 +263,11 @@ return { lat: baseCoord.lat + Math.sin(angle) * radius, lng: baseCoord.lng + Mat
             <li><strong>13개 대형 탭 전환 시 상단 탭바가 <code>0.55초(34프레임)</code> 사라지던 깜빡임 제거</strong>: 초기에 URL 경로(<code>location.pathname</code>)를 키로 페이지 전체에 전환 효과를 걸었더니, 같은 국가 안에서 <code>대시보드 ↔ 행정구역 ↔ 내각</code> 탭만 옮겨도 우측 화면 전체가 언마운트·재마운트되며 탭바가 34프레임 동안 사라졌다 다시 그려졌습니다. 좌측 국가 사이드바와 상단 탭바는 React Router <strong><code>Layout Route</code></strong> 바깥에 고정해 데이터와 모달 상태를 유지하고, 아래 탭 본문만 교체하도록 고쳐 깜빡임을 없앴습니다.</li>
           </ul>
 
-          <h4 class="cs-h4">2. 정당 모델을 짤 때 버린 3가지 단순 대안과 역방향 조회 상한(<code>60건</code>)</h4>
+          <h4 class="cs-h4">2. 코드를 짜기 전 거쳤던 4단계 도메인 설계 과정과 역방향 조회 상한(<code>60건</code>)</h4>
           <ul class="cs-list">
-            <li><strong>위키 인포박스 1:1 컬럼 · JSON(<code>extra</code>) · 일반 조직 1:1 브리지 기각</strong>: 당사 위치·이념·당원 수는 시점과 출처마다 달라 평평한 컬럼이나 JSON 문자열에 넣으면 인물 경력·선거·내각과 외래키로 이을 수 없었고, 이미 선거·원내 의석·계보 테이블을 가진 정당에 일반 조직(<code>Organization</code>) 브리지를 두는 것도 중복만 만들어 독립 엔티티로 설계했습니다.</li>
-            <li><strong>단순 개명(<code>Alias: OFFICIAL</code>) vs 합당·분당(<code>Transition</code>) 분리</strong>: 법적 동일성이 유지된 당명 변경은 같은 정당의 기간별 공식명 이력으로, 합당·분당·재창당은 새 정당 행과 계보 연결로 기준을 나눴습니다.</li>
-            <li><strong>국가 소속 인물·사건 역방향 조회 상한(<code>REVERSE_LIMIT = 60</code>)</strong>: 주요 국가 상세에서는 그 나라에 속한 사건·인물·부대·조약 등 역방향 참조가 수백~수천 건씩 달립니다. 한 번에 다 읽지 않고 조회 전용 병렬 쿼리(<code>CompletableFuture</code>)로 <strong>기본 60건 상한</strong>과 전체 건수(<code>totals</code>) 쿼리를 분리해 응답 지연을 막았습니다.</li>
+            <li><strong>데이터 성질 분류와 기존 토대 재사용 먼저 점검 (<code>political-party-model-review.md</code>)</strong>: 새 도메인을 추가할 때 화면 하나만 보고 컬럼부터 늘리지 않고, 값이 시간에 따라 바뀌는지·여러 개이고 출처마다 숫자가 갈리는지·다른 주체와 외래키로 연결되는지부터 나눴습니다. 새로 테이블을 만들기 전에 이미 있던 근거(<code>evidence</code>)·조직(<code>Organization</code>)·군부대(<code>MilitaryUnit</code>) 모델을 어떻게 재사용할지 먼저 정해 중복 설계를 막았습니다.</li>
+            <li><strong>채택하지 않을 단순 대안 3종 기각 및 개명·합당 분리</strong>: 위키 인포박스 1:1 컬럼 추가, JSON(<code>extra</code>) 문자열 저장, 불필요한 일반 조직 1:1 브리지 테이블을 설계 검토 문서에서 먼저 기각했습니다. 법적 동일성이 유지된 당명 변경은 같은 정당의 기간별 공식명(<code>Alias: OFFICIAL</code>)으로, 합당·분당·재창당은 새 정당 행과 계보(<code>Transition</code>) 연결로 나눴고 목록용 대표값은 같은 트랜잭션에서 캐시로 갱신되게 설계했습니다.</li>
+            <li><strong>국가 소속 인물·사건 역방향 조회 상한(<code>REVERSE_LIMIT = 60</code>)</strong>: 주요 국가 상세에서는 그 나라에 속한 사건·인물·부대·조약 등 역방향 참조가 수백~수천 건씩 달렸습니다. 한 번에 다 읽지 않고 조회 전용 병렬 쿼리(<code>CompletableFuture</code>)로 <strong>기본 60건 상한</strong>과 전체 건수(<code>totals</code>) 쿼리를 분리해 응답 지연을 막았습니다.</li>
           </ul>
 
           <pre class="cs-code"><code>// EntityGraphService.java — 국가 상세의 다중 도메인 역방향 연결을 병렬 조회하되 기본 상한(60건)과 전체 건수 분리
@@ -689,10 +689,10 @@ const totalCopay = copayItems.reduce(
   new BigNumber(0),
 );</code></pre>
 
-          <h4 class="cs-h4">2. 왜 기존 <code>PHP</code>를 유지하지 않고 <code>NestJS</code>를 도입했는가, 그리고 과도기 DB 루틴 관리</h4>
+          <h4 class="cs-h4">2. 왜 <code>NestJS</code>를 도입했고, 580여 개 DB 프로시저 단일 파일을 왜 <code>Prisma + Kysely</code>로 바꿨는가</h4>
           <ul class="cs-list">
-            <li><strong>DB부터 <code>React·RN·Next</code> 호출 코드까지 타입 일치</strong>: 기존 PHP 확장안과 가벼운 <code>Express</code>도 검토했으나, PHP를 유지하면 프론트(<code>React·RN·Next</code>)와 언어가 나뉘어 응답 스펙 불일치가 계속되고 <code>Express</code>는 작업자마다 권한·예외 구조가 갈라졌습니다. 청구·회계처럼 규칙이 복잡한 도메인의 계층을 통일하고 <code>Prisma → NestJS DTO → Nestia 프론트 SDK</code>까지 컴파일 단계에서 타입 불일치를 잡기 위해 <strong>NestJS</strong>를 도입했습니다.</li>
-            <li><strong>점진 전환 중 미이관 DB 루틴 사각지대 해소</strong>: 도메인을 단계별로 <code>NestJS</code>로 옮기는 과도기 동안에도 아직 DB에 남아 있던 프로시저·함수(<code>Prisma Migrate</code> 미지원 영역)가 임의 수정되지 않도록, 전수 코드 추출(<code>create-if-not-exists-routines.ts</code>)과 배포 전 실서버 <code>mysqldump</code> 정규식 Diff 검증(<code>updateRoutines:live</code>) 절차를 함께 운영했습니다.</li>
+            <li><strong>DB부터 <code>React·RN·Next</code> 호출 코드까지 타입 일치</strong>: 기존 PHP 확장안과 가벼운 <code>Express</code>도 검토했으나, PHP를 유지하면 프론트(<code>React·RN·Next</code>)와 언어가 나뉘어 응답 스펙 불일치가 계속됐고 <code>Express</code>는 작업자마다 권한·예외 구조가 갈라졌습니다. 복잡한 도메인의 계층을 통일하고 <code>Prisma → NestJS DTO → Nestia 프론트 SDK</code>까지 컴파일 단계에서 타입 불일치를 잡기 위해 <strong>NestJS</strong>를 도입했습니다.</li>
+            <li><strong>DB 프로시저 580여 개 → 2.8만 줄 단일 파일 추출의 한계 → <code>Prisma + Kysely</code> 병행</strong>: 초기에는 <code>Prisma Migrate</code>가 관리하지 못하는 DB 프로시저·함수 583개를 단일 파일(<code>create-if-not-exists-routines.ts</code>, 약 2.8만 줄)로 뽑아 실서버 <code>mysqldump</code>와 정규식 비교로 관리했습니다. 하지만 거대한 SQL 문자열 파일 하나를 여러 개발자가 건드리다 보니 충돌이 잦았고, 컬럼 변경 시 컴파일 검증이 안 되며 모호한 숫자 반환값(<code>rtn_code: -1~-20</code>)에만 의존해야 했습니다. 이를 해결하기 위해 일반 CRUD·스키마는 <code>Prisma</code>로 관리하되, 프로시저가 맡던 복잡한 다중 조인·집계 쿼리는 <strong><code>.prisma</code> 스키마에서 DB 타입을 자동 생성해 쓰는 타입 안전 SQL 빌더 <code>Kysely</code></strong>로 도메인별 코드로 쪼개어 이관했습니다.</li>
           </ul>
         `,
       },
@@ -763,9 +763,10 @@ const totalCopay = copayItems.reduce(
             </figure>
           </div>
 
-          <h4 class="cs-h4">2. 외주 파트너사 백엔드 비공개 SDK 배포와 공동인증 모듈 단일 컨테이너 분리</h4>
+          <h4 class="cs-h4">2. 사내 개발자·기획자·외주 파트너사와 협업한 방식과 공동인증 컨테이너 분리</h4>
           <ul class="cs-list">
-            <li><strong>백엔드 원본 비공개 <code>Verdaccio</code> 배포</strong>: 외주 프론트 협업 시 백엔드 저장소 권한을 주지 않고, <code>Prisma → Nestia</code>로 자동 추출한 <code>@bodumcare/api-sdk</code>와 사내 공용 ESLint 규칙 패키지만 사내 <code>Verdaccio</code> 읽기 전용 계정으로 배포했습니다.</li>
+            <li><strong>구두 전달 대신 API 요청서 양식과 짧은 대면 확정</strong>: 메신저 말로만 API를 추가·수정하다 스펙이 어긋나던 문제를 줄이기 위해, 급한 요청도 저장소 안의 <code>신규_API_요청</code> 마크다운 양식(<code>YYYYMMDD_요청자_담당자.md</code>)으로 먼저 남기고 담당 개발자들과 공유했습니다. 기획서에서 빠진 예외가 보이면 기획자까지 바로 짧은 회의를 열어 그 자리에서 기준을 확정했습니다.</li>
+            <li><strong>코딩 가이드·공용 ESLint와 백엔드 비공개 <code>Verdaccio</code> SDK 공유</strong>: 작업자마다 코드 스타일이 갈라지지 않도록 불변성(<code>let</code> 지양), 모호한 <code>info/data</code> 네이밍 금지, Safari 날짜 호환(<code>dayjs</code> 통일), 배럴 파일(<code>index.ts</code>) 금지 등을 <code>coding-guidelines.md</code>와 공용 ESLint 패키지(<code>@smartbig/eslint-config</code>)로 맞췄습니다. 외주 프론트 협업 시에는 백엔드 저장소를 열지 않고 자동 생성된 <code>@bodumcare/api-sdk</code>만 사내 <code>Verdaccio</code> 읽기 전용 계정으로 배포해 스펙 오해 없이 작업했습니다.</li>
             <li><strong><code>WAS 수 × 도메인 수</code> 공동인증 추가 라이선스 비용 방지</strong>: 양대 공동인증 벤더(KICA·CrossCert) 사전 검증에서 API 파드를 2~6개로 늘리면 라이선스 비용이 비례 증가하는 과금 조건을 확인하고, 리눅스 C 모듈(<code>libUSToolkit.so</code>)을 <strong>단일 <code>crosscert(:9090)</code> 컨테이너 1대에 분리</strong>해 내부 REST로만 호출하도록 설계했습니다.</li>
           </ul>
         `,
