@@ -699,20 +699,54 @@ const totalCopay = copayItems.reduce(
       {
         id: "nx-docker-pki",
         badge: "03",
-        label: "Nx 모노레포 · 외주 SDK · PKI 컨테이너",
-        title: "외주사에 백엔드 코드 없이 타입만 열어준 Verdaccio 격리와 공동인증 라이선스 비용 차단",
-        meta: "Nx 20 · @bodumcare/api-sdk · Verdaccio · crosscert(:9090) · 3개 물리 DB Docker 시딩",
+        label: "Nx 통합 · 윈도우 원클릭 세팅 GUI · PKI 분리",
+        title: "Nx 모노레포 도입과 이틀 걸리던 Windows 로컬 도메인·3개 DB·멀티 앱 세팅을 버튼 하나로 묶은 관리 프로그램",
+        meta: "Nx 20 · scripts/local.ts · Windows 로컬·DB 원클릭 관리 GUI · Verdaccio SDK · crosscert(:9090)",
         html: `
           <p class="cs-lead">
-            내부 개발자와 외주 프론트 파트너사가 웹·모바일 멀티 앱을 동시에 개발하면서 백엔드 원본 코드는 외부에 비공개로 유지해야 했고, K8s 파드 증설 시 공동인증서 라이선스 비용이 서버 수만큼 늘어나는 과금 구조도 미리 분리해야 했습니다.
+            10개 웹·앱·서버가 각기 다른 번들러로 흩어져 있었을 뿐 아니라, 기존 도메인 기반 PHP 구조 때문에 개발자 PC(Windows) 한 대에 로컬 환경을 꾸리려면 <code>hosts</code> 도메인 등록부터 사내 레지스트리, Docker 네트워크, 3개 물리 DB 대용량 덤프 복원, 터미널 7개 실행까지 수십 단계의 매뉴얼을 따라 하느라 이틀씩 걸렸습니다. <strong><code>Nx</code>로 빌드·개발 체인을 하나로 묶고, 복잡한 로컬·DB 세팅과 서버 기동을 클릭만으로 처리하는 윈도우용 관리 프로그램</strong>을 직접 만들어 팀 온보딩과 일상 개발 속도를 끌어올렸습니다.
           </p>
 
-          <h4 class="cs-h4">1. Nx 통합과 사내 <code>Verdaccio</code> 외주 보안 협업</h4>
+          <h4 class="cs-h4">1. 왜 로컬 환경 세팅에만 이틀이 걸렸나, 그리고 어떻게 묶었나</h4>
           <ul class="cs-list">
-            <li><strong>서로 다른 번들러 통합 관리</strong>: Webpack 5, RN Metro, Next 15, Vite, Nest가 섞인 멀티 앱 환경에서 실행 순서(<code>dependsOn</code>)와 변경 앱 선별 빌드(<code>affected</code>) 설정이 세밀한 <strong>Nx</strong>로 단일 모노레포를 구축했습니다.</li>
-            <li><strong>백엔드 비공개 SDK 배포</strong>: 외주사에는 백엔드 저장소 권한을 주지 않고, <code>Prisma → Nestia</code>로 자동 추출한 <code>@bodumcare/api-sdk</code>와 사내 공용 ESLint 규칙 패키지만 사내 <code>Verdaccio</code> 읽기 전용 계정으로 배포했습니다.</li>
-            <li><strong>로컬 멀티 앱 동시 실행 시간 단축</strong>: <code>nx run-many -t dev</code>의 그래프 재검사 지연을 줄이기 위해 <code>prebuild</code> 1회 후 <code>concurrently</code>로 즉시 띄우는 <code>scripts/local.ts</code>와 로컬 포트·로그 관리 GUI 도구를 제작했습니다.</li>
+            <li><strong>수작업이 많았던 기존 Windows 로컬 세팅</strong>: Apache VirtualHost가 도메인별로 구형 PHP와 새 NestJS(<code>/v2</code>)를 분기하는 구조라 관리자 권한으로 Windows <code>System32\\drivers\\etc\\hosts</code>를 열어 <code>local-api · local-www · dev-www · local-biz · local-biz-api · local-biz-partner · verdaccio</code> 등 로컬 도메인 10여 개를 직접 등록해야 했습니다. 이어서 <code>Volta</code> 버전 고정 → 환경별 <code>.env</code> 설정 → 사내 <code>Verdaccio</code> 로그인 → Docker 네트워크(<code>verdaccio_repo</code>) 생성 → <strong>3개 물리 MariaDB(운영·로그·재활) 초기 스키마·권한 및 대용량 프로시저 덤프 복원(<code>datadir</code> 초기화 포함)</strong> → 외부 패키지 11종 패치(<code>patch-package</code>) → 터미널 7개 개별 기동까지 한 단계만 빠져도 실행이 막혔습니다.</li>
+            <li><strong><code>Nx 20</code> 도입으로 빌드 순서·문서·패키지 통합</strong>: 개인 PC에 흩어져 있던 고시·기획 문서 220여 건을 저장소 <code>doc/</code>으로 모으고, 번들러가 다른 10개 앱(<code>Webpack 5 · RN Metro · Next 15 · Vite · Nest</code>)과 6개 공통 패키지를 <code>Nx</code>로 통합했습니다. <code>npm install</code> 직후 11종 패키지 패치와 3개 DB Prisma 타입 생성이 자동 실행(<code>postinstall</code>)되고, <code>nx run-many -t dev</code>의 그래프 재탐색 지연은 <code>prebuild</code> 1회 후 7개 앱을 즉시 병렬 기동하는 <code>scripts/local.ts</code>(<code>npm run local</code>, 프론트 단독 <code>-f</code> 옵션 지원)로 줄였습니다.</li>
+            <li><strong>윈도우용 원클릭 로컬·DB 세팅 &amp; 서비스 관리 GUI 프로그램 제작</strong>: 매뉴얼을 보며 명령어를 치는 대신 <strong>① Windows <code>hosts</code> 로컬 도메인·환경변수 점검, ② Docker 컨테이너 및 3개 물리 MariaDB 초기 세팅·덤프 재적용, ③ 전체/개별 앱 원클릭 시작·중지, ④ 프로세스 PID와 실제 TCP 포트(<code>:53306 · :50001 · :50002 · :8888 · :5173 · :9090</code>) 이중 상태 감시, ⑤ <code>@bodumcare/api-sdk</code> 원클릭 재생성, ⑥ 탭별 실시간 로그 확인 및 로컬 도메인 브라우저 열기</strong>를 한 화면에 담아 당일 바로 개발에 착수할 수 있게 만들었습니다.</li>
           </ul>
+
+          <div class="cs-svg-box">
+            <div class="cs-svg-head">
+              <strong>직접 제작한 윈도우용 로컬 개발 환경 · 3개 DB 세팅 · 멀티 앱 관리 GUI 구성</strong>
+              <span>Windows hosts 도메인 · Docker 3개 물리 MariaDB 덤프 초기화 · PID + 실제 TCP 포트 이중 감지 · SDK 재생성</span>
+            </div>
+            <svg viewBox="0 0 1040 152" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="윈도우 로컬 개발 환경 및 DB 원클릭 관리 GUI 구성도">
+              <rect x="2" y="4" width="1036" height="144" rx="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+              <text x="18" y="27" font-size="11.5" font-weight="700" fill="#F8FAFC">BodumCare Local Manager (Windows GUI) — 초기 도메인·DB 세팅 및 멀티 앱 통합 제어</text>
+              <rect x="654" y="11" width="118" height="22" rx="4" fill="#1E293B" stroke="#334155" />
+              <text x="713" y="26" text-anchor="middle" font-size="9.6" font-weight="700" fill="#93C5FD">⚙ hosts · DB 초기화</text>
+              <rect x="780" y="11" width="116" height="22" rx="4" fill="#1D4ED8" />
+              <text x="838" y="26" text-anchor="middle" font-size="9.6" font-weight="700" fill="#FFFFFF">▶ 전체 서비스 기동</text>
+              <rect x="904" y="11" width="118" height="22" rx="4" fill="#0F766E" />
+              <text x="963" y="26" text-anchor="middle" font-size="9.6" font-weight="700" fill="#FFFFFF">↻ api-sdk 재생성</text>
+
+              <rect x="18" y="42" width="320" height="68" rx="6" fill="#1E293B" />
+              <text x="30" y="60" font-size="10.2" font-weight="700" fill="#38BDF8">1. Windows 초기 환경 · 물리 DB 원클릭 세팅</text>
+              <text x="30" y="78" font-size="9.6" fill="#CBD5E1">· 관리자 hosts 도메인 10여 개(local-api·www·biz) 점검/등록</text>
+              <text x="30" y="95" font-size="9.6" fill="#CBD5E1">· Docker 네트워크 + 3개 MariaDB 스키마·권한·덤프 자동 복원</text>
+
+              <rect x="350" y="42" width="424" height="68" rx="6" fill="#1E293B" />
+              <text x="364" y="60" font-size="10.2" font-weight="700" fill="#4ADE80">2. 멀티 컨테이너 · NestJS · 프론트 상태 이중 감시 (PID + TCP 포트)</text>
+              <text x="364" y="79" font-size="9.6" font-family="monospace" fill="#E2E8F0">● mariadb :53306   ● apache-php :443   ● crosscert :9090</text>
+              <text x="364" y="96" font-size="9.6" font-family="monospace" fill="#E2E8F0">● api :50001       ● biz-api :50002    ● staff :8888 · partner :5173</text>
+
+              <rect x="786" y="42" width="236" height="68" rx="6" fill="#1E293B" />
+              <text x="798" y="60" font-size="10.2" font-weight="700" fill="#FDE047">3. 빌드 · 실시간 로그 · 브라우저</text>
+              <text x="798" y="78" font-size="9.6" fill="#CBD5E1">· prebuild 1회 후 의존성 생략 병렬 기동</text>
+              <text x="798" y="95" font-size="9.6" fill="#CBD5E1">· 앱별 로그 탭 분리 &amp; 로컬 도메인 열기</text>
+
+              <text x="18" y="131" font-size="9.8" fill="#94A3B8">효과: 터미널 7개 수동 명령어 입력 및 수십 단계 매뉴얼 설정 제거 → 신규 인원·외주 협업 시 로컬 환경 구축 이틀 → 당일 착수</text>
+            </svg>
+          </div>
 
           <div class="cs-grid-2">
             <figure class="cs-fig">
@@ -725,14 +759,14 @@ const totalCopay = copayItems.reduce(
               <a href="/shots/bodum-pki-cert.webp">
                 <img src="/shots/bodum-pki-cert.webp" alt="공동인증 PKI 보안툴킷 설치 검수 확인서" loading="lazy" />
               </a>
-              <figcaption><strong>공동인증 PKI 단일 컨테이너 격리 검수</strong> — C 네이티브 모듈을 단일 <code>:9090</code> 컨테이너에 고정해 파드 증설에 따른 추가 과금을 차단했습니다.</figcaption>
+              <figcaption><strong>공동인증 PKI 단일 컨테이너 분리 검수</strong> — C 네이티브 모듈을 단일 <code>:9090</code> 컨테이너에 고정해 파드 증설에 따른 추가 과금을 막았습니다.</figcaption>
             </figure>
           </div>
 
-          <h4 class="cs-h4">2. 공동인증 모듈 단일 컨테이너 분리(추가 과금 방지)와 3개 물리 DB 개발 환경 컨테이너화</h4>
+          <h4 class="cs-h4">2. 외주 파트너사 백엔드 비공개 SDK 배포와 공동인증 모듈 단일 컨테이너 분리</h4>
           <ul class="cs-list">
-            <li><strong><code>WAS 수 × 도메인 수</code> 라이선스 리스크 해소</strong>: 양대 공동인증 벤더(KICA·CrossCert) 사전 검증에서 NestJS API 파드를 2~6개로 오토스케일링하면 라이선스 비용이 비례 증가하는 과금 구조를 확인했습니다. 리눅스 C 모듈(<code>libUSToolkit.so</code>)을 <strong>단일 <code>crosscert(:9090)</code> 컨테이너 1대에 격리</strong>하고 내부 REST로만 호출해 추가 과금과 Node 파드의 네이티브 의존성을 동시에 없앴습니다.</li>
-            <li><strong>온보딩 이틀 → 당일 착수</strong>: 운영·감사로그·인지재활 3개 물리 MariaDB 스키마 자동 시딩과 전환 과도기 호환 서버까지 Docker Compose 하나로 묶어, 수동 설정에 이틀씩 걸리던 신규 개발 환경 구성을 당일 착수로 표준화했습니다.</li>
+            <li><strong>백엔드 원본 비공개 <code>Verdaccio</code> 배포</strong>: 외주 프론트 협업 시 백엔드 저장소 권한을 주지 않고, <code>Prisma → Nestia</code>로 자동 추출한 <code>@bodumcare/api-sdk</code>와 사내 공용 ESLint 규칙 패키지만 사내 <code>Verdaccio</code> 읽기 전용 계정으로 배포했습니다.</li>
+            <li><strong><code>WAS 수 × 도메인 수</code> 공동인증 추가 라이선스 비용 방지</strong>: 양대 공동인증 벤더(KICA·CrossCert) 사전 검증에서 API 파드를 2~6개로 늘리면 라이선스 비용이 비례 증가하는 과금 조건을 확인하고, 리눅스 C 모듈(<code>libUSToolkit.so</code>)을 <strong>단일 <code>crosscert(:9090)</code> 컨테이너 1대에 분리</strong>해 내부 REST로만 호출하도록 설계했습니다.</li>
           </ul>
         `,
       },

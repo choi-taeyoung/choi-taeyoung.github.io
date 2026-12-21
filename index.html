@@ -384,8 +384,8 @@
               </div>
 
               <ul class="section-list">
-                <li><strong>공단 청구·수가 정산과 법정 서식 PDF 서버 개발</strong> — 오픈 API가 없는 건보공단 엑셀 서식 4종을 양방향으로 연동하고, 장기요양 고시 기준 수가·본인부담금 계산과 현장 모바일 승하차 API를 <code>NestJS</code>로 구현했습니다. 기존 PHP(<code>wkhtmltopdf</code>)에서 좀비 프로세스와 직인 밀림이 반복되던 주요 법정 서식 20종은 <code>Next.js</code> 벡터 PDF로 옮겼습니다.</li>
-                <li><strong>운영 중단 없는 NestJS 단계 전환과 멀티 앱 타입 통일</strong> — 기존 <code>PHP</code> API와 새 <code>NestJS</code> 서버를 <code>/api/v2</code> 경로로 함께 띄워 센터 업무를 멈추지 않고 기능을 하나씩 옮겼습니다. 흩어져 있던 웹·모바일 저장소를 <code>Nx</code> 모노레포로 합치고, 서버 DTO에서 프론트 호출용 타입 SDK를 자동 생성해 응답 불일치를 없애면서 외주사에는 백엔드 코드 없이 SDK만 열어 주었습니다.</li>
+                <li><strong>Nx 모노레포 도입과 Windows 로컬·DB 세팅을 묶은 원클릭 관리 프로그램 제작</strong> — 서로 다른 번들러(<code>Webpack·RN·Next·Vite·Nest</code>)로 흩어진 10개 앱·6개 패키지와 기획·고시 문서를 <code>Nx</code> 단일 저장소로 묶어 빌드 순서와 다중 앱 병렬 실행(<code>local.ts</code>)을 통일했습니다. 도메인 분기 구조 때문에 관리자 권한 Windows <code>hosts</code> 로컬 도메인 10여 개 등록부터 <code>Volta·Verdaccio</code> 설정, 3개 물리 MariaDB 초기 스키마·권한·프로시저 덤프 세팅, 외부 패키지 패치, 터미널 7개 개별 실행까지 매뉴얼을 보며 이틀씩 걸리던 작업을 줄이기 위해, <strong>DB·도커 초기 세팅부터 전체 서버 기동·포트 상태 감시·SDK 재생성·실시간 로그까지 버튼으로 처리하는 윈도우용 로컬 관리 프로그램</strong>을 직접 만들어 당일 바로 개발할 수 있게 했습니다.</li>
+                <li><strong>운영 중단 없는 NestJS 단계 전환과 외주 격리 타입 SDK</strong> — 기존 <code>PHP</code> API와 새 <code>NestJS</code> 서버를 <code>/api/v2</code> 경로로 함께 띄워 센터 업무를 멈추지 않고 공단 청구·모바일·전자문서 기능을 하나씩 옮겼습니다. 서버 DTO에서 프론트 호출용 타입 SDK(<code>@bodumcare/api-sdk</code>)를 자동 생성해 웹·모바일 응답 불일치를 없애고, 외주 파트너사에는 백엔드 원본 코드를 열지 않고 사내 <code>Verdaccio</code>로 읽기 전용 SDK만 배포했습니다.</li>
                 <li><strong>주간 90분 점검을 없앤 무중단 배포와 공동인증 비용 절감</strong> — 매주 목요일 서비스를 내리고 수동으로 올리던 배포를 Jenkins 자동 테스트·빌드와 Kubernetes 롤링 배포로 바꿔 점검 중단 없이 배포할 수 있게 만들었습니다. 서버 대수 기준으로 과금되는 공동인증서 모듈은 별도 단일 컨테이너(<code>:9090</code>)로 분리해 API 서버를 늘려도 추가 라이선스 비용이 나가지 않게 했습니다.</li>
               </ul>
 
@@ -399,7 +399,7 @@
                 <div class="project-topic-grid">
                   <button type="button" class="project-topic-chip" data-open-case="bodumcare" data-case-tab="roadmap"><span class="project-topic-num">01</span>PHP+React 한계와 NestJS 점진 전환</button>
                   <button type="button" class="project-topic-chip" data-open-case="bodumcare" data-case-tab="backend-nhis"><span class="project-topic-num">02</span>건보공단 양방향 연동과 수가·청구 도메인</button>
-                  <button type="button" class="project-topic-chip" data-open-case="bodumcare" data-case-tab="nx-docker-pki"><span class="project-topic-num">03</span>Nx 모노레포 · 외주 SDK 격리 · PKI 컨테이너</button>
+                  <button type="button" class="project-topic-chip" data-open-case="bodumcare" data-case-tab="nx-docker-pki"><span class="project-topic-num">03</span>Nx 통합 · 윈도우 원클릭 세팅 GUI · PKI 분리</button>
                   <button type="button" class="project-topic-chip" data-open-case="bodumcare" data-case-tab="cicd-k8s"><span class="project-topic-num">04</span>Jenkins 동적 파드와 K8s 무중단 배포</button>
                   <button type="button" class="project-topic-chip" data-open-case="bodumcare" data-case-tab="quality-pdf-security"><span class="project-topic-num">05</span>빌드 지연 측정 · 벡터 PDF · 민감정보 보호</button>
                 </div>
