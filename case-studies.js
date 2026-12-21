@@ -103,8 +103,8 @@ const PAPYRUS_COUNTRY_ARCH_SVG = `
 const BODUMCARE_ARCH_SVG = `
 <div class="cs-svg-box">
   <div class="cs-svg-head">
-    <strong>보듬케어 웹·모바일 멀티 앱 아키텍처 및 K8s 무중단 배포 구조</strong>
-    <span>Nx 모노레포 · NestJS(api·biz-api) + Next.js/React/RN · 물리 MariaDB 분리 · PKI 단일 컨테이너 · Jenkins/K8s</span>
+    <strong>보듬케어 웹·모바일 멀티 앱 · 사내 Verdaccio 격리 · K8s 무중단 배포 구조</strong>
+    <span>Nx 모노레포 · NestJS(api·biz-api) + Next.js/React/RN · 사내 Verdaccio(외주 코드 보호) · 물리 MariaDB 3종 · Jenkins/K8s</span>
   </div>
   <svg viewBox="0 0 1040 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="보듬케어 멀티 앱 및 K8s 아키텍처 구조도">
     <defs>
@@ -114,26 +114,26 @@ const BODUMCARE_ARCH_SVG = `
     </defs>
     <!-- Nx Monorepo Workspace -->
     <rect x="4" y="6" width="808" height="208" rx="8" fill="#FFFFFF" stroke="#334687" stroke-width="1.5" />
-    <text x="18" y="27" font-size="11.5" font-weight="700" fill="#334687">Nx 20 단일 모노레포 워크스페이스 (멀티 앱 통합 · 사내 Verdaccio 외주 읽기 전용 SDK 배포)</text>
+    <text x="18" y="27" font-size="11.5" font-weight="700" fill="#334687">Nx 20 단일 모노레포 워크스페이스 (멀티 앱 통합 · 사내 Verdaccio 기반 외주 코드 비공개 SDK/린트 배포)</text>
 
     <!-- Clients -->
     <rect x="18" y="40" width="232" height="124" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
-    <text x="28" y="58" font-size="10.5" font-weight="700" fill="#0F172A">클라이언트 앱 &amp; 공용 타입 SDK</text>
+    <text x="28" y="58" font-size="10.5" font-weight="700" fill="#0F172A">클라이언트 앱 &amp; Verdaccio SDK</text>
     <text x="28" y="76" font-size="9.7" fill="#334155">· staff (센터 ERP 웹 · 현장 RN 앱)</text>
     <text x="28" y="93" font-size="9.7" fill="#334155">· protector (보호자 소통 앱 · 웹)</text>
     <text x="28" y="110" font-size="9.7" fill="#334155">· website (Next.js 알림톡·벡터 PDF)</text>
     <text x="28" y="127" font-size="9.7" fill="#334155">· partner / bas (세무·회계 웹)</text>
-    <text x="28" y="148" font-size="9.5" font-weight="700" fill="#334687">@bodumcare/api-sdk (Nestia 자동 생성)</text>
+    <text x="28" y="148" font-size="9.4" font-weight="700" fill="#334687">@bodumcare/api-sdk (외주 readonly 배포)</text>
 
     <line x1="252" y1="102" x2="274" y2="102" stroke="#334687" stroke-width="1.7" marker-end="url(#csArchArr)" />
 
     <!-- Backend -->
     <rect x="278" y="40" width="286" height="124" rx="6" fill="#EEF2FF" stroke="#A5B4FC" />
-    <text x="288" y="58" font-size="10.5" font-weight="700" fill="#334687">백엔드 &amp; 보안·연동 계층 (TypeScript · NestJS)</text>
+    <text x="288" y="58" font-size="10.5" font-weight="700" fill="#334687">백엔드 &amp; 인증·연동 계층 (TypeScript · NestJS)</text>
     <text x="288" y="77" font-size="9.9" font-weight="700" fill="#0F172A">NestJS API 서버 (api · biz-api / HPA 2~6 파드)</text>
-    <text x="288" y="94" font-size="9.4" fill="#334155">· 공단 서식 4종 양방향 연동 · BigNumber 수가 정산</text>
-    <text x="288" y="110" font-size="9.4" fill="#334155">· 앱별 독립 JWT · W4C 표준연계 · 바로빌 입출금 연동</text>
-    <text x="288" y="129" font-size="9.7" font-weight="700" fill="#0F172A">단일 PKI 컨테이너 (:9090 · 서버 증설 추가 과금 방지)</text>
+    <text x="288" y="94" font-size="9.4" fill="#334155">· 현장 송영·전자동의서 · 공단 4종 동기화 · W4C · 바로빌</text>
+    <text x="288" y="110" font-size="9.4" fill="#334155">· 4개 앱 독립 JWT · Reflector 메뉴 가드 · 스냅샷 검증</text>
+    <text x="288" y="129" font-size="9.7" font-weight="700" fill="#0F172A">이종 물리 DB(스마트 키오스크·재활) 어르신 계정 매핑</text>
     <text x="288" y="147" font-size="9.2" fill="#64748B">기존 PHP API와 /api/v2 경로 분기 공존으로 중단 없이 단계 대체</text>
 
     <line x1="566" y1="102" x2="588" y2="102" stroke="#334687" stroke-width="1.7" marker-end="url(#csArchArr)" />
@@ -145,11 +145,11 @@ const BODUMCARE_ARCH_SVG = `
     <text x="602" y="93" font-size="9.6" fill="#334155">2. 감사로그 전용 DB (90일 파기)</text>
     <text x="602" y="110" font-size="9.6" fill="#334155">3. 인지·보행 재활 서비스 DB</text>
     <text x="602" y="131" font-size="9.5" font-weight="700" fill="#334687">Prisma · Kysely 타입 쿼리</text>
-    <text x="602" y="147" font-size="9.1" fill="#64748B">선행 마이그레이션 Job + 루틴 Diff</text>
+    <text x="602" y="147" font-size="9.1" fill="#64748B">선행 마이그레이션 Job + 루틴 시딩/Diff</text>
 
     <!-- Bottom Dev/Test Bar -->
     <rect x="18" y="172" width="780" height="30" rx="5" fill="#F1F5F9" stroke="#CBD5E1" />
-    <text x="30" y="191" font-size="9.8" font-weight="700" fill="#0F172A">표준 컨테이너 개발 환경 &amp; 보안 — 물리 DB 자동 시딩 · AES-256-GCM 주민번호 암호화 · Next.js iron-session BFF · ULID 알림톡</text>
+    <text x="30" y="191" font-size="9.7" font-weight="700" fill="#0F172A">원클릭 로컬·DB 관리 GUI(hosts·3개 DB/583개 루틴 자동 시딩) &amp; 보안 — AES-256-GCM 주민번호 암호화 · iron-session BFF · ULID 알림톡</text>
 
     <line x1="814" y1="110" x2="840" y2="110" stroke="#334687" stroke-width="2" marker-end="url(#csArchArr)" />
 
@@ -625,19 +625,19 @@ public static boolean isNearSpelling(String left, String right, int minLen) {
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. 백엔드 · 인증 · 정산 서버</strong></td>
-                <td><code>NestJS(api · biz-api)</code> + <code>Prisma·Kysely</code> 기반 도메인 서버, 앱별 독립 JWT 분리, 공단 서식 4종 연동 및 고시 수가 정산</td>
-                <td>PHP 파일 세션과 버전 관리 밖 DB 프로시저에 묶여 있던 기존 <code>PHP</code> API를 <code>/api/v2/*</code> 경로 분기로 중단 없이 단계 대체</td>
+                <td><strong>1. 백엔드 · 독립 인증 · 이종 DB 통합</strong></td>
+                <td><code>NestJS(api · biz-api)</code> + <code>Prisma·Kysely</code> 기반 서버, 4개 앱 독립 JWT·메뉴 권한 가드, 스마트 키오스크·재활 물리 DB 매핑 및 공단 스냅샷 검증</td>
+                <td>도메인 종속 PHP 파일 세션과 버전 관리 밖 DB 프로시저에 묶여 있던 기존 <code>PHP</code> API를 <code>/api/v2/*</code> 경로 분기로 중단 없이 단계 대체</td>
               </tr>
               <tr>
-                <td><strong>2. 멀티 클라이언트 &amp; 타입 SDK</strong></td>
-                <td><code>Nx 20</code> 단일 모노레포에서 <code>@bodumcare/api-sdk(Nestia)</code>로 서버 DTO와 <code>React·RN·Next.js</code> 앱 타입을 자동 일치시키고 외주사에는 사내 <code>Verdaccio</code>로 읽기 전용 배포</td>
-                <td><code>PHP ↔ React(JS)</code> 언어 분리와 개별 저장소 파편화로 반복되던 API 응답 타입 불일치, 개인 PC에 흩어진 고시·기획 문서를 단일 저장소로 통합</td>
+                <td><strong>2. 멀티 클라이언트 &amp; 사내 Verdaccio 격리</strong></td>
+                <td><code>Nx 20</code> 단일 모노레포에서 <code>@bodumcare/api-sdk(Nestia)</code>로 서버·앱 타입을 일치시키고, 외주 협업 시 사내 <code>Verdaccio</code>로 SDK·공통 UI/린트만 읽기 전용 배포</td>
+                <td><code>PHP ↔ React(JS)</code> 언어 분리로 반복되던 타입 불일치를 없애고, 핵심 정산 로직·스키마가 담긴 모노레포 원본을 외부에 노출하지 않고 협업</td>
               </tr>
               <tr>
-                <td><strong>3. 물리 DB 분리 &amp; PKI 컨테이너</strong></td>
-                <td>운영·감사로그(90일 자동 파기)·인지재활 3개 물리 MariaDB 분리, 공동인증 모듈을 단일 <code>:9090</code> 컨테이너로 분리하고 로컬 개발 시딩을 Docker로 표준화</td>
-                <td><code>WAS 수 × 도메인 수</code> 기준 공동인증 라이선스 추가 비용을 막고, 수동 설정에 이틀 걸리던 개발 환경 구성을 당일 착수로 단축</td>
+                <td><strong>3. 물리 DB 분리 &amp; 원클릭 로컬 세팅 GUI</strong></td>
+                <td>운영·감사로그(90일 자동 파기)·인지재활 3개 물리 MariaDB 분리, 583개 프로시저·권한 자동 시딩 컨테이너화 및 윈도우 원클릭 로컬·DB 관리 GUI 제작</td>
+                <td><code>Prisma</code> 미지원 프로시저(<code>DEFINER</code> 권한 충돌)·3개 DB 덤프·Windows <code>hosts</code> 도메인 10여 개 때문에 이틀 걸리던 로컬 구축을 당일 착수로 단축</td>
               </tr>
               <tr>
                 <td><strong>4. Jenkins · K8s 무중단 배포</strong></td>
@@ -651,123 +651,121 @@ public static boolean isNearSpelling(String left, String right, int minLen) {
       {
         id: "backend-nhis",
         badge: "02",
-        label: "건보공단 연동과 수가·청구 도메인",
-        title: "오픈 API 없는 건보공단 엑셀 서식 4종 양방향 연동, 실데이터 대조로 잡은 과다 청구 버그와 수가 정산",
-        meta: "NestJS · Prisma/Kysely · BigNumber.js · 건보공단 서식 연동 · Jest 트랜잭션 롤백 검증",
+        label: "프로시저 전환·멀티 앱 인증·청구 검증",
+        title: "580여 개 프로시저 이중 관리에서 Prisma·Kysely 전환, 4개 앱 독립 인증·이종 물리 DB 연동 및 청구 스냅샷 검증",
+        meta: "NestJS · Prisma + Kysely<DB> · 4개 앱 독립 JWT · PartnerMenuAuthGuard · globalPrismaGame · bills.spec.ts",
         html: `
           <p class="cs-lead">
-            장기요양 기관 현장에서 가장 시간을 많이 빼앗기고 민원 위험이 큰 구간이 건보공단(롱텀) 포털과의 이중 입력과 월별 본인부담금 계산입니다. 오픈 API가 제공되지 않는 공단 서식 규격과 장기요양 급여 고시 산식을 <code>NestJS</code> 도메인 계층에 코드화하고 CI 정산 테스트로 고정했습니다.
+            버전 관리 밖에 있던 580여 개 스토어드 프로시저를 두 가지 관리 파일로 먼저 통제한 뒤 <code>Prisma · Kysely</code>로 단계 이관하고, 단일 도메인에 묶여 있던 PHP 세션을 4개 서비스별 독립 인증·메뉴 권한 가드로 분리해 모바일 앱·스마트 재활 키오스크(이종 물리 DB)·건보공단 청구 스냅샷 검증까지 하나의 백엔드로 이었습니다.
           </p>
+
+          <h4 class="cs-h4">1. 프로시저 매핑 명세·단일 루틴 파일로 먼저 통제한 뒤 <code>NestJS · Prisma · Kysely</code>로 바꾼 과정</h4>
+          <ul class="cs-list">
+            <li><strong>1단계 · 두 가지 프로시저 관리 파일로 영향 범위와 변경 이력 통제</strong>: 기존 PHP 서버는 REST 주소가 아니라 5자리 호출 코드(예: <code>C0127 · F0001 · H0023</code>)를 받아 설정 파일에서 경로를 찾고 DB 프로시저(524개)·함수(59개)를 호출해 코드만 봐서는 연결 관계를 알기 어려웠습니다. 그래서 <strong>① <code>화면 위치 ↔ 5자리 호출 코드 ↔ 프로시저명(sp_...) ↔ 입출력 JSON·반환 코드</code>와 수정 이력을 정리한 관리 문서</strong>를 만들어 수정 전마다 먼저 확인했고, <strong>② 583개 루틴 본문을 단일 코드 파일(<code>create-if-not-exists-routines.ts</code>, 약 2.8만 줄)</strong>로 추출해 실서버 <code>mysqldump</code>와 정규식 비교(Diff) 후 반영했습니다.</li>
+            <li><strong>2단계 · 동시 수정 충돌·로컬 세팅 난제를 겪고 <code>Prisma + Kysely</code>로 전환</strong>: 기능 하나를 고칠 때마다 두 관리 파일을 함께 뒤져야 해 병합 충돌이 잦았고, 특히 <code>Prisma migrate</code>로는 프로시저가 생성되지 않고 실서버 덤프의 내부망 <code>DEFINER</code> 계정·루틴 권한이 충돌해 <strong>로컬 개발 환경을 세팅하는 것부터 큰 장벽</strong>이 됐습니다. 이를 근본적으로 풀기 위해 <code>/api/v2</code>로 <code>NestJS</code>를 도입하며 스키마·단순 CRUD는 <code>Prisma</code>로, 복잡한 다중 조인·집계 프로시저는 <strong><code>.prisma</code> 스키마에서 DB 타입(<code>DB · LogDB</code>)을 자동 생성해 쓰는 <code>Kysely</code></strong>로 도메인별로 쪼개 옮겼고 수기 명세표는 <code>Nestia(@bodumcare/api-sdk)</code> 자동 생성으로 대체했습니다.</li>
+          </ul>
+
+          <h4 class="cs-h4">2. 4개 서비스별 독립 JWT · 리플렉션 메뉴 권한 가드와 이종 물리 DB(스마트 키오스크·재활) 통합</h4>
+          <ul class="cs-list">
+            <li><strong>단일 도메인 파일 세션을 대체한 주체별 독립 JWT와 메뉴 가드</strong>: PC 웹 하나에 묶여 있던 PHP 세션 대신 보호자 앱(<code>Protector</code>)·스마트 재활 테이블(<code>TabBrain</code>)·세무 파트너 웹(<code>Partner</code>)·백오피스(<code>Admin</code>)별 Passport JWT 전략과 리프레시 토큰 트랜잭션을 분리하고, 파트너 웹은 컨트롤러·메서드 <code>@MenuId</code> 메타데이터를 <code>Reflector</code>로 검사하는 <code>PartnerMenuAuthGuard</code>로 계정별 접근 메뉴를 제어했습니다.</li>
+            <li><strong>현장 동시 입력 분리 · 이중 전자동의서 · 재활 물리 DB(<code>raphael_game</code>) 매핑</strong>: 차량 동승 다중 입력 시 덮어쓰기가 나던 송영 API를 단건 승하차 <code>PATCH</code>로 분리하고 현장 앱 이중 자필 전자동의서 보관·알림을 구현했습니다. 또한 별도 물리 DB를 쓰는 스마트 테이블·바이탈 측정 키오스크(<code>SH-V18</code>)·보행 근력 평가(<code>TUG</code>) 기록을 센터 메인 DB 어르신 계정과 매핑해 기기 측정값이 센터 간호 일지와 보호자 앱 리포트에 함께 반영되게 이었습니다.</li>
+          </ul>
 
           <div class="cs-grid-2">
             <figure class="cs-fig">
               <a href="/shots/bodum-nhis-sync.webp">
                 <img src="/shots/bodum-nhis-sync.webp" alt="국민건강보험공단 업무포털 계약자 엑셀 연동 안내 화면" loading="lazy" />
               </a>
-              <figcaption><strong>건보공단(롱텀) 업무포털 서식 연동</strong> — 오픈 API가 없는 공단 4대 엑셀 서식의 구/신양식을 자동 판별해 양방향 동기화합니다.</figcaption>
+              <figcaption><strong>건보공단(롱텀) 업무포털 서식 양방향 연동</strong> — 오픈 API가 없는 공단 4종 엑셀 서식의 구/신양식을 자동 판별해 이중 입력을 없앴습니다.</figcaption>
             </figure>
             <figure class="cs-fig">
               <a href="/shots/bodum-suga-notice.webp">
                 <img src="/shots/bodum-suga-notice.webp" alt="장기요양보험 등급·시간별 급여수가 및 월 한도액 초과 본인부담 기준 화면" loading="lazy" />
               </a>
-              <figcaption><strong>고시 기반 등급·시간별 수가 및 한도 산정</strong> — 시간 구간별 수가, 가산 규칙, 월 한도액 초과분 100% 본인부담 산식을 <code>BigNumber.js</code>로 코드화했습니다.</figcaption>
+              <figcaption><strong>실센터 청구 스냅샷(<code>bills.test-case.ts</code>) 검증</strong> — 등급·감경·월 한도 초과 분리 청구 케이스를 스냅샷 통합 테스트로 묶어 배포마다 대조했습니다.</figcaption>
             </figure>
           </div>
 
-          <h4 class="cs-h4">1. 오픈 API 없는 건보공단 4대 서식 양방향 연동과 과다 청구 버그 해결</h4>
+          <h4 class="cs-h4">3. 공단 4종 서식 동기화와 실운영 스냅샷(<code>bills.test-case.ts</code>) 전수 대조로 잡은 과다 청구 버그</h4>
           <ul class="cs-list">
-            <li><strong>양방향 엑셀 파서·생성기</strong>: 건보공단 포털의 계약자 목록·청구내역상세(구/신양식 헤더 자동 판별)·급여제공계획·근무일정표 4대 서식을 양방향으로 파싱·생성해 센터 직원의 이중 입력을 없앴습니다.</li>
-            <li><strong>실운영 센터 전수 대조로 찾은 파싱 오류</strong>: 실제 운영 센터의 월별 청구 결과를 타사 청구 프로그램과 교차 검증하던 중, 공단 신양식 엑셀에 새로 추가된 <strong>기관 보전금(<code>이동서비스비·방역지원금</code>)이 수급자 본인부담금에 합산되던 오류</strong>를 찾아내 보전금 항목을 분리 필터링했습니다.</li>
-            <li><strong>고시 기반 <code>BigNumber.js</code> 수가 산식과 롤백 통합 테스트</strong>: 야간(20%)·공휴일(30%) 중복 시 고액 가산 단일 적용, 미이용일 월 5일 한도 50% 산정, 월 한도액 초과분 100% 본인부담 등 고시 규칙을 고정소수점 연산으로 구현하고, 테스트 DB를 오염시키지 않도록 <strong>트랜잭션 안에서 정산 실행 → 정답셋 검증 → 즉시 롤백하는 Jest 통합 테스트</strong>를 배포 게이트에 걸었습니다.</li>
+            <li><strong>공단 양방향 연동과 한도 초과 분리 청구</strong>: 계약자·청구상세(구/신양식 자동 판별)·급여계획·근무일정표 4종 양방향 파서·생성기와 월 한도 초과 미청구 항목 분리 청구, 식재료비 이력, 청구서 일괄 발행·취소 트랜잭션을 구축했습니다.</li>
+            <li><strong>실운영 케이스 스냅샷 대조로 출시 전 차단한 파싱 오류</strong>: 실제 센터의 등급·감경·기초수급·등급외 케이스 수십 건을 정답 스냅샷 테스트셋(<code>bills.spec.ts · cost.spec.ts</code>)으로 만들어 타사 청구 결과와 전수 대조하던 중, 신양식 공단 엑셀에 추가된 <strong>기관 보전금(<code>이동서비스비·방역지원금</code>)이 수급자 본인부담금에 섞여 합산되던 오류</strong>를 미리 찾아내 분리했습니다.</li>
           </ul>
 
-          <pre class="cs-code"><code>// NestJS 장기요양 수가·본인부담금 산정 — 기관 보전금 분리 및 중복 가산 단일 적용 규칙
-const copayItems = parsedRows.filter((row) =&gt; !FACILITY_SUBSIDY_CODES.has(row.benefitCode));
-const surchargeRate = BigNumber.max(isHoliday ? '0.30' : '0', isNight ? '0.20' : '0');
-const totalCopay = copayItems.reduce(
-  (acc, item) =&gt; acc.plus(new BigNumber(item.baseAmount).times(surchargeRate.plus(1)).dp(0, BigNumber.ROUND_FLOOR)),
-  new BigNumber(0),
-);</code></pre>
+          <pre class="cs-code"><code>// partner-menu-auth.guard.ts — Reflector 메타데이터 기반 계정×메뉴 권한 검증 (4개 앱 독립 JWT 분리)
+const requiredMenuId = this.reflector.get&lt;number&gt;(MENU_ID_METADATA_KEY, handler) ?? this.reflector.get&lt;number&gt;(MENU_ID_METADATA_KEY, cls);
+const hasMenu = await globalPrisma.partnerAccountPartnerMenu.findUnique({
+  where: { partnerAccountId_partnerMenuId: { partnerAccountId: user.id, partnerMenuId: requiredMenuId } },
+});
 
-          <h4 class="cs-h4">2. 프로시저 매핑 명세·단일 루틴 파일로 먼저 관리한 뒤 <code>NestJS · Prisma · Kysely</code>로 바꾼 과정</h4>
-          <ul class="cs-list">
-            <li><strong>1단계 · 두 가지 프로시저 관리 파일로 먼저 영향 범위와 이력 통제</strong>: 기존 PHP 서버는 REST 주소가 아니라 5자리 호출 코드(예: <code>C0127 · F0001 · H0023</code>)를 받아 설정 파일에서 경로를 찾고 DB 스토어드 프로시저(524개)·함수(59개)를 호출하는 구조라 코드만 봐서는 연결 관계를 찾기 어려웠습니다. 그래서 <strong>① <code>화면 위치 ↔ 5자리 호출 코드 ↔ 프로시저명(sp_...) ↔ 입출력 JSON·반환 코드</code>와 수정 이력을 정리한 프로시저 관리 문서</strong>를 만들어 수정할 때마다 먼저 열어 확인했고, <strong>② 버전 관리 밖 583개 루틴 본문을 단일 코드 파일(<code>create-if-not-exists-routines.ts</code>, 약 2.8만 줄)</strong>로 추출해 실서버 <code>mysqldump</code>와 정규식 비교(Diff) 후 반영했습니다.</li>
-            <li><strong>2단계 · 관리 파일 운영의 한계를 겪고 <code>NestJS + Prisma + Kysely</code>로 전환</strong>: 관리 파일 덕분에 실서버 임의 수정 사고는 막았지만, 기능 하나를 고칠 때마다 매핑 명세 파일과 2.8만 줄짜리 SQL 문자열 파일을 함께 뒤져야 했고 동시 수정 충돌과 컬럼 오타 미검증, 모호한 정수 반환값(<code>rtn_code: -1~-20</code>) 의존 한계가 남았습니다. 이를 해결하기 위해 <code>/api/v2</code>로 <strong>NestJS</strong>를 도입하면서 일반 스키마·CRUD는 <code>Prisma</code>로, 기존 프로시저가 맡던 복잡한 다중 조인·집계는 <strong><code>.prisma</code> 스키마에서 DB 타입을 자동 생성해 쓰는 <code>Kysely</code></strong>로 쪼개 옮겼고, 수기 매핑 명세표는 <code>Nestia</code> 자동 생성 타입 SDK(<code>@bodumcare/api-sdk</code>)와 Swagger가 대신하게 바꿨습니다.</li>
-          </ul>
+// bills.spec.ts — 실운영 센터 등급·감경·한도초과 케이스 정답 스냅샷(createBillTestCases) 자동 대조
+expect(isEqual(assertPrune&lt;CreateBillExpected&gt;(await billsService.issueBill(testFixture)), expectedSnapshot)).toBe(true);</code></pre>
         `,
       },
       {
         id: "nx-docker-pki",
         badge: "03",
-        label: "Nx 통합 · 윈도우 원클릭 세팅 GUI · PKI 분리",
-        title: "Nx 모노레포 도입과 이틀 걸리던 Windows 로컬 도메인·3개 DB·멀티 앱 세팅을 버튼 하나로 묶은 관리 프로그램",
-        meta: "Nx 20 · scripts/local.ts · Windows 로컬·DB 원클릭 관리 GUI · Verdaccio SDK · crosscert(:9090)",
+        label: "프로시저 로컬 원클릭 GUI & 사내 Verdaccio",
+        title: "프로시저·3개 물리 DB 때문에 이틀 걸리던 로컬 세팅 원클릭 GUI와 원본 비공개 사내 Verdaccio 아키텍처",
+        meta: "Nx 20 · Windows 로컬·DB 원클릭 관리 GUI · 583개 루틴 자동 시딩 · 사내 Verdaccio ACL 격리",
         html: `
           <p class="cs-lead">
-            10개 웹·앱·서버가 각기 다른 번들러로 흩어져 있었을 뿐 아니라, 기존 도메인 기반 PHP 구조 때문에 개발자 PC(Windows) 한 대에 로컬 환경을 꾸리려면 <code>hosts</code> 도메인 등록부터 사내 레지스트리, Docker 네트워크, 3개 물리 DB 대용량 덤프 복원, 터미널 7개 실행까지 수십 단계의 매뉴얼을 따라 하느라 이틀씩 걸렸습니다. <strong><code>Nx</code>로 빌드·개발 체인을 하나로 묶고, 복잡한 로컬·DB 세팅과 서버 기동을 클릭만으로 처리하는 윈도우용 관리 프로그램</strong>을 직접 만들어 팀 온보딩과 일상 개발 속도를 끌어올렸습니다.
+            583개 스토어드 프로시저와 3개 물리 MariaDB, 도메인 분기 PHP 구조가 겹쳐 개발자 PC 한 대에 로컬 환경을 세팅하는 데만 이틀씩 걸렸고, 외주 개발사와 협업할 때도 핵심 정산 로직과 DB 스키마가 담긴 모노레포 소스를 함부로 열어줄 수 없었습니다. <strong>3개 DB·루틴 시딩과 서버 기동을 버튼으로 묶은 윈도우용 원클릭 관리 GUI</strong>와 <strong>사내 <code>Verdaccio</code> 프라이빗 레지스트리 기반 패키지 격리 체계</strong>를 직접 구축해 두 문제를 함께 풀었습니다.
           </p>
 
-          <h4 class="cs-h4">1. 왜 로컬 환경 세팅에만 이틀이 걸렸나, 그리고 어떻게 묶었나</h4>
+          <h4 class="cs-h4">1. 왜 프로시저와 3개 물리 DB 때문에 로컬 환경 구축이 그토록 어려웠나, 그리고 어떻게 묶었나</h4>
           <ul class="cs-list">
-            <li><strong>수작업이 많았던 기존 Windows 로컬 세팅</strong>: Apache VirtualHost가 도메인별로 구형 PHP와 새 NestJS(<code>/v2</code>)를 분기하는 구조라 관리자 권한으로 Windows <code>System32\\drivers\\etc\\hosts</code>를 열어 <code>local-api · local-www · dev-www · local-biz · local-biz-api · local-biz-partner · verdaccio</code> 등 로컬 도메인 10여 개를 직접 등록해야 했습니다. 이어서 <code>Volta</code> 버전 고정 → 환경별 <code>.env</code> 설정 → 사내 <code>Verdaccio</code> 로그인 → Docker 네트워크(<code>verdaccio_repo</code>) 생성 → <strong>3개 물리 MariaDB(운영·로그·재활) 초기 스키마·권한 및 대용량 프로시저 덤프 복원(<code>datadir</code> 초기화 포함)</strong> → 외부 패키지 11종 패치(<code>patch-package</code>) → 터미널 7개 개별 기동까지 한 단계만 빠져도 실행이 막혔습니다.</li>
-            <li><strong><code>Nx 20</code> 도입으로 빌드 순서·문서·패키지 통합</strong>: 개인 PC에 흩어져 있던 고시·기획 문서 220여 건을 저장소 <code>doc/</code>으로 모으고, 번들러가 다른 10개 앱(<code>Webpack 5 · RN Metro · Next 15 · Vite · Nest</code>)과 6개 공통 패키지를 <code>Nx</code>로 통합했습니다. <code>npm install</code> 직후 11종 패키지 패치와 3개 DB Prisma 타입 생성이 자동 실행(<code>postinstall</code>)되고, <code>nx run-many -t dev</code>의 그래프 재탐색 지연은 <code>prebuild</code> 1회 후 7개 앱을 즉시 병렬 기동하는 <code>scripts/local.ts</code>(<code>npm run local</code>, 프론트 단독 <code>-f</code> 옵션 지원)로 줄였습니다.</li>
-            <li><strong>윈도우용 원클릭 로컬·DB 세팅 &amp; 서비스 관리 GUI 프로그램 제작</strong>: 매뉴얼을 보며 명령어를 치는 대신 <strong>① Windows <code>hosts</code> 로컬 도메인·환경변수 점검, ② Docker 컨테이너 및 3개 물리 MariaDB 초기 세팅·덤프 재적용, ③ 전체/개별 앱 원클릭 시작·중지, ④ 프로세스 PID와 실제 TCP 포트(<code>:53306 · :50001 · :50002 · :8888 · :5173 · :9090</code>) 이중 상태 감시, ⑤ <code>@bodumcare/api-sdk</code> 원클릭 재생성, ⑥ 탭별 실시간 로그 확인 및 로컬 도메인 브라우저 열기</strong>를 한 화면에 담아 당일 바로 개발에 착수할 수 있게 만들었습니다.</li>
+            <li><strong>프로시저 권한·볼륨 초기화·로컬 도메인 분기가 겹친 세팅 장벽</strong>: ① <code>Prisma migrate</code>만으로는 524개 프로시저·59개 함수가 생성되지 않아 로컬에서 기존 화면들이 동작하지 않았고, 실서버에서 떠온 덤프마다 내부망 IP에 묶인 <code>DEFINER</code> 계정과 루틴 생성 권한(<code>log_bin_trust_function_creators</code>)이 로컬 DB와 충돌했습니다. ② 운영·감사로그·인지재활 3개 물리 MariaDB 덤프는 컨테이너 볼륨(<code>datadir</code>)이 완전히 비어 있을 때만 초기화되어 덤프를 갱신할 때마다 볼륨을 수동 정리해야 했으며, ③ Apache 도메인 분기 구조 때문에 관리자 권한 Windows <code>hosts</code>에 로컬 도메인 10여 개를 등록하고 <code>Volta</code>·외부 패키지 패치 11종·터미널 7개 개별 실행까지 맞춰야 했습니다.</li>
+            <li><strong><code>Nx 20</code> 통합과 3개 물리 DB·583개 루틴 자동 시딩 표준화</strong>: 산재한 고시·기획 문서를 저장소 <code>doc/</code>으로 모으고 번들러가 다른 10개 앱·6개 패키지를 <code>Nx</code>로 통합했습니다. Docker 초기 스크립트(<code>1.initialize.sql</code>)와 시딩(<code>seed.ts → createIfNotExistsRoutines</code>)으로 3개 물리 DB·Docker 대역 계정 권한·583개 루틴이 한 번에 구성되게 표준화하고, <code>prebuild</code> 1회 후 의존성 재탐색을 생략해 7개 앱을 즉시 띄우는 <code>scripts/local.ts</code>를 만들었습니다.</li>
+            <li><strong>윈도우용 원클릭 로컬·DB 세팅 &amp; 서비스 관리 GUI 제작</strong>: 매뉴얼을 보며 명령어를 치는 대신 <strong>① Windows <code>hosts</code> 로컬 도메인·환경변수 점검, ② Docker 컨테이너 및 3개 물리 MariaDB 볼륨 초기화·루틴 시딩 재적용, ③ 전체/개별 앱 원클릭 시작·중지, ④ 프로세스 PID와 실제 TCP 포트(<code>:53306 · :50001 · :50002 · :8888 · :5173 · :3000</code>) 이중 상태 감시, ⑤ <code>@bodumcare/api-sdk</code> 원클릭 재생성, ⑥ 탭별 실시간 로그 확인 및 로컬 도메인 열기</strong>를 한 화면에 담아 당일 바로 개발에 착수할 수 있게 만들었습니다.</li>
           </ul>
 
           <div class="cs-svg-box">
             <div class="cs-svg-head">
-              <strong>직접 제작한 윈도우용 로컬 개발 환경 · 3개 DB 세팅 · 멀티 앱 관리 GUI 구성</strong>
-              <span>Windows hosts 도메인 · Docker 3개 물리 MariaDB 덤프 초기화 · PID + 실제 TCP 포트 이중 감지 · SDK 재생성</span>
+              <strong>직접 제작한 윈도우용 로컬 개발 환경 · 3개 DB/583개 루틴 세팅 · 멀티 앱 관리 GUI 구성</strong>
+              <span>Windows hosts 도메인 · Docker 3개 물리 MariaDB·프로시저 자동 시딩 · PID + 실제 TCP 포트 이중 감지 · SDK 재생성</span>
             </div>
             <svg viewBox="0 0 1040 152" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="윈도우 로컬 개발 환경 및 DB 원클릭 관리 GUI 구성도">
               <rect x="2" y="4" width="1036" height="144" rx="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
-              <text x="18" y="27" font-size="11.5" font-weight="700" fill="#F8FAFC">BodumCare Local Manager (Windows GUI) — 초기 도메인·DB 세팅 및 멀티 앱 통합 제어</text>
-              <rect x="654" y="11" width="118" height="22" rx="4" fill="#1E293B" stroke="#334155" />
-              <text x="713" y="26" text-anchor="middle" font-size="9.6" font-weight="700" fill="#93C5FD">⚙ hosts · DB 초기화</text>
+              <text x="18" y="27" font-size="11.5" font-weight="700" fill="#F8FAFC">BodumCare Local Manager (Windows GUI) — 초기 도메인·3개 DB/루틴 세팅 및 멀티 앱 통합 제어</text>
+              <rect x="646" y="11" width="126" height="22" rx="4" fill="#1E293B" stroke="#334155" />
+              <text x="709" y="26" text-anchor="middle" font-size="9.5" font-weight="700" fill="#93C5FD">⚙ hosts · DB/루틴 초기화</text>
               <rect x="780" y="11" width="116" height="22" rx="4" fill="#1D4ED8" />
               <text x="838" y="26" text-anchor="middle" font-size="9.6" font-weight="700" fill="#FFFFFF">▶ 전체 서비스 기동</text>
               <rect x="904" y="11" width="118" height="22" rx="4" fill="#0F766E" />
               <text x="963" y="26" text-anchor="middle" font-size="9.6" font-weight="700" fill="#FFFFFF">↻ api-sdk 재생성</text>
 
               <rect x="18" y="42" width="320" height="68" rx="6" fill="#1E293B" />
-              <text x="30" y="60" font-size="10.2" font-weight="700" fill="#38BDF8">1. Windows 초기 환경 · 물리 DB 원클릭 세팅</text>
+              <text x="30" y="60" font-size="10.2" font-weight="700" fill="#38BDF8">1. Windows 초기 환경 · 물리 DB/루틴 세팅</text>
               <text x="30" y="78" font-size="9.6" fill="#CBD5E1">· 관리자 hosts 도메인 10여 개(local-api·www·biz) 점검/등록</text>
-              <text x="30" y="95" font-size="9.6" fill="#CBD5E1">· Docker 네트워크 + 3개 MariaDB 스키마·권한·덤프 자동 복원</text>
+              <text x="30" y="95" font-size="9.6" fill="#CBD5E1">· 3개 MariaDB 스키마·DEFINER 권한·583개 루틴 자동 시딩</text>
 
               <rect x="350" y="42" width="424" height="68" rx="6" fill="#1E293B" />
               <text x="364" y="60" font-size="10.2" font-weight="700" fill="#4ADE80">2. 멀티 컨테이너 · NestJS · 프론트 상태 이중 감시 (PID + TCP 포트)</text>
-              <text x="364" y="79" font-size="9.6" font-family="monospace" fill="#E2E8F0">● mariadb :53306   ● apache-php :443   ● crosscert :9090</text>
-              <text x="364" y="96" font-size="9.6" font-family="monospace" fill="#E2E8F0">● api :50001       ● biz-api :50002    ● staff :8888 · partner :5173</text>
+              <text x="364" y="79" font-size="9.6" font-family="monospace" fill="#E2E8F0">● mariadb(3종) :53306  ● apache-php :443  ● website(PDF) :3000</text>
+              <text x="364" y="96" font-size="9.6" font-family="monospace" fill="#E2E8F0">● api :50001          ● biz-api :50002   ● staff :8888 · partner :5173</text>
 
               <rect x="786" y="42" width="236" height="68" rx="6" fill="#1E293B" />
               <text x="798" y="60" font-size="10.2" font-weight="700" fill="#FDE047">3. 빌드 · 실시간 로그 · 브라우저</text>
               <text x="798" y="78" font-size="9.6" fill="#CBD5E1">· prebuild 1회 후 의존성 생략 병렬 기동</text>
               <text x="798" y="95" font-size="9.6" fill="#CBD5E1">· 앱별 로그 탭 분리 &amp; 로컬 도메인 열기</text>
 
-              <text x="18" y="131" font-size="9.8" fill="#94A3B8">효과: 터미널 7개 수동 명령어 입력 및 수십 단계 매뉴얼 설정 제거 → 신규 인원·외주 협업 시 로컬 환경 구축 이틀 → 당일 착수</text>
+              <text x="18" y="131" font-size="9.8" fill="#94A3B8">효과: 프로시저 권한·3개 DB 볼륨 수동 초기화 및 터미널 7개 명령어 제거 → 신규 인원 로컬 환경 구축 이틀 → 당일 착수</text>
             </svg>
           </div>
 
-          <div class="cs-grid-2">
-            <figure class="cs-fig">
-              <a href="/shots/bodum-monorepo-tree.webp">
-                <img src="/shots/bodum-monorepo-tree.webp" alt="Nx 단일 모노레포 apps 멀티 앱 디렉터리 구조" loading="lazy" />
-              </a>
-              <figcaption><strong>Nx 모노레포 <code>apps/</code> 구조</strong> — <code>api · biz-api</code> 백엔드와 <code>staff · protector · partner · bas · website · admin · tapbrain</code> 클라이언트를 단일 워크스페이스에서 통합 제어합니다.</figcaption>
-            </figure>
-            <figure class="cs-fig">
-              <a href="/shots/bodum-pki-cert.webp">
-                <img src="/shots/bodum-pki-cert.webp" alt="공동인증 PKI 보안툴킷 설치 검수 확인서" loading="lazy" />
-              </a>
-              <figcaption><strong>공동인증 PKI 단일 컨테이너 분리 검수</strong> — C 네이티브 모듈을 단일 <code>:9090</code> 컨테이너에 고정해 파드 증설에 따른 추가 과금을 막았습니다.</figcaption>
-            </figure>
-          </div>
+          <figure class="cs-fig">
+            <a href="/shots/bodum-monorepo-tree.webp">
+              <img src="/shots/bodum-monorepo-tree.webp" alt="Nx 단일 모노레포 apps 멀티 앱 디렉터리 구조" loading="lazy" />
+            </a>
+            <figcaption><strong>Nx 모노레포 <code>apps/</code> · <code>packages/verdaccio/</code> 구조</strong> — 내부 코어 앱들은 단일 워크스페이스에서 통합 관리하고, 외주 공유 대상만 별도 패키지로 분리 발행합니다.</figcaption>
+          </figure>
 
-          <h4 class="cs-h4">2. 사내 개발자·기획자·외주 파트너사와 협업한 방식과 공동인증 컨테이너 분리</h4>
+          <h4 class="cs-h4">2. 외주 협업 시 코어 소스 유출을 막은 사내 <code>Verdaccio</code> 레지스트리와 팀 협업 기준</h4>
           <ul class="cs-list">
-            <li><strong>구두 전달 대신 API 요청서 양식과 짧은 대면 확정</strong>: 메신저 말로만 API를 추가·수정하다 스펙이 어긋나던 문제를 줄이기 위해, 급한 요청도 저장소 안의 <code>신규_API_요청</code> 마크다운 양식(<code>YYYYMMDD_요청자_담당자.md</code>)으로 먼저 남기고 담당 개발자들과 공유했습니다. 기획서에서 빠진 예외가 보이면 기획자까지 바로 짧은 회의를 열어 그 자리에서 기준을 확정했습니다.</li>
-            <li><strong>코딩 가이드·공용 ESLint와 백엔드 비공개 <code>Verdaccio</code> SDK 공유</strong>: 작업자마다 코드 스타일이 갈라지지 않도록 불변성(<code>let</code> 지양), 모호한 <code>info/data</code> 네이밍 금지, Safari 날짜 호환(<code>dayjs</code> 통일), 배럴 파일(<code>index.ts</code>) 금지 등을 <code>coding-guidelines.md</code>와 공용 ESLint 패키지(<code>@smartbig/eslint-config</code>)로 맞췄습니다. 외주 프론트 협업 시에는 백엔드 저장소를 열지 않고 자동 생성된 <code>@bodumcare/api-sdk</code>만 사내 <code>Verdaccio</code> 읽기 전용 계정으로 배포해 스펙 오해 없이 작업했습니다.</li>
-            <li><strong><code>WAS 수 × 도메인 수</code> 공동인증 추가 라이선스 비용 방지</strong>: 양대 공동인증 벤더(KICA·CrossCert) 사전 검증에서 API 파드를 2~6개로 늘리면 라이선스 비용이 비례 증가하는 과금 조건을 확인하고, 리눅스 C 모듈(<code>libUSToolkit.so</code>)을 <strong>단일 <code>crosscert(:9090)</code> 컨테이너 1대에 분리</strong>해 내부 REST로만 호출하도록 설계했습니다.</li>
+            <li><strong>왜 사내 <code>Verdaccio</code>를 구축해 패키지를 분리했나</strong>: 모바일 앱이나 외부 연동 화면을 외주 개발사·계약 인력과 협업할 때, 핵심 청구·세무 정산 로직과 3개 물리 DB 스키마가 모두 담긴 모노레포 원본 저장소 권한을 외부에 열어줄 수 없었습니다.</li>
+            <li><strong>타입 SDK·공통 모듈만 분리 발행하고 계정별 권한(<code>ACL</code>) 격리</strong>: 백엔드 컨트롤러·DTO에서 <code>Nestia</code>로 요청·응답 타입과 호출 함수만 자동 추출한 <strong><code>@bodumcare/api-sdk · @biz/api-sdk</code></strong>, 공통 유틸·UI(<code>@bodumcare/common-function · common-styled-component</code>), 공용 린트(<code>@smartbig/eslint-config</code>), 착수용 스켈레톤만 사내 <code>Verdaccio</code>에 발행했습니다. <code>config.yaml</code>에서 발행(<code>publish/unpublish</code>) 권한은 사내 코어 개발자로 제한하고 외주 작업자에게는 <strong>읽기 전용(<code>readonly</code>) 토큰</strong>만 발급해, <strong>백엔드 원본 코드는 한 줄도 노출하지 않으면서도 최신 API 타입과 동일한 린트 규칙으로 독립 개발</strong>할 수 있게 만들었습니다.</li>
+            <li><strong>구두 요청 대신 API 요청서 마크다운 양식과 코딩 가이드 자동화</strong>: 급한 변경도 메신저 말로만 넘기지 않고 저장소 내 <code>신규_API_요청</code> 양식(<code>YYYYMMDD_요청자_담당자.md</code>)으로 먼저 남겼으며, 기획 공백이 보이면 기획자까지 바로 짧은 회의를 열어 기준을 확정했습니다. 불변성(<code>let</code> 지양), 모호한 <code>info/data</code> 네이밍 금지, Safari 호환 <code>dayjs</code>, 배럴 파일(<code>index.ts</code>) 금지 규칙도 <code>coding-guidelines.md</code>와 공용 ESLint 패키지로 묶어 사내·외주 코드 품질을 통일했습니다.</li>
           </ul>
         `,
       },
