@@ -54,6 +54,52 @@ const PAPYRUS_ERD_SVG = `
 </div>
 `;
 
+const PAPYRUS_COUNTRY_ARCH_SVG = `
+<div class="cs-svg-box">
+  <div class="cs-svg-head">
+    <strong>국가 통합 아카이브(CountryDetail) 도메인 구성 — 현대 국가와 과거 국가를 아우르는 4개 영역</strong>
+    <span>Layout Route 고정 탭바 · 현대/과거국가 O(1) 통합 인덱스 · 역방향 연결 조회 상한(60건)</span>
+  </div>
+  <svg viewBox="0 0 1040 148" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="파피루스 국가 통합 아카이브 4개 도메인 구조도">
+    <rect x="2" y="6" width="250" height="136" rx="6" fill="#EEF2FF" stroke="#334687" stroke-width="1.5" />
+    <rect x="2" y="6" width="250" height="26" rx="6" fill="#334687" />
+    <text x="14" y="23" font-size="11.2" font-weight="700" fill="#FFFFFF">1. 통치 · 행정 · 정치 세력</text>
+    <text x="14" y="49" font-size="10.3" fill="#1E293B">· 정부·행정: 역대 수반 타임라인</text>
+    <text x="14" y="68" font-size="10.3" fill="#1E293B">· 내각 각료 구성 · 중앙부처 조직 트리</text>
+    <text x="14" y="87" font-size="10.3" fill="#1E293B">· 관직·직책 정본과 임기 이력 연결</text>
+    <text x="14" y="106" font-size="10.3" fill="#1E293B">· 정당·선거: 이념 스펙트럼 · 의석 · 계보</text>
+    <text x="14" y="126" font-size="9.6" font-weight="700" fill="#334687">개명(Alias) vs 합당·분당(Transition) 분리</text>
+
+    <rect x="264" y="6" width="250" height="136" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
+    <rect x="264" y="6" width="250" height="26" rx="6" fill="#1E293B" />
+    <text x="276" y="23" font-size="11.2" font-weight="700" fill="#FFFFFF">2. 과거국가 계보 · 사건 · 인물</text>
+    <text x="276" y="49" font-size="10.3" fill="#334155">· 현대 영토 위 과거국가 계승 타임라인</text>
+    <text x="276" y="68" font-size="10.3" fill="#334155">· 건국·독립·정권교체·종주/번속 관계</text>
+    <text x="276" y="87" font-size="10.3" fill="#334155">· 해당 국가 참여 사건 연표 · 역할 필터</text>
+    <text x="276" y="106" font-size="10.3" fill="#334155">· 소속 인물 · 가문 · 직책 재임자 조회</text>
+    <text x="276" y="126" font-size="9.6" font-weight="700" fill="#334155">역방향 참조 병렬 조회 + 60건 상한 분리</text>
+
+    <rect x="526" y="6" width="254" height="136" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
+    <rect x="526" y="6" width="254" height="26" rx="6" fill="#1E293B" />
+    <text x="538" y="23" font-size="11.2" font-weight="700" fill="#FFFFFF">3. 영토 변천 · 지리 · 군사 · 조약</text>
+    <text x="538" y="49" font-size="10.3" fill="#334155">· 영토 변천: 얻고 잃은 지역·면적·근거 조약</text>
+    <text x="538" y="68" font-size="10.3" fill="#334155">· 지리·행정구역 · 인프라 · 자연지형 · 자원</text>
+    <text x="538" y="87" font-size="10.3" fill="#334155">· 군사: 참전 전쟁사 · 개전 원장 · 정규 부대</text>
+    <text x="538" y="106" font-size="10.3" fill="#334155">· 조약·협정: 체결 당사국 · 세부 조항 원문</text>
+    <text x="538" y="126" font-size="9.6" font-weight="700" fill="#334155">사건 상세(영토·개전·부대)와 양방향 귀속</text>
+
+    <rect x="792" y="6" width="246" height="136" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
+    <rect x="792" y="6" width="246" height="26" rx="6" fill="#1E293B" />
+    <text x="804" y="23" font-size="11.2" font-weight="700" fill="#FFFFFF">4. 경제 · 교역 · 기업 · 민족</text>
+    <text x="804" y="49" font-size="10.3" fill="#334155">· 경제·개발·인구 지표 및 국채 금리 추이</text>
+    <text x="804" y="68" font-size="10.3" fill="#334155">· 교역: 시대·상대국별 주요 수출입 구조</text>
+    <text x="804" y="87" font-size="10.3" fill="#334155">· 기업: 주요 산업·기업과 기술 사건 연결</text>
+    <text x="804" y="106" font-size="10.3" fill="#334155">· 민족 구성 및 시대별 인구·이주 맥락</text>
+    <text x="804" y="126" font-size="9.6" font-weight="700" fill="#334155">과거국가 진입 시 현대 전용 탭 URL 정리</text>
+  </svg>
+</div>
+`;
+
 const BODUMCARE_ARCH_SVG = `
 <div class="cs-svg-box">
   <div class="cs-svg-head">
@@ -127,18 +173,18 @@ const CASE_STUDIES = {
     kicker: "자체 서비스 개발 · 1인 기획 · 데이터 모델링 · 풀스택 구축 및 예비창업패키지 발표 심사 (2025.12 ~ 진행 중)",
     title: "Papyrus — 사건·국가·인물을 시간과 관계로 엮은 아카이브",
     summary:
-      "위키나 뉴스 기사에서 문서 한 장짜리 줄글로 끊겨 있는 과거 역사부터 현대 정치·외교·경제·기술 이슈까지의 사건·국가·인물·조직(정당·군부대)을 기간과 역할이 있는 관계형 테이블과 외래키(ID)로 묶어, 시대별 정세 지도·3D 지구본, 가계도·촌수, 2D·3D 인과 흐름도를 화면 이동 없이 넘나들며 탐색하는 서비스입니다. 새 사건을 등록할 때마다 기존 국가·인물·사건 수십 건을 일일이 찾아 연결해야 하는 번거로움과 오연결을 줄이기 위해 원문에서 초안을 뽑되 실제 DB 연결은 서버 코드가 검증하는 입력 보조 AI를 함께 만들었고, 예비창업패키지 사업계획서 작성·발표 심사를 거치며 사용자 탐색 동선까지 점검했습니다.",
+      "위키나 뉴스 기사에서 문서 한 장짜리 줄글로 끊겨 있는 과거 역사부터 현대 정치·외교·경제·기술 이슈까지, 국가(통치·내각·정당·과거국가 계보·영토 변천·지리·조약·경제)와 사건(참여국 역할·당시 정상 비교·개전 원장·전력 수치·인과 흐름), 인물(가계도·촌수)을 관계형 테이블과 외래키(ID)로 엮어 화면 이동 없이 탐색하는 아카이브입니다. 제출용 7p PDF에 다 담지 못한 국가 통합 아카이브와 사건 상세·비교 도메인 설계까지 이곳에 함께 정리했습니다.",
     links: [],
     tabs: [
       {
         id: "country-globe",
         badge: "01",
-        label: "연도별 세계 정세와 국가 모델",
-        title: "연도를 고르면 당시 세계 정세와 국가별 사건을 한 화면에 펼치는 시공간 지도·지구본",
-        meta: "Spring Boot · JPA (Polity · HistoricalCountry) · chrono-globe.lib.ts",
+        label: "연도별 정세 지도·동시 통치 비교",
+        title: "연도를 고르면 당시 각국 원수·전쟁·동맹과 동시 통치 비교표를 한 화면에 펼치는 지도·지구본",
+        meta: "Spring Boot · JPA (Polity · HistoricalCountry · SovereignReign) · chrono-globe.lib.ts",
         html: `
           <p class="cs-lead">
-            상단 연도 슬라이더에서 원하는 시점을 고르면 위키에서 국가별 문서를 따로 열지 않아도 당시 각국의 정상, 나라 사이의 전쟁(적색)·동맹(청색) 관계선, 각 나라에서 일어난 사건들이 지도와 3D 지구본 위에 한꺼번에 펼쳐지는 핵심 탐색 기능입니다.
+            상단 연도 슬라이더에서 원하는 해를 고르면 국가별 문서를 따로 찾아다닐 필요 없이 당시 존재했던 나라들의 원수·정부수반, 국가 간 전쟁(적색)·동맹(청색) 관계선, 발생 사건이 지도·3D 지구본에 펼쳐지고 하단에는 <strong>그해 각국의 동시 통치·교전·동맹 비교표</strong>가 함께 열리는 진입 화면입니다.
           </p>
 
           ${PAPYRUS_ERD_SVG}
@@ -151,19 +197,19 @@ const CASE_STUDIES = {
                   <source src="/shots/papyrus-globe-loop.mp4" type="video/mp4" />
                 </video>
               </div>
-              <figcaption><strong>시대별 3D 지구본 (실제 동작)</strong> — 선택한 연도 구간에 맞춰 국가별 사건 기둥과 지역 간 연결선이 표시됩니다.</figcaption>
+              <figcaption><strong>시대별 3D 지구본 (실제 동작)</strong> — 선택한 연도 구간에 맞춰 국가별 사건 기둥과 지역 간 연결선이 입체로 표시됩니다.</figcaption>
             </figure>
             <figure class="cs-fig">
-              <a href="/shots/papyrus-atlas1918.webp">
-                <img src="/shots/papyrus-atlas1918.webp" alt="1918년 세계 정세 및 국가별 사건 지도" loading="lazy" />
+              <a href="/shots/papyrus-reign-compare.webp">
+                <img src="/shots/papyrus-reign-compare.webp" alt="1918년 수장 지도 및 하단 16개국 동시 통치·교전·동맹 비교표 화면" loading="lazy" />
               </a>
-              <figcaption><strong>1918년 정세 지도 (클릭 시 확대)</strong> — 당시 존재했던 국가별 원수와 교전(적색)·동맹(청색) 관계선, 우측 교전 현황이 함께 바뀝니다.</figcaption>
+              <figcaption><strong>수장 지도와 동시 통치 비교표 (클릭 시 확대)</strong> — 군주·국가원수·정부수반 필터와 함께, 선택한 해 각국의 칭호·재위 연차·교전(적색)·동맹(청색) 상대를 한 표에서 대조합니다.</figcaption>
             </figure>
           </div>
 
           <h4 class="cs-h4">1. 구현하며 겪은 고민 — 왜 단일 국가 코드로 저장할 수 없었나</h4>
           <ul class="cs-list">
-            <li><strong>존속 기간(시작~종료 연도)을 가진 국가 분리</strong>: 처음엔 나라를 고정 국가 코드 하나로 묶으려 했으나, 1950년 기사의 ‘러시아’는 소련이고 2024년의 ‘러시아’는 러시아 연방처럼 시대마다 실체가 달랐습니다. 나라를 존속 기간이 있는 엔티티로 분리해 선택한 연도에 실제 존재했던 국가와 재임 정상만 지도에 올라오게 했습니다.</li>
+            <li><strong>존속 기간(시작~종료 연도)을 가진 국가 분리</strong>: 처음엔 나라를 고정 국가 코드 하나로 묶으려 했으나, 1950년 기사의 ‘러시아’는 소련이고 2024년의 ‘러시아’는 러시아 연방처럼 시대마다 실체가 달랐습니다. 나라를 존속 기간이 있는 엔티티로 분리해 선택한 연도에 실제 존재했던 국가와 재임 정상만 지도와 비교표에 올라오게 했습니다.</li>
             <li><strong>국가 교체와 체제·정권 교체 구분</strong>: 나라 자체가 바뀐 교체와 같은 국가 안의 헌정·정권 교체를 구분해 저장해, 연표에서 ‘제몇 대 정상·원수’를 이어 셀지 새로 시작할지 기준을 맞췄습니다.</li>
             <li><strong>영토가 이동한 나라의 연속성 유지</strong>: 중화민국처럼 관할 영토가 대륙(1912~1949)과 대만(1945~)으로 달라진 경우 두 행으로 쪼개면 헌법과 총통 대수가 끊기므로, 국가 본체는 하나로 두고 <strong>‘현대 영토 연결 테이블’ 쪽에 기간</strong>을 달아 해결했습니다.</li>
           </ul>
@@ -184,14 +230,152 @@ return { lat: baseCoord.lat + Math.sin(angle) * radius, lng: baseCoord.lng + Mat
         `,
       },
       {
+        id: "country-archive",
+        badge: "02 · 웹 상세",
+        label: "국가 통합 아카이브 (통치·영토·조약)",
+        title: "통치·내각·정당·과거국가 계보·영토 변천·지리·조약·경제를 하나로 엮은 국가 아카이브 설계",
+        meta: "CountryDetailShell · cabinets · political-parties · territory-changes · EntityGraphService.java",
+        html: `
+          <p class="cs-lead">
+            제출용 7p PDF에는 지면 한계로 다 싣지 못했던 <strong>국가(<code>Country</code>) 본체 화면과 데이터 설계</strong>입니다. 국가 하나를 열면 단순 개요 글이 아니라 <strong>정부·행정(역대 수반 타임라인 · 내각 각료 구성 · 중앙부처 조직도), 정당·선거, 과거국가 계보(건국·독립·정권교체·종주/번속), 영토 변천, 지리·행정구역(인프라·자연지형·자원 매장지 지도), 군사·전쟁사, 조약·협정, 경제·국채 통계·교역·기업·민족</strong>까지 13개 하위 탭이 외래키로 맞물려 이어집니다.
+          </p>
+
+          ${PAPYRUS_COUNTRY_ARCH_SVG}
+
+          <div class="cs-grid-2">
+            <figure class="cs-fig">
+              <a href="/shots/papyrus-government-era.webp">
+                <img src="/shots/papyrus-government-era.webp" alt="21세기 트럼프 2기 행정부부터 20세기 내각까지 이어지는 정부·행정·부처 카탈로그 화면" loading="lazy" />
+              </a>
+              <figcaption><strong>정부 · 내각 · 중앙부처 카탈로그 (클릭 시 확대)</strong> — 현대 행정부(트럼프 2기 행정부·각료 18명 등)부터 과거 내각까지 재임 기간 비례 막대, 여당, 각료 구성, 귀속 사건이 한 줄로 연결됩니다.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <a href="/shots/papyrus-party-detail.webp">
+                <img src="/shots/papyrus-party-detail.webp" alt="정당 정치 스펙트럼 및 존속기간·선거·내각·계보 연결 화면" loading="lazy" />
+              </a>
+              <figcaption><strong>정당 · 정치 세력 도메인 (클릭 시 확대)</strong> — 이념 스펙트럼과 존속 기간 막대, 참여 선거·내각·관련 사건·합당/분당 계보를 분리해 추적합니다.</figcaption>
+            </figure>
+          </div>
+
+          <h4 class="cs-h4">1. 현대 국가와 과거 국가를 한 셸에서 다루며 푼 라우팅·깜빡임 문제</h4>
+          <ul class="cs-list">
+            <li><strong>현대·과거국가 <code>O(1)</code> 통합 인덱스와 전용 탭 URL 자동 정리</strong>: 현대 국가와 과거 역사국가가 같은 상세 구조(<code>CountryDetail</code>)를 쓰되, 과거 국가에는 현대 전용 탭(<code>대시보드·경제통계·과거국가 목록</code> 등)이 없습니다. 두 국가 목록을 <code>Map</code> 기반 통합 인덱스로 묶고, 과거 국가 URL에 현대 전용 탭 경로로 들어오면 빈 화면 대신 기본 개요로 자동 정리하되 양쪽 모두에 있는 <code>조약</code> 탭 딥링크는 튕기지 않도록 분기했습니다.</li>
+            <li><strong>13개 대형 탭 전환 시 상단 탭바가 <code>0.55초(34프레임)</code> 사라지던 깜빡임 제거</strong>: 초기에 URL 경로(<code>location.pathname</code>)를 키로 페이지 전체에 전환 효과를 걸었더니, 같은 국가 안에서 <code>대시보드 ↔ 행정구역 ↔ 내각</code> 탭만 옮겨도 우측 화면 전체가 언마운트·재마운트되며 탭바가 34프레임 동안 사라졌다 다시 그려졌습니다. 좌측 국가 사이드바와 상단 탭바는 React Router <strong><code>Layout Route</code></strong> 바깥에 고정해 데이터와 모달 상태를 유지하고, 아래 탭 본문만 교체하도록 고쳐 깜빡임을 없앴습니다.</li>
+          </ul>
+
+          <h4 class="cs-h4">2. 정당 모델을 짤 때 버린 3가지 단순 대안과 역방향 조회 상한(<code>60건</code>)</h4>
+          <ul class="cs-list">
+            <li><strong>위키 인포박스 1:1 컬럼 · JSON(<code>extra</code>) · 일반 조직 1:1 브리지 기각</strong>: 당사 위치·이념·당원 수는 시점과 출처마다 달라 평평한 컬럼이나 JSON 문자열에 넣으면 인물 경력·선거·내각과 외래키로 이을 수 없었고, 이미 선거·원내 의석·계보 테이블을 가진 정당에 일반 조직(<code>Organization</code>) 브리지를 두는 것도 중복만 만들어 독립 엔티티로 설계했습니다.</li>
+            <li><strong>단순 개명(<code>Alias: OFFICIAL</code>) vs 합당·분당(<code>Transition</code>) 분리</strong>: 법적 동일성이 유지된 당명 변경은 같은 정당의 기간별 공식명 이력으로, 합당·분당·재창당은 새 정당 행과 계보 연결로 기준을 나눴습니다.</li>
+            <li><strong>국가 소속 인물·사건 역방향 조회 상한(<code>REVERSE_LIMIT = 60</code>)</strong>: 주요 국가 상세에서는 그 나라에 속한 사건·인물·부대·조약 등 역방향 참조가 수백~수천 건씩 달립니다. 한 번에 다 읽지 않고 조회 전용 병렬 쿼리(<code>CompletableFuture</code>)로 <strong>기본 60건 상한</strong>과 전체 건수(<code>totals</code>) 쿼리를 분리해 응답 지연을 막았습니다.</li>
+          </ul>
+
+          <pre class="cs-code"><code>// EntityGraphService.java — 국가 상세의 다중 도메인 역방향 연결을 병렬 조회하되 기본 상한(60건)과 전체 건수 분리
+public static final int ENTITY_GRAPH_REVERSE_LIMIT = 60;
+
+ProjectionContext ctx = new ProjectionContext(accountId, ENTITY_GRAPH_REVERSE_LIMIT);
+List&lt;ProjectionResult&gt; settled = runProjectionsInParallel(kind, id, ctx);
+return new EntityConnections(subject, mergeEdges(dropRedundant(settled)), extractTotals(settled));</code></pre>
+        `,
+      },
+      {
+        id: "event-domain",
+        badge: "03 · 웹 상세",
+        label: "사건 상세 (참여 역할·정상·전력·영토)",
+        title: "참여국 역할·당시 각국 수장 비교·개전 원장·전력 나비 그래프·영토 이전까지 구조화한 사건 도메인",
+        meta: "event-detail.page.tsx · contemporary-heads.lib.ts · detail-war-declaration · detail-territory",
+        html: `
+          <p class="cs-lead">
+            과거 전쟁·외교 조약부터 현대 국제 분쟁·정상회담·반도체/금리 이슈까지 모든 사건을 긴 줄글 하나에 뭉뚱그리지 않고, <strong>상위 큰 사건 속 현재 위치(흐름 띠), 당사국별 역할과 그 시점 각국 정상 비교, 개전·선전포고 원장, 양측 병력·손실률 비교 그래프, 영토 이전 기록</strong>으로 쪼개어 한눈에 비교할 수 있게 만든 사건 상세 도메인입니다.
+          </p>
+
+          <div class="cs-grid-2">
+            <figure class="cs-fig">
+              <a href="/shots/papyrus-event-actors.webp">
+                <img src="/shots/papyrus-event-actors.webp" alt="2025 이란-이스라엘 12일 전쟁 사건 상세 참여국 역할 및 당시 수장 비교 화면" loading="lazy" />
+              </a>
+              <figcaption><strong>참여국 역할 분리와 당시 수장 비교 (클릭 시 확대)</strong> — 당사국을 <code>주도 · 중재 · 관찰 · 피해</code> 역할과 국가별 소속 인물로 묶고 우측에서 <code>참여국 5곳의 당시 수장 비교</code>를 바로 엽니다.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <a href="/shots/papyrus-event-wardecl.webp">
+                <img src="/shots/papyrus-event-wardecl.webp" alt="제2차 세계대전 동부전선 상위 흐름 띠 및 개전·참전 원장 화면" loading="lazy" />
+              </a>
+              <figcaption><strong>상위 흐름 띠와 개전·참전 원장 (클릭 시 확대)</strong> — 상단에 <code>연대기 11건 중 5번째(앞·뒤 전투)</code> 위치를 표시하고, 하단에 <code>무선전 기습 · 공식 선전포고 · 동맹 의무 참전</code>을 구분해 국가 전쟁사와 양방향 연결합니다.</figcaption>
+            </figure>
+          </div>
+
+          <div class="cs-grid-2">
+            <figure class="cs-fig">
+              <a href="/shots/papyrus-evidence.webp">
+                <img src="/shots/papyrus-evidence.webp" alt="양측 진영 동원 병력 및 손실률 나비형 비교 막대 그래프 화면" loading="lazy" />
+              </a>
+              <figcaption><strong>양측 진영 전력·손실률 나비형 비교 그래프 (클릭 시 확대)</strong> — 동원 병력(<code>2.2배</code>)·손실률(<code>4.2배</code>) 우세 배수를 자동 계산하고, 사료의 추정 하한선(흐림 막대)과 한쪽만 기록된 수치를 구분해 그립니다.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <a href="/shots/papyrus-events-modern.webp">
+                <img src="/shots/papyrus-events-modern.webp" alt="21세기 현대 외교·경제·반도체 사건 목록 및 월별 위치 막대 화면" loading="lazy" />
+              </a>
+              <figcaption><strong>현대 외교·경제·기술 사건 연표 목록 (클릭 시 확대)</strong> — 쿼드 정상회의·반도체 팹 공개·국채 금리 이슈 등 현대 사건까지 동일한 기간 막대·참여국·인과 구조로 탐색합니다.</figcaption>
+            </figure>
+          </div>
+
+          <h4 class="cs-h4">실제 데이터를 넣고 화면을 실측하며 고친 4가지 설계 포인트</h4>
+          <ul class="cs-list">
+            <li><strong>1. 개별 사건에서 ‘큰 흐름의 어디쯤인지’ 안 보이던 문제와 목록 역순 버그 해결</strong>: 단일 전투 화면에 들어가면 상위 전쟁의 몇 번째 지점이고 앞뒤로 어떤 전투가 있었는지 연관 탭까지 내려가야 했고, 전체 목록 기본값을 최신순으로 두자 묶음 사건을 펼쳤을 때 세부 전개까지 거꾸로 읽혔습니다. 상세 머리에 형제 사건 중 현재 위치와 앞·뒤 이동을 보여주는 <strong>상위 흐름 띠</strong>를 올리고, 루트 목록 정렬과 분리해 묶음 안 하위 전개는 항상 시간순(과거→최신)으로 읽히게 고쳤습니다.</li>
+            <li><strong>2. 당사국 역할 세분화, ‘당시 각국 수장 동시 비교’, 개전 원장 양방향 귀속</strong>: 단순 참여국 목록만으로는 누가 선제 공격했고 누가 중재했는지 드러나지 않아 <code>주도·선포 / 대상·피해 / 중재·참관 / 일반 참여</code>로 역할을 나누고, 사건 시점과 각국 원수 재임 기간을 교차 조회해 <strong>참여국들의 당시 수장을 한 화면에서 비교</strong>하게 했습니다. 전쟁 사건의 개전·선전포고 원장은 각 당사국의 국가 상세 전쟁사에도 자동 귀속됩니다.</li>
+            <li><strong>3. 양측 전력 나비형 그래프와 ‘조망 탭 수치 0건’ 집계 누락 수정</strong>: ‘약 3,000~1만 명’ 같은 불확실한 범위·하한선 사료 수치를 좌우 대칭 막대와 배수 요약으로 시각화했습니다. 운영 중 상세 탭에는 수치가 17건 있는데 상위 묶음 조망 탭에서는 <code>수치 0</code>으로 뜨던 모순을 발견해 확인해 보니, 조망 API가 <code>사건 직접 귀속</code> 관측값만 읽고 실제 수치가 달린 <code>진영·참여국 귀속</code> 관측값을 빠뜨리고 있어 하위 진영·참여국 수치까지 함께 집계하도록 바로잡았습니다.</li>
+            <li><strong>4. 줄글 메모에 흩어지던 영토 할양·분할을 <code>event_territory_transfer</code> 테이블로 분리</strong>: 폴란드 분할이나 강화 조약 사건을 넣다 보니 기존 <code>건국·멸망</code> 칸으로는 나라가 소멸하지 않은 영토 할양을 담을 수 없어 참여국 메모에 자유 글로 적히고 있었습니다. <strong>‘내준 나라 → 받은 나라 · 지역명 · 방식(분할/할양/병합/매입/반환) · 면적·인구 · 근거 조약’</strong>을 별도 테이블로 분리해, 등록 시 피해국·수혜국 역할을 자동 채우고 국가 상세의 <code>영토 변천</code> 탭에서도 시간순으로 조회되게 풀었습니다.</li>
+          </ul>
+        `,
+      },
+      {
+        id: "mindmap",
+        badge: "04",
+        label: "대형 사건 전개와 2D·3D 인과도",
+        title: "수백 개 세부 사건이 얽힌 대형 이슈의 목록 압축, JPA 묶음 조회, 그리고 2D·3D 인과 관계도",
+        meta: "EventQueryService (JPA Batch) · docs/event-relation-mindmap-review.md · mindmap-3d.lib.ts",
+        html: `
+          <p class="cs-lead">
+            금융위기·AI 기술 경쟁·프랑스 혁명(하위 108건)처럼 긴 시간 수십~수백 개의 세부 사건이 맞물린 큰 이슈를 열었을 때, 하위 전개를 시간순으로 훑고 사건 사이의 원인→결과 연결선을 2D·3D 관계도로 추적하는 기능입니다. 실제 100개 넘는 하위 사건 데이터를 띄워 보며 드러난 가독성 문제와 쿼리 문제를 함께 고쳤습니다.
+          </p>
+
+          <div class="cs-grid-2">
+            <figure class="cs-fig">
+              <a href="/shots/papyrus-french-rev.webp">
+                <img src="/shots/papyrus-french-rev.webp" alt="프랑스 혁명 108개 하위 사건 묶음 압축 화면" loading="lazy" />
+              </a>
+              <figcaption><strong>하위 사건 묶음 압축 (클릭 시 확대)</strong> — 하위 40건 이상 대형 사건은 시기 묶음(국면)까지만 기본 펼침으로 줄이고 앞 행과 같은 연도·날짜는 생략해 첫 화면 높이를 <code>6,572px → 849px</code>로 줄였습니다.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <a href="/shots/papyrus-mindmap-3d.webp">
+                <img src="/shots/papyrus-mindmap-3d.webp" alt="3층 입체 사건 인과 관계도" loading="lazy" />
+              </a>
+              <figcaption><strong>3층 입체 인과 관계도 (클릭 시 확대)</strong> — 바닥(하위 소속) · 공중 곡선(원인→결과) · 상단 위성(공통 인물·국가)으로 높이를 분리했습니다.</figcaption>
+            </figure>
+          </div>
+
+          <h4 class="cs-h4">1. 세 단계에 걸친 화면 시행착오와 수정 기록</h4>
+          <ul class="cs-list">
+            <li><strong>1단계 · 길게 늘어지던 하위 목록 압축과 ‘Force 그래프’ 기각</strong>: 하위 108행이 전부 펼쳐져 7화면을 넘기던 목록을 ‘시기 묶음(국면)’까지만 기본으로 열도록 바꾸고 연속된 같은 날짜 표기를 생략했습니다. 처음엔 인과 관계만으로 물리 힘-기반(Force) 그래프를 띄워 봤으나, 아직 인과선이 없는 사건들이 작은 섬 여러 개로 흩어져 소속 맥락이 깨지길래 기각하고 소속 트리를 뼈대로 고정했습니다.</li>
+            <li><strong>2단계 · 평면 마인드맵 축소 문제와 ‘연결만’ 모드</strong>: 100개 넘는 마디 전체를 한 캔버스에 맞추자 글자가 점처럼 작아지고 가지를 가로지르는 인과선이 중심을 관통했습니다. 인과선이 닿은 사건과 상위 경로만 남기는 <strong><code>‘연결만’</code> 모드</strong>를 기본으로 두고, 접힌 가지로 향하는 선은 상위 마디에 묶음 배지(<code>‘×3’</code>)로 표시해 누락을 막았습니다.</li>
+            <li><strong>3단계 · 선 겹침을 줄인 3층 입체 분리</strong>: 평면 한 장에서는 소속 가지와 인과선이 겹치는 한계가 남아 <code>Three.js</code>로 높이를 <strong>① 바닥 원반(소속 계층) · ② 공중 곡선(원인→결과) · ③ 상단 위성(여러 사건에 걸친 인물·국가)</strong> 3층으로 나누고, 두 사건 사이 최단 연결 경로 추적을 구현했습니다.</li>
+          </ul>
+
+          <h4 class="cs-h4">2. 사건 상세 다중 컬렉션 조회 시 <code>N+1</code> 및 행 중복 방지</h4>
+          <p class="cs-p">
+            사건 상세 화면은 하위 사건(100+건)·참여국·인물·인과선·진영·관측 수치 등 여러 <code>@OneToMany</code> 컬렉션을 한꺼번에 읽습니다. 한 쿼리에서 다중 컬렉션을 <code>Fetch Join</code>하면 JPA <code>MultipleBagFetchException</code>과 카테시안 곱 행 폭발이 일어나기 때문에, 단건 연관은 <code>Fetch Join</code>으로 읽고 다중 컬렉션은 <code>default_batch_fetch_size</code> 기반 <code>IN</code> 묶음 조회와 읽기 전용 DTO 쿼리로 분리했습니다.
+          </p>
+        `,
+      },
+      {
         id: "spacetime",
-        badge: "02 · 웹 추가",
+        badge: "05 · 웹 상세",
         label: "지도·시간축 3D 전투 흐름도",
         title: "같은 지역을 왕복하는 전투들이 평면 지도에서 엉키는 문제를 높이(시간축)로 분리",
         meta: "space-time-cube.lib.ts · overview-spacetime-panel.tsx",
         html: `
           <p class="cs-lead">
-            동부전선이나 한국전쟁처럼 같은 도시와 전선을 밀고 밀리며 여러 번 오가는 대형 사건은 2D 지도에 선을 그으면 화살표가 한 자리에 뒤엉켜 순서를 읽을 수 없고, 반대로 연표만 보면 지리적 방향감이 사라집니다. 제출용 7p PDF에는 정지 지면 한계로 뺐던 화면입니다.
+            동부전선이나 한국전쟁처럼 같은 도시와 전선을 밀고 밀리며 여러 번 오가는 대형 사건은 2D 지도에 선을 그으면 화살표가 한 자리에 뒤엉켜 순서를 읽을 수 없고, 반대로 연표만 보면 지리적 방향감이 사라집니다. 이를 한 공간에서 동시에 읽히도록 만든 3D 시공간 조망 화면입니다.
           </p>
 
           <figure class="cs-fig">
@@ -223,7 +407,7 @@ function phasePointToDecimalYear(era?: string | null, year?: number | null, mont
       },
       {
         id: "genealogy",
-        badge: "03",
+        badge: "06",
         label: "인물 가계도와 호칭·촌수",
         title: "사건 속 인물들의 가족·혼인 맥락과 호칭·촌수를 한눈에 풀어내는 가계도",
         meta: "PersonGenealogyService (JPA) · geometry.ts · forks.tsx · kinship.ts",
@@ -264,125 +448,85 @@ export function descendantSlotWidths(nodes: FamilyTreePerson[], childrenOf: Map&
         `,
       },
       {
-        id: "mindmap",
-        badge: "04",
-        label: "대형 사건과 2D·3D 인과도",
-        title: "대형 사건의 세부 전개와 앞뒤 원인·결과 사슬을 따라가는 연표 · 2D/3D 인과 관계도",
-        meta: "EventQueryService (JPA Batch) · docs/event-relation-mindmap-review.md · mindmap-3d.lib.ts",
-        html: `
-          <p class="cs-lead">
-            금융위기·AI 기술 경쟁·대형 전쟁처럼 긴 시간 수십~수백 개의 세부 사건이 맞물린 큰 이슈를 열었을 때, 하위 전개를 시간순으로 훑고 사건 사이의 원인→결과 연결선을 2D·3D 관계도로 추적하는 기능입니다. 실제 100개 넘는 하위 사건 데이터를 띄워 보며 드러난 가독성 문제를 세 단계로 고쳤습니다.
-          </p>
-
-          <div class="cs-grid-2">
-            <figure class="cs-fig">
-              <a href="/shots/papyrus-french-rev.webp">
-                <img src="/shots/papyrus-french-rev.webp" alt="프랑스 혁명 108개 하위 사건 묶음 압축 화면" loading="lazy" />
-              </a>
-              <figcaption><strong>하위 사건 묶음 압축</strong> — 시기 묶음까지만 기본 펼침으로 줄이고 앞 행과 같은 연도는 생략해 한 화면에 들어오게 정리했습니다.</figcaption>
-            </figure>
-            <figure class="cs-fig">
-              <a href="/shots/papyrus-mindmap-3d.webp">
-                <img src="/shots/papyrus-mindmap-3d.webp" alt="3층 입체 사건 인과 관계도" loading="lazy" />
-              </a>
-              <figcaption><strong>3층 입체 인과 관계도</strong> — 바닥(하위 소속) · 공중 곡선(원인→결과) · 상단 위성(공통 인물·국가)으로 높이를 분리했습니다.</figcaption>
-            </figure>
-          </div>
-
-          <h4 class="cs-h4">세 단계에 걸친 시행착오와 수정 기록</h4>
-          <ul class="cs-list">
-            <li><strong>1단계 · 길게 늘어지던 하위 목록 압축과 ‘Force 그래프’ 기각</strong>: 모든 하위 행이 한꺼번에 펼쳐져 여러 화면을 넘기던 목록을 하위 사건이 많을 때 ‘시기 묶음(국면)’까지만 기본으로 열도록 줄였습니다. 처음엔 인과 관계만으로 물리 힘-기반(Force) 그래프를 띄워 봤으나, 아직 인과선이 없는 사건들이 작은 섬 여러 개로 흩어져 소속 맥락이 깨지길래 기각하고 소속 트리를 뼈대로 고정했습니다.</li>
-            <li><strong>2단계 · 평면 마인드맵 축소 문제와 ‘연결만’ 모드</strong>: 100개 넘는 마디 전체를 한 캔버스에 맞추자 글자가 점처럼 작아지고 가지를 가로지르는 인과선이 중심을 관통했습니다. 인과선이 닿은 사건과 상위 경로만 남기는 <strong><code>‘연결만’</code> 모드</strong>를 기본으로 두고, 접힌 가지로 향하는 선은 상위 마디에 묶음 배지(<code>‘×3’</code>)로 표시해 누락을 막았습니다.</li>
-            <li><strong>3단계 · 선 겹침을 줄인 3층 입체 분리</strong>: 평면 한 장에서는 소속 가지와 인과선이 겹치는 한계가 남아 <code>Three.js</code>로 높이를 <strong>① 바닥 원반(소속 계층) · ② 공중 곡선(원인→결과) · ③ 상단 위성(여러 사건에 걸친 인물·국가)</strong> 3층으로 나누고, 두 사건 사이 최단 연결 경로 추적을 구현했습니다.</li>
-          </ul>
-        `,
-      },
-      {
-        id: "design-reviews",
-        badge: "05 · 웹 추가",
-        label: "정당·내각 DB 설계와 조회 상한",
-        title: "코드를 짜기 전 기각한 단순 테이블 대안들과 역방향 연결 조회 건수 제한",
-        meta: "docs/political-party-model-review.md · docs/government-design-review.md · EntityGraphService.java",
-        html: `
-          <p class="cs-lead">
-            역사·정치 도메인은 첫 사례 하나만 보고 컬럼을 추가하면 두 번째 사례에서 테이블을 다 뜯어고치게 됩니다. 코드를 짜기 전 설계 검토 문서(<code>docs/*-review.md</code>)로 ‘채택하지 않을 구조’부터 정리하고 들어갔습니다.
-          </p>
-
-          <div class="cs-grid-2">
-            <figure class="cs-fig">
-              <a href="/shots/papyrus-party-detail.webp">
-                <img src="/shots/papyrus-party-detail.webp" alt="정당 카탈로그 및 스펙트럼·존속기간 화면" loading="lazy" />
-              </a>
-              <figcaption><strong>정당 · 정치 세력 도메인</strong> — 시대별 개명·이념 변화·산하 조직·계보와 출처 기반 당원 수를 분리해 관리합니다.</figcaption>
-            </figure>
-            <figure class="cs-fig">
-              <a href="/shots/papyrus-government-era.webp">
-                <img src="/shots/papyrus-government-era.webp" alt="시대별 내각·행정 카탈로그 타임라인 화면" loading="lazy" />
-              </a>
-              <figcaption><strong>시대별 내각 타임라인</strong> — 기록이 없는 빈 세기는 <code>⋯</code>로 접고, 재임 기간 길이에 비례한 막대로 표시했습니다.</figcaption>
-            </figure>
-          </div>
-
-          <h4 class="cs-h4">1. 정당 모델을 짤 때 버린 3가지 단순 대안 (<code>political-party-model-review.md</code>)</h4>
-          <ul class="cs-list">
-            <li><strong>위키 인포박스 1:1 컬럼 &amp; JSON(<code>extra</code>) 저장 기각</strong>: 당사 위치, 산하 청년단, 이념, 당원 수는 모두 시간에 따라 바뀌고 출처마다 숫자가 갈립니다. 평평한 컬럼이나 JSON 문자열에 넣으면 인물 경력·사건·군부대와 외래키로 연결할 수 없어 기각했습니다.</li>
-            <li><strong>조직(<code>Organization</code>) 1:1 브리지 기각</strong>: 기업 도메인은 사건·경력 연결이 적어 조직 테이블 브리지가 유리했지만, 정당은 이미 선거·원내 의석·계보·당원 소속을 자체 테이블로 갖고 있어 브리지가 중복만 만든다고 판단해 독립 엔티티로 세웠습니다.</li>
-            <li><strong>단순 개명(<code>Alias: OFFICIAL</code>) vs 합당·분당(<code>Transition</code>) 분리</strong>: 법적 동일성이 유지된 이름 변경은 같은 정당의 기간별 공식명 이력으로, 합당·분당·재창당은 새 정당 행과 계보 연결로 규칙을 나눴습니다.</li>
-          </ul>
-
-          <h4 class="cs-h4">2. JPA 다중 컬렉션 조회 분리와 역방향 연결 조회 상한 (<code>EntityGraphService</code>)</h4>
-          <ul class="cs-list">
-            <li><strong>다중 <code>@OneToMany</code> 컬렉션 <code>N+1</code> 및 행 중복 방지</strong>: 사건 상세 화면은 하위 사건(100+건)·참여국·인물·인과선·진영 등 여러 컬렉션을 함께 읽습니다. 한 번에 <code>Fetch Join</code>하면 <code>MultipleBagFetchException</code>과 카테시안 곱이 발생해, 단건 연관은 <code>Fetch Join</code>, 다중 컬렉션은 <code>default_batch_fetch_size</code>(<code>IN</code> 묶음 조회)와 읽기 전용 DTO 프로젝션으로 분리했습니다.</li>
-            <li><strong>역방향 참조 상한(<code>60건</code>) 분리</strong>: 특정 국가의 ‘소속 인물·사건’처럼 역방향 참조가 수백~수천 건씩 달린 항목은 조회 전용 쿼리를 병렬(<code>CompletableFuture</code>)로 실행하되 <strong>기본 상한(<code>REVERSE_LIMIT = 60</code>)</strong>과 전체 건수(<code>totals</code>) 쿼리를 분리해 응답 지연을 막았습니다.</li>
-          </ul>
-
-          <pre class="cs-code"><code>// EntityGraphService.java — 정본 엔티티와 분리된 조회 전용 병렬 쿼리 + 역방향 조회 건수 상한(60건)
-public static final int ENTITY_GRAPH_REVERSE_LIMIT = 60;
-
-ProjectionContext ctx = new ProjectionContext(accountId, ENTITY_GRAPH_REVERSE_LIMIT);
-List&lt;ProjectionResult&gt; settled = runProjectionsInParallel(kind, id, ctx);
-return new EntityConnections(subject, mergeEdges(dropRedundant(settled)), extractTotals(settled));</code></pre>
-        `,
-      },
-      {
         id: "ai-matching",
-        badge: "06",
-        label: "초안 추출과 DB 외래키 검증",
-        title: "기사·요약글로 등록 초안을 채우되, 기존 DB 외래키(ID) 연결은 서버 코드로 검증하는 입력 보조 AI",
-        meta: "PersonFamilyMatcher.java · KoreanNameSimilarity.java · AiEventCausalLinksService.java",
+        badge: "07",
+        label: "초안 추출·외래키 검증과 빈 칸 보호",
+        title: "기사·요약글로 초안을 채우되, DB 외래키(ID) 연결 검증과 작성 글 보호는 서버 코드로 통제한 기록",
+        meta: "KoreanNameSimilarity.java · AiEventCausalLinksService · AiEventGapFillService · MilitaryUnitMatcher",
         html: `
           <p class="cs-lead">
-            뉴스 기사나 요약글 한 단락을 붙여 넣으면 참여 국가·인물·조직·선행 원인 사건을 추출해 20여 개 등록 칸의 초안을 채워 주는 제작 보조 기능입니다. 일반 텍스트 요약과 달리 각 칸에는 문자열이 아니라 <strong>기존 DB 행의 고유 ID(외래키)</strong>가 매핑되어야 지도·가계도·인과도가 이어졌는데, LLM 출력만 믿고 연결하자 곧바로 오매칭이 발생해 서버 매칭 규칙으로 분리했습니다.
+            국가·사건·인물이 모두 외래키(ID)로 맞물려 있다 보니 새 사건 하나를 등록할 때마다 기존 항목 수십 건을 찾아 이어야 했습니다. 기사·요약글로 초안을 뽑는 AI 도우미를 붙였으나, LLM 반환값만 믿고 저장하자 곧바로 동명이인 오연결과 기존 글 덮어쓰기가 발생해 <strong>매칭 검증과 요청 스키마 조립을 서버 코드로 분리</strong>했습니다.
           </p>
-
-          <figure class="cs-fig">
-            <a href="/shots/papyrus-event-form.webp">
-              <img src="/shots/papyrus-event-form.webp" alt="AI 초안 반영 및 미등록 인물·조직·근거 확인 배너가 표시된 사건 등록 화면" loading="lazy" />
-            </a>
-            <figcaption><strong>AI 초안 반영 후 서버 검증 배너 (클릭 시 확대)</strong> — 원문에서 추출한 참여국·주도국·장소를 채우되, DB 정본과 일치하지 않거나 확신이 낮은 항목은 자동 생성하지 않고 상단에 <code>미등록 인물 1 · 미등록 조직 2 · 근거 확인 필요 3</code>으로 분리해 검토를 거치게 했습니다.</figcaption>
-          </figure>
 
           <div class="cs-grid-2">
             <figure class="cs-fig">
-              <a href="/shots/papyrus-family-ai.webp">
-                <img src="/shots/papyrus-family-ai.webp" alt="소개글 기반 가족 추출 및 기존 가계도 대조 화면" loading="lazy" />
+              <a href="/shots/papyrus-event-form.webp">
+                <img src="/shots/papyrus-event-form.webp" alt="AI 초안 반영 및 미등록 인물·조직·근거 확인 배너가 표시된 사건 등록 화면" loading="lazy" />
               </a>
-              <figcaption><strong>AI로 가족 찾기</strong> — 소개글에서 친형제·이복형제를 구분해 뽑고, 기존 DB 인물 매칭 및 가계도 중복 여부를 먼저 판별합니다.</figcaption>
+              <figcaption><strong>AI 초안 반영 후 서버 검증 배너 (클릭 시 확대)</strong> — DB 정본과 일치하는 항목만 채우고, 확신이 낮은 항목은 자동 생성 대신 상단에 <code>미등록 인물 1 · 미등록 조직 2 · 근거 확인 필요 3</code>으로 보류합니다.</figcaption>
             </figure>
             <figure class="cs-fig">
               <a href="/shots/papyrus-causal-ai.webp">
                 <img src="/shots/papyrus-causal-ai.webp" alt="SQL 후보 제한 원인 사건 추천 화면" loading="lazy" />
               </a>
-              <figcaption><strong>후보 번호(<code>E1~E60</code>) 제한 인과 추천</strong> — DB에 실제 존재하는 인접 사건 후보 안에서만 번호와 사유를 고르게 제한했습니다.</figcaption>
+              <figcaption><strong>실존 후보 번호(<code>E1~E60</code>) 제한 인과 추천 (클릭 시 확대)</strong> — 없는 사건명을 지어내지 못하도록 SQL로 추린 실존 인접 사건 번호 안에서만 고르게 막았습니다.</figcaption>
             </figure>
           </div>
 
-          <h4 class="cs-h4">실제 오매칭을 겪으며 서버 코드에 추가한 세 가지 검증 규칙</h4>
+          <h4 class="cs-h4">1. 오연결을 겪으며 서버 코드에 넣은 세 가지 외래키 검증 규칙</h4>
           <ul class="cs-list">
-            <li><strong>1. 인물 표기 흔들림 매칭과 <code>김민수/김민주</code> · <code>부자(Jr.)</code> 오매칭 차단</strong>: 기사마다 표기가 달라도 동일 인물을 찾도록 <code>① 영문 원어·별칭(Jensen Huang ↔ 젠슨 황, Volodymyr Zelenskyy ↔ 젤렌스키) → ② 약칭·한자 → ③ 한글 자모 편집거리 1(도널드 트럼프 ↔ 도날드 트럼프)</code> 순으로 대조했습니다. 그러다 짧은 한국 이름인 <strong><code>김민수 ↔ 김민주</code>가 한 사람으로 묶이거나 <code>도널드 트럼프 ↔ 도널드 트럼프 주니어(Jr.)</code> · <code>조지 H. W. 부시 ↔ 조지 W. 부시</code>가 하나로 합쳐지는 오류</strong>를 겪고, <strong>3글자 이하 자모 유사 제외(<code>minLen = 4</code>)·세대 접미어(<code>Jr./Sr.</code>·이니셜) 및 활동 시기 불일치 즉시 탈락</strong>과 가계도 충돌 사전 판별을 추가했습니다.</li>
-            <li><strong>2. 시대별 동명 국가 존속기간 검증과 ‘억지 연결 대신 보류’</strong>: 1950년 기사 속 ‘러시아(소련)’가 현대 러시아로 이어지지 않도록 사건 연도와 국가 존속기간 호환(<code>isPeriodCompatible</code>)을 대조하고, 애매하면 억지 자동 연결 대신 사람이 검토할 배너 후보로 보류합니다.</li>
-            <li><strong>3. 원인·결과 사건의 자유 생성 차단(<code>E1~E60</code>)</strong>: LLM에게 선행 원인 사건을 자유롭게 적게 했더니 DB에 없는 사건 제목을 지어내 링크를 걸 수 없었습니다. 호출 전 <strong>SQL로 국가·분야·시기 인접 실존 사건 최대 60건만 추려 <code>E1~E60</code> 번호</strong>만 고르게 바꿨습니다.</li>
+            <li><strong>인물 표기 흔들림 매칭과 <code>김민수/김민주</code> · <code>부자(Jr.)</code> 오매칭 차단</strong>: 기사마다 표기가 달라도 같은 인물을 찾도록 <code>① 영문 원어·별칭(Jensen Huang ↔ 젠슨 황, Zelenskyy ↔ 젤렌스키) → ② 약칭·한자 → ③ 한글 자모 편집거리 1(도널드 트럼프 ↔ 도날드 트럼프)</code> 순으로 대조했습니다. 그러다 짧은 한국 이름 <strong><code>김민수 ↔ 김민주</code>가 한 사람으로 묶이거나 <code>도널드 트럼프 ↔ 도널드 트럼프 주니어(Jr.)</code> · <code>조지 H. W. 부시 ↔ 조지 W. 부시</code>가 합쳐지는 오류</strong>를 겪고, <strong>3글자 이하 자모 유사 제외(<code>minLen = 4</code>)·세대 접미어(<code>Jr./Sr.</code>·이니셜) 및 활동 시기 불일치 즉시 탈락</strong> 규칙을 넣었습니다.</li>
+            <li><strong>시대별 동명 국가 존속기간 검증과 보류</strong>: 1950년 기사 속 ‘러시아(소련)’가 현대 러시아로 이어지지 않도록 사건 연도와 국가 존속기간(<code>isPeriodCompatible</code>)을 대조하고, 애매하면 억지 연결 대신 검토 배너로 보류합니다.</li>
+            <li><strong>원인·결과 사건의 자유 생성 차단(<code>E1~E60</code>)</strong>: 선행 사건을 자유롭게 적게 하자 DB에 없는 사건명을 지어내 링크를 걸 수 없었습니다. 호출 전 <strong>SQL로 국가·분야·시기 인접 실존 사건 최대 60건만 추려 <code>E1~E60</code> 번호</strong>만 선택하게 바꿨습니다.</li>
           </ul>
+
+          <div class="cs-grid-2">
+            <figure class="cs-fig">
+              <a href="/shots/papyrus-gap-fill.webp">
+                <img src="/shots/papyrus-gap-fill.webp" alt="비어 있는 칸만 요청해 채우는 빈 칸 채우기 화면" loading="lazy" />
+              </a>
+              <figcaption><strong>비어 있는 칸만 요청 조립 (클릭 시 확대)</strong> — 이미 작성된 제목·개요는 요청 키에서 아예 빼서 덮어쓰기를 막습니다.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <a href="/shots/papyrus-military-orbat.webp">
+                <img src="/shots/papyrus-military-orbat.webp" alt="참전 군부대 편성 및 진영 대조 화면" loading="lazy" />
+              </a>
+              <figcaption><strong>정규 군부대 분리 및 진영 편성 (클릭 시 확대)</strong> — 일반 조직과 분리된 참전 군부대 편성과 양측 목표·전술 대조.</figcaption>
+            </figure>
+          </div>
+
+          <h4 class="cs-h4">2. 프롬프트 지시만으로 안 고쳐져서 요청 스키마와 테이블을 손본 4건</h4>
+          <table class="cs-table">
+            <thead>
+              <tr>
+                <th>실제로 겪은 증상</th>
+                <th>추적한 원인</th>
+                <th>프롬프트 대신 적용한 코드 수정</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>작성 중이던 글을 AI가 덮어씀</strong></td>
+                <td>전체 스키마로 요청한 뒤 “기존 값은 유지하라”고만 지시해 사람이 다듬은 제목·개요까지 재작성함</td>
+                <td>현재 레코드에서 <strong>비어 있는(<code>null</code>) 칸만 추려 매 요청마다 응답 스키마를 조립</strong>해 출력 키 자체를 제거하고 1클릭 <code>되돌리기</code> 지원</td>
+              </tr>
+              <tr>
+                <td><strong>초안이 잘리고 경량 모델로 강등됨</strong></td>
+                <td>연도를 정수(<code>INTEGER</code>)로 두자 <code>1940051010000…</code>처럼 숫자가 길게 출력되며 JSON이 잘렸고, 상위 모델 장애로 오인돼 경량 모델로 강등됨</td>
+                <td>날짜를 <strong><code>YYYY-MM-DD</code> 문자열 + 전 항목 필수(모르면 <code>null</code>)</strong>로 고정하고, 잘린 JSON은 내부 <code>422</code>로 분리해 불필요한 강등 방지</td>
+              </tr>
+              <tr>
+                <td><strong>정규 군부대가 일반 조직에 섞임</strong></td>
+                <td>전쟁 기사 입력 시 <code>흑해 함대·제1보병사단</code>이 <code>UN·기업</code>이 들어가는 일반 조직 목록에 매번 섞여 나옴</td>
+                <td><code>MilitaryUnit</code>(군종·편제·진영) 테이블을 분리하고 잘못 분류된 부대를 걸러내 국가 접두어 정규화 후 양측 진영 편성에 연결</td>
+              </tr>
+              <tr>
+                <td><strong>약력 주제 쏠림과 미래 시점 창작</strong></td>
+                <td>동명이인 구분용 <code>이름 (사건명)</code>을 본문 주제로 오인하고, 3개 탭을 따로 호출하자 중복과 미래 일을 지어냄</td>
+                <td>식별 단서는 <code>contextHint</code>로 격리하고, <code>배경·전개·여파</code> 3탭은 단일 JSON으로 한 번에 생성한 뒤 기준 연도 이후 문장 제거</td>
+              </tr>
+            </tbody>
+          </table>
 
           <pre class="cs-code"><code>// KoreanNameSimilarity.java — 짧은 한국 이름(김민수/김민주) 묶임을 막기 위해 4글자 이상만 자모 편집거리 1 허용
 public static boolean isNearSpelling(String left, String right, int minLen) {
@@ -394,100 +538,40 @@ public static boolean isNearSpelling(String left, String right, int minLen) {
         `,
       },
       {
-        id: "ai-schema-ops",
-        badge: "07",
-        label: "빈 칸 채우기·부대 분리·한도 우회",
-        title: "빈 칸 채우기·진영 편성·3탭 요약을 운영하며 프롬프트 대신 스키마와 테이블을 고친 기록",
-        meta: "AiEventGapFillService.java · MilitaryUnitMatcher.java · GeminiClientService.java",
-        html: `
-          <p class="cs-lead">
-            작성 중인 문서의 빠진 항목만 보완하는 <strong>‘AI 빈 칸 채우기’</strong>, 분쟁 사건의 양측 세력·부대를 정리하는 <strong>‘진영·군부대 편성’</strong>, 사건을 입체로 읽는 <strong>‘배경·전개·여파 3탭 요약’</strong> 기능을 실제 운영하며, 프롬프트 주의사항만으로 해결되지 않아 요청 스키마와 테이블 경계를 직접 뜯어고친 4가지 사례입니다.
-          </p>
-
-          <table class="cs-table">
-            <thead>
-              <tr>
-                <th>실제로 겪은 증상</th>
-                <th>추적한 원인</th>
-                <th>프롬프트 대신 적용한 코드 수정</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1. 작성 중이던 글을 AI가 덮어씀</strong></td>
-                <td>전체 스키마로 요청한 뒤 “기존 값은 유지하라”고만 지시해 사람이 다듬은 제목·개요까지 재작성함</td>
-                <td>현재 레코드에서 <strong>비어 있는(<code>null</code>) 필드만 추려 매 요청마다 <code>responseSchema</code>를 동적 조립</strong>해 키 자체를 제거하고 1클릭 <code>되돌리기</code> 지원</td>
-              </tr>
-              <tr>
-                <td><strong>2. 초안이 끊기고 경량 모델로 강등됨</strong></td>
-                <td>연도를 정수(<code>INTEGER</code>)로 두자 <code>1940051010000…</code>처럼 숫자가 길게 출력되며 JSON이 잘렸고, 단순 출력 잘림인데도 상위 모델 장애로 집계되어 정확도가 낮은 경량 모델(<code>flash-lite</code>)로 강등됨</td>
-                <td>날짜를 <strong><code>YYYY-MM-DD</code> 문자열 + 전 항목 필수(모르면 <code>null</code>)</strong>로 고정하고, 잘린 JSON은 내부 <code>422</code>로 분리해 불필요한 모델 강등 방지</td>
-              </tr>
-              <tr>
-                <td><strong>3. 정규 군부대가 일반 조직 칸에 섞임</strong></td>
-                <td>전쟁 기사 입력 시 <code>흑해 함대·제1보병사단</code>이 <code>UN·기업</code>이 들어가는 일반 조직 목록에 매번 섞여 나옴</td>
-                <td><code>MilitaryUnit</code>(군종·편제·진영) 테이블을 분리하고 잘못 분류된 부대를 걸러내 국가 접두어 정규화 후 양측 진영 편성에 연결</td>
-              </tr>
-              <tr>
-                <td><strong>4. 약력 주제 쏠림과 미래 시점 창작</strong></td>
-                <td>동명이인 구분용 <code>이름 (사건명)</code>을 본문 주제로 오인하고, 3개 탭을 따로 호출하자 중복과 미래 일을 지어냄</td>
-                <td>식별 단서는 <code>contextHint</code>로 격리하고, <code>배경·전개·여파</code> 3탭은 단일 JSON으로 한 번에 역할 분담 생성 후 기준 연도 이후 문장 제거</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div class="cs-grid-2">
-            <figure class="cs-fig">
-              <a href="/shots/papyrus-gap-fill.webp">
-                <img src="/shots/papyrus-gap-fill.webp" alt="빈 칸 채우기 동적 스키마 화면" loading="lazy" />
-              </a>
-              <figcaption><strong>빈 칸만 동적 스키마 요청</strong> — 이미 적힌 제목·개요는 요청 키에서 제외하고 빈 항목만 채웁니다.</figcaption>
-            </figure>
-            <figure class="cs-fig">
-              <a href="/shots/papyrus-military-orbat.webp">
-                <img src="/shots/papyrus-military-orbat.webp" alt="참전 군부대 편성 및 진영 대조 화면" loading="lazy" />
-              </a>
-              <figcaption><strong>군부대 분리 및 진영 편성</strong> — 일반 조직과 분리된 참전 군부대 편성과 양측 전술 대조.</figcaption>
-            </figure>
-          </div>
-
-          <h4 class="cs-h4">DB 커넥션 점유 분리(<code>@Transactional</code> 밖 호출)와 한도 초과 시 대체 모델 자동 우회 (<code>GeminiClientService</code>)</h4>
-          <p class="cs-p">
-            외부 Gemini HTTP 호출은 응답까지 10~25초가 걸릴 수 있어, <code>@Transactional</code> 안에서 호출하면 대기 시간 내내 <code>HikariCP</code> DB 커넥션을 붙잡아 풀이 고갈됩니다. 후보·현재 상태 조회는 짧은 읽기 트랜잭션으로 먼저 끝내 커넥션을 반납하고, 외부 LLM 호출과 검증은 무트랜잭션 상태에서 타임아웃을 걸어 처리한 뒤 사용자가 저장을 확정할 때만 짧은 쓰기 트랜잭션을 열도록 분리했습니다. 또한 <strong>일일 한도 소진(<code>PerDay 429</code>)은 60분 제외</strong>, <strong>분당 혼잡(<code>429/503</code>)은 90초 제외</strong>, <strong>절단 응답(<code>422</code>)은 5분 제외</strong>로 쿨다운을 나누고 모든 모델이 막히면 규칙 기반 초안으로 폴백합니다.
-          </p>
-        `,
-      },
-      {
         id: "ai-governance",
-        badge: "08 · 웹 추가",
-        label: "코딩 AI 기준과 보안·운영 과제",
-        title: "기능 누락 원복 후 세운 코딩 AI 통제 규칙과, 보안 보강 및 데이터 운영 중 풀고 있는 과제",
-        meta: "CLAUDE.md · /dev-worklog · ai_audit_log · JUnit 5",
+        badge: "08",
+        label: "트랜잭션 분리·한도 우회와 보안 기준",
+        title: "장시간 AI 호출의 DB 트랜잭션 분리·한도 우회, 코딩 AI 통제 규칙, 그리고 보안·운영 과제",
+        meta: "GeminiClientService.java · CLAUDE.md · /dev-worklog · JUnit 5",
         html: `
           <p class="cs-lead">
-            좌표 수식 작성이나 반복 UI·단위 테스트 구현에는 코딩 보조 AI 도구를 활용했습니다. 다만 초기에 기준 없이 큰 수정을 맡겼다가 기존 기능이 빠져 되돌리는 일을 겪은 뒤, 작업 범위와 검증 규칙을 명확히 정해 두고 사용했습니다.
+            외부 AI 호출이 길어질 때 서버 DB 커넥션이 마르지 않게 트랜잭션을 분리하고 한도 초과 시 대체 모델로 자동 우회하게 만들었으며, 개발 과정에서 코딩 AI가 기존 기능을 망가뜨리지 못하도록 작업 규칙과 보안 기준을 세워 운영하고 있습니다.
+          </p>
+
+          <h4 class="cs-h4">1. DB 커넥션 점유 분리(<code>@Transactional</code> 밖 호출)와 한도 초과 시 대체 모델 자동 우회</h4>
+          <p class="cs-p">
+            외부 Gemini HTTP 호출은 응답까지 10~25초가 걸릴 수 있어, <code>@Transactional</code> 안에서 호출하면 대기 시간 내내 <code>HikariCP</code> DB 커넥션을 붙잡아 풀이 고갈됩니다. 후보·현재 상태 조회는 짧은 읽기 트랜잭션으로 먼저 끝내 커넥션을 반납하고, 외부 AI 호출과 검증은 트랜잭션 밖에서 타임아웃을 걸어 처리한 뒤 사용자가 저장을 확정할 때만 짧은 쓰기 트랜잭션을 열도록 분리했습니다. 또한 <strong>일일 한도 소진(<code>PerDay 429</code>)은 60분 제외</strong>, <strong>분당 혼잡(<code>429/503</code>)은 90초 제외</strong>, <strong>절단 응답(<code>422</code>)은 5분 제외</strong>로 대기 시간을 나누어 다음 가용 모델로 우회하고, 모두 막히면 규칙 기반 초안으로 폴백해 입력 작업이 멈추지 않게 했습니다.
           </p>
 
           <figure class="cs-fig">
             <a href="/shots/papyrus-dev-worklog.webp">
               <img src="/shots/papyrus-dev-worklog.webp" alt="개발자 작업 게시판 dev-worklog 화면" loading="lazy" />
             </a>
-            <figcaption><strong>개발 작업 게시판(<code>/dev-worklog</code>)</strong> — 기능 수정·리팩터링마다 변경 파일과 설계 메모를 <code>dev-worklog.json</code>에 남겨 이전 작업 맥락이 끊기지 않게 관리했습니다.</figcaption>
+            <figcaption><strong>개발 작업 게시판(<code>/dev-worklog</code>)</strong> — 기능 수정·리팩터링마다 변경 파일과 설계 메모를 <code>dev-worklog.json</code>에 남겨 작업 맥락이 끊기지 않게 관리했습니다.</figcaption>
           </figure>
 
-          <h4 class="cs-h4">1. 실제로 겪었던 세 번의 혼선과 재발 방지 규칙</h4>
+          <h4 class="cs-h4">2. 기능 누락 원복을 겪은 뒤 세운 코딩 AI 작업 통제 규칙</h4>
           <ul class="cs-list">
-            <li><strong>Flyway 마이그레이션 · JPA 엔티티 정본 수정 규칙</strong>: AI 도구가 기존 마이그레이션 SQL 파일을 덮어쓰거나 엔티티와 테이블 제약을 어긋나게 고치던 혼선을 막기 위해, 도메인별 JPA 엔티티와 신규 버전 Flyway DDL 스크립트 작성 순서를 <code>CLAUDE.md</code> 최상단 규칙으로 고정했습니다.</li>
-            <li><strong>다크 모달 배경색 10종 난립 → 전수 실측 후 단일 믹스인 통일</strong>: 기능마다 모달을 따로 만들게 두었더니 “인물 등록 모달만 색이 다르다”는 문제를 발견했고, 전수 실측해 보니 다크 모달 배경색만 <strong>10종</strong>(<code>#171717</code>, <code>#212121</code>, <code>rgba(20,20,28,…)</code> 등)으로 갈라져 있었습니다. 표면 스타일 직접 작성을 금지하고 단일 <code>glassCardMixin</code>과 공용 <code>useModalBehavior</code>만 쓰도록 정리했습니다.</li>
-            <li><strong>기능 누락 원복 이후의 검증선과 민감 설정 격리</strong>: 큰 화면을 한 번에 맡겼다가 기존 입력 기능이 빠져 되돌린 뒤로 <code>docs/*-review.md</code> 사전 설계 검토 → 작은 단위 분할 → 백엔드(<code>JUnit 5</code>)·프론트(<code>tsc</code>) 검증 통과 순서를 지켰고, <code>application.yml</code> 프로필 분리와 OS 환경변수 주입으로 API 키·DB 접속정보를 코드와 AI 컨텍스트에서 격리했습니다.</li>
+            <li><strong>Flyway 마이그레이션 · JPA 엔티티 정본 수정 순서 고정</strong>: 코딩 AI가 기존 마이그레이션 SQL 파일을 덮어쓰거나 엔티티와 테이블 제약을 어긋나게 고치던 혼선을 막기 위해, 도메인별 JPA 엔티티와 신규 버전 Flyway 스크립트 작성 순서를 <code>CLAUDE.md</code> 최상단 규칙으로 못 박았습니다.</li>
+            <li><strong>다크 모달 배경색 10종 난립 → 전수 실측 후 단일 믹스인 통일</strong>: 기능마다 모달을 따로 만들게 두었더니 인물 등록 모달만 색이 다른 문제를 발견했고, 전수 확인 결과 다크 모달 배경색만 <strong>10종</strong>으로 갈라져 있었습니다. 개별 표면 스타일 작성을 막고 단일 <code>glassCardMixin</code>과 공용 <code>useModalBehavior</code>로 통일했습니다.</li>
+            <li><strong>작은 단위 테스트 검증과 민감 설정 격리</strong>: 초기에 큰 화면 수정을 한 번에 맡겼다가 기존 입력 기능이 빠져 되돌린 뒤로 <code>docs/*-review.md</code> 사전 설계 검토 → 작은 단위 분할 → 백엔드(<code>JUnit 5</code>)·프론트(<code>tsc</code>) 통과 순서를 지켰고, <code>application.yml</code> 프로필 분리와 OS 환경변수 주입으로 API 키·DB 접속정보를 코드와 AI 컨텍스트에서 격리했습니다.</li>
           </ul>
 
-          <h4 class="cs-h4">2. 보안 보강과 데이터 운영 중 계속 다듬고 있는 과제</h4>
+          <h4 class="cs-h4">3. 보안 보강과 데이터 운영 중 계속 다듬고 있는 과제</h4>
           <ul class="cs-list">
-            <li><strong>인증·권한 기본 차단(<code>Fail-Closed</code>) 전환과 외부 AI 전송 전 민감정보 마스킹</strong>: 초기 구현 속도를 우선하며 길게 두었던 토큰 수명(<code>30일 → 15분</code> 단축, DB 기반 리프레시 토큰 회수 및 로그인 시도 제한)과 요청자 조건 누락 시 통과되던 소유권 검사를 기본 차단(<code>Fail-Closed</code>)으로 바로잡았습니다. 이어서 원문을 외부 Gemini API로 보낼 때 <strong>연락처·계좌·생존 인물 비공개 정보나 대외비 문서가 외부 서버로 그대로 넘어가지 않도록 전송 전 서버 마스킹·호출 차단 필터</strong>를 보강하고 있습니다.</li>
-            <li><strong>외부 공개를 위한 조회 화면과 편집·AI API 경로 분리</strong>: 지금까지는 데이터를 쌓느라 편집·AI 입력 기능과 탐색 화면을 한 웹앱에서 함께 썼지만, 외부 공개 시에는 비로그인·일반 조회 사용자 경로에서 쓰기 및 외부 AI 호출 API를 완전히 분리해 임의 호출로 API 비용이 새거나 검증된 정본 데이터가 변조되지 않게 막는 구조를 준비하고 있습니다.</li>
-            <li><strong>시각화가 비어 보이지 않게 데이터 빈칸 메우기</strong>: 지도·비교 차트를 만들어 두어도 기존 사건에 도시 이름만 적혀 있고 위경도 좌표가 없거나, 하위 사건에 참여국이 빠져 있으면 화면이 비어 보였습니다. 지명 글자에서 좌표 후보를 일괄 찾아 확인 후 찍어 주고, 사건 입력 중 DB에 없는 기업·조직이 나오면 그 자리에서 바로 AI 초안 모달로 이어 등록하는 식으로 데이터 밀도를 채우는 도구를 보강하고 있습니다.</li>
-            <li><strong>세부 직책 매칭 정밀도와 <code>10 ~ 25초</code> 대기 시간 줄이기</strong>: 매일 입력에 써 보니 부처 소속 직위 대신 뭉뚱그린 범용 직함을 고르는 식의 잔손질이 남고, 20여 개 칸을 한 번에 요청해 응답까지 10~25초를 기다려야 합니다. 짧은 핵심 연결(날짜·국가·인물)부터 먼저 채워 띄우고 긴 본문은 따로 받도록 호출을 나누며 매칭 예외를 잡아가고 있습니다.</li>
+            <li><strong>인증·권한 기본 차단(<code>Fail-Closed</code>) 전환과 외부 AI 전송 전 민감정보 마스킹</strong>: 초기 구현 속도를 우선하며 길게 두었던 토큰 수명(<code>30일 → 15분</code> 단축, DB 기반 리프레시 토큰 회수 및 로그인 시도 제한)과 조건 누락 시 통과되던 소유권 검사를 기본 차단으로 바로잡았습니다. 이어서 원문을 외부 Gemini API로 보낼 때 <strong>연락처·계좌·생존 인물 비공개 정보나 대외비 문서가 그대로 넘어가지 않도록 전송 전 서버 마스킹·차단 필터</strong>를 보강하고 있습니다.</li>
+            <li><strong>외부 공개를 위한 조회 화면과 편집·AI API 경로 분리</strong>: 지금까지는 데이터를 쌓느라 편집·AI 입력 기능과 탐색 화면을 한 웹앱에서 함께 썼지만, 외부 공개 시에는 비로그인·일반 조회 경로에서 쓰기 및 외부 AI 호출 API를 완전히 분리해 임의 호출로 API 비용이 새거나 검증된 정본 데이터가 변조되지 않게 막는 구조를 준비하고 있습니다.</li>
+            <li><strong>시각화가 비어 보이지 않게 데이터 빈칸 메우기 &amp; <code>10~25초</code> 대기 줄이기</strong>: 도시 이름만 있고 위경도 좌표가 없는 기존 사건에 지명 기반 좌표 후보를 일괄 찾아 확인 후 찍어 주는 도구를 보강하고, 20여 개 칸 일괄 추출로 10~25초씩 걸리는 대기를 줄이기 위해 짧은 핵심 연결(날짜·국가·인물) 우선 반환과 긴 본문 호출 분리를 진행하고 있습니다.</li>
           </ul>
         `,
       },

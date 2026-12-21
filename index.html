@@ -261,13 +261,14 @@
                 <span class="project-tagline">사건·국가·인물을 시간과 관계로 엮은 아카이브</span>
               </div>
               <p class="section-meta">개인 프로젝트 · 1인 기획 · 데이터 모델링 · 풀스택 개발 (2025.12 ~ 진행 중)</p>
-              <p class="section-text">위키나 뉴스 기사로 역사 사건이나 현대 국제 정세·산업 이슈를 찾아볼 때 모든 정보가 문서 한 장짜리 줄글로 끊겨 있어, 당시 각국 정세와 인물·정당·조직 관계, 앞뒤 원인·결과 흐름을 파악하려면 탭을 수십 개 열어 직접 이어 붙여야 했습니다. <strong>Papyrus</strong>는 과거 역사부터 현대 정치·외교·경제·기술 사건까지 사건·국가·인물·조직(정당·군부대)을 <em>기간과 역할이 있는 관계형 테이블과 외래키(ID)</em>로 구조화해, 연도별 세계 정세 지도·3D 지구본, 가계도·촌수, 2D·3D 인과 관계도를 한 흐름으로 넘나들며 탐색하는 아카이브입니다. 데이터 하나를 등록할 때마다 기존 국가·인물·사건 수십 건을 일일이 찾아 연결해야 하는 번거로움을 줄이기 위해, 기사나 요약글로 초안을 채우되 실제 DB 연결은 서버 코드로 한 번 더 검증하는 입력 보조 AI를 함께 만들었습니다.</p>
+              <p class="section-text">위키나 뉴스 기사로 역사 사건이나 현대 국제 정세·산업 이슈를 찾아볼 때 모든 정보가 문서 한 장짜리 줄글로 끊겨 있어, 당시 각국 정상과 내각·정당·영토 관계, 사건별 참여국 역할과 앞뒤 원인·결과 흐름을 파악하려면 탭을 수십 개 열어 직접 이어 붙여야 했습니다. <strong>Papyrus</strong>는 과거 역사부터 현대 정치·외교·경제·기술 이슈까지 <em>국가(통치·내각·정당·과거국가 계보·영토 변천·지리·조약·경제)</em>와 <em>사건(참여국 역할·당시 수장 비교·개전 원장·전력 수치·인과 흐름)</em>, <em>인물(가계도·촌수)</em>을 기간과 역할이 있는 관계형 테이블과 외래키(ID)로 엮어 한 흐름으로 탐색하는 아카이브입니다. 새 데이터를 넣을 때마다 기존 국가·인물·사건 수십 건을 일일이 찾아 연결해야 하는 번거로움을 줄이기 위해, 원문으로 초안을 채우되 실제 DB 연결은 서버 코드가 한 번 더 검증하는 입력 보조 AI를 함께 만들었습니다.</p>
 
               <div class="project-showcase">
                 <div class="showcase-tabs" role="tablist" aria-label="Papyrus 대표 화면 전환">
-                  <button type="button" class="showcase-tab is-active" role="tab" aria-selected="true">▶ 지도·시간축 3D 흐름 (동작)</button>
-                  <button type="button" class="showcase-tab" role="tab" aria-selected="false">▶ 시대별 3D 지구본 (동작)</button>
-                  <button type="button" class="showcase-tab" role="tab" aria-selected="false">다중 배우자·촌수 가계도</button>
+                  <button type="button" class="showcase-tab is-active" role="tab" aria-selected="true">▶ 3D 전투 흐름</button>
+                  <button type="button" class="showcase-tab" role="tab" aria-selected="false">▶ 시대별 지구본</button>
+                  <button type="button" class="showcase-tab" role="tab" aria-selected="false">국가·내각·정당</button>
+                  <button type="button" class="showcase-tab" role="tab" aria-selected="false">사건·참여국·전력</button>
                 </div>
 
                 <figure class="showcase-slide is-active">
@@ -291,35 +292,42 @@
                 </figure>
 
                 <figure class="showcase-slide" hidden>
-                  <a class="project-figure-link" href="/shots/papyrus-genealogy-multi.webp" aria-label="다중 배우자 및 이중 촌수 가계도 크게 보기">
-                    <img src="/shots/papyrus-genealogy-multi.webp" width="1620" height="1070" loading="lazy" decoding="async" alt="배우자 3명별 자녀 분기선과 입양 점선, 손자·양손자·2촌 이중 호칭이 자동 계산된 가계도 화면." />
+                  <a class="project-figure-link" href="/shots/papyrus-government-era.webp" aria-label="국가 통치·내각·부처 카탈로그 화면 크게 보기">
+                    <img src="/shots/papyrus-government-era.webp" width="2360" height="1670" loading="lazy" decoding="async" alt="트럼프 2기 행정부부터 20세기 내각까지 시대별 정부·행정·부처·정당·조약이 연결된 국가 통치 아카이브 화면." />
                   </a>
-                  <figcaption><strong>다중 배우자 가계도와 혈연·입양 촌수</strong> — 부모 한 쌍만 가정하는 일반 트리 라이브러리로 그릴 수 없던 다중 혼인·입양·중복 조상 구조를 직접 계산해 배치하고 <code>‘손자 · 양손자 · 2촌’</code>을 함께 표시합니다.</figcaption>
+                  <figcaption><strong>국가 통치 · 내각 · 정당 통합 아카이브</strong> — 현대 국가와 과거 국가의 역대 수반·내각 각료·중앙부처·정당/선거·영토 변천·지리·조약을 하나의 국가 상세 화면 안에서 이어 탐색합니다.</figcaption>
+                </figure>
+
+                <figure class="showcase-slide" hidden>
+                  <a class="project-figure-link" href="/shots/papyrus-event-actors.webp" aria-label="사건 상세 참여국 역할 및 당시 각국 수장 비교 화면 크게 보기">
+                    <img src="/shots/papyrus-event-actors.webp" width="2366" height="1507" loading="lazy" decoding="async" alt="2025 이란-이스라엘 12일 전쟁 사건 상세 화면. 주도국·중재국·관찰국·피해국 역할 분리와 참여국 5곳의 당시 수장 비교, 소속 인물 목록이 표시된다." />
+                  </a>
+                  <figcaption><strong>사건 참여국 역할 · 당시 수장 비교 · 개전/전력</strong> — 참여국을 <code>주도 · 중재 · 관찰 · 피해</code> 역할과 국가별 인물로 나누고, 그 시점 각국 수장 동시 비교와 개전 원장·양측 전력 비교 그래프까지 연결합니다.</figcaption>
                 </figure>
               </div>
 
               <ul class="section-list">
-                <li><strong>시간에 따라 바뀌는 국가·조직 DB 설계와 조회 쿼리 정리</strong> — 이름은 같아도 시대가 다른 국가의 존속 기간과 영토 변화, 이름만 바꾼 정당과 합당·분당, 일반 조직과 군부대를 구분해 테이블을 설계했습니다. 사건 상세처럼 여러 하위 목록을 함께 읽는 화면은 묶음 조회(<code>IN</code>)로 <code>N+1</code> 쿼리를 막고, 연결된 데이터가 수백 건씩 몰리는 항목에는 조회 건수 상한을 두어 응답이 느려지지 않게 했습니다.</li>
-                <li><strong>선이 겹치지 않게 직접 계산해 그린 지도·가계도·인과도</strong> — 같은 도시에 몰린 사건 마커를 나선형으로 펼쳐 보여주고, 바닥 지도 위에 시간 순서대로 전투를 쌓은 3D 흐름도를 구현했습니다. 일반 트리 라이브러리로 그리기 어려운 다중 배우자·입양 가계도는 하위 세대 폭을 직접 계산해 선 겹침을 막고 호칭·촌수까지 함께 표시합니다.</li>
-                <li><strong>기존 글을 보호하고 DB 연결을 한 번 더 검증하는 입력 보조 AI</strong> — 10~25초씩 걸리는 외부 AI 호출 동안 DB 커넥션을 붙잡고 있지 않도록 트랜잭션 밖에서 호출하게 분리했습니다. 이미 작성된 칸은 요청 항목에서 빼서 AI가 기존 글을 덮어쓰지 못하게 막았고, 인물·국가·원인 사건 연결은 서버에서 이름 표기·존속 연도·실존 사건 여부를 대조해 애매하면 자동 연결 대신 검토 후보로 보류합니다.</li>
+                <li><strong>국가 통합 아카이브 설계와 조회 최적화</strong> — 이름은 같아도 시대가 다른 국가의 존속 기간과 과거국가 계보·영토 변천, 역대 수반·내각·정당(개명 vs 합당·분당)·지리·조약·경제를 통합 구조로 설계했습니다. 13개 하위 탭 전환 시 상단 탭바가 깜빡이던 문제를 React Router <code>Layout Route</code> 분리로 없애고, 데이터가 수백 건씩 몰리는 국가별 역방향 조회에는 건수 상한(<code>60건</code>)을 두었습니다.</li>
+                <li><strong>사건 상세·비교 도메인과 직접 계산한 지도·가계도·인과도</strong> — 개별 사건이 상위 전쟁의 몇 번째 지점인지 보여주는 흐름 띠, 참여국 역할 분리와 당시 각국 수장 비교, 개전·참전 원장, 양측 전력·손실률 나비형 비교 그래프, 영토 이전 테이블을 구현했습니다. 같은 수도 마커 나선 배치, 3D 전투 흐름도, 다중 배우자·입양 촌수 가계도도 직접 좌표를 계산해 그렸습니다.</li>
+                <li><strong>기존 글을 보호하고 DB 연결을 한 번 더 검증하는 입력 보조 AI</strong> — 10~25초씩 걸리는 외부 AI 호출 동안 DB 커넥션을 붙잡고 있지 않도록 트랜잭션 밖에서 호출하게 분리했습니다. 이미 작성된 칸은 요청 항목에서 빼서 기존 글 덮어쓰기를 막고, 인물·국가·원인 사건 연결은 서버에서 이름 표기·존속 연도·실존 사건 후보를 대조해 애매하면 자동 연결 대신 검토 후보로 보류합니다.</li>
               </ul>
 
               <div class="project-deepdive">
                 <div class="project-deepdive-head">
-                  <span class="project-deepdive-label">설계 배경 · 시행착오 · 코드 상세 기록 (8개 주제)</span>
+                  <span class="project-deepdive-label">국가 · 사건 · 가계도 · 입력 보조 AI 설계 상세 기록 (8개 주제)</span>
                   <button type="button" class="project-deepdive-cta" data-open-case="papyrus">
                     전체 설계 기록 열기 →
                   </button>
                 </div>
                 <div class="project-topic-grid">
-                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="country-globe"><span class="project-topic-num">01</span>연도별 정세 지도와 국가 모델</button>
-                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="spacetime"><span class="project-topic-num">02</span>지도·시간축 3D 전투 흐름도</button>
-                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="genealogy"><span class="project-topic-num">03</span>인물 가계도와 호칭·촌수 계산</button>
+                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="country-globe"><span class="project-topic-num">01</span>연도별 정세 지도·동시 통치 비교</button>
+                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="country-archive"><span class="project-topic-num">02</span>국가 통합 아카이브 (통치·영토·조약)</button>
+                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="event-domain"><span class="project-topic-num">03</span>사건 상세 (참여 역할·정상·전력·영토)</button>
                   <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="mindmap"><span class="project-topic-num">04</span>대형 사건 전개와 2D·3D 인과도</button>
-                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="design-reviews"><span class="project-topic-num">05</span>정당·내각 DB 설계와 조회 상한</button>
-                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="ai-matching"><span class="project-topic-num">06</span>초안 추출과 DB 외래키 검증</button>
-                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="ai-schema-ops"><span class="project-topic-num">07</span>빈 칸 채우기·부대 분리·한도 우회</button>
-                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="ai-governance"><span class="project-topic-num">08</span>코딩 AI 기준과 보안·운영 과제</button>
+                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="spacetime"><span class="project-topic-num">05</span>지도·시간축 3D 전투 흐름도</button>
+                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="genealogy"><span class="project-topic-num">06</span>인물 가계도와 호칭·촌수 계산</button>
+                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="ai-matching"><span class="project-topic-num">07</span>초안 추출·외래키 검증과 빈 칸 보호</button>
+                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="ai-governance"><span class="project-topic-num">08</span>트랜잭션 분리·한도 우회와 보안 기준</button>
                 </div>
               </div>
 
