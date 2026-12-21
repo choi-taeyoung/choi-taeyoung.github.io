@@ -458,32 +458,32 @@
               </div>
 
               <ul class="section-list">
-                <li><strong>근무 귀속월·실제 지급월 분리와 연간 집계표 DB 설계</strong> — 공단 심사 기준(일한 달)과 세무 신고 기준(급여를 준 달)이 달라 숫자가 어긋나던 문제를 두 기준월 분리로 풀고, 개별 행 ID가 없는 연간 집계표에도 증빙 파일을 붙일 수 있도록 기관·연도·서식 복합 인덱스를 설계했습니다.</li>
-                <li><strong>오픈뱅킹 비용·일정 확인 후 바로빌 전환과 중복 전표 방지</strong> — 금융결제원 오픈뱅킹 직연동에 보안심사비(약 1,237만 원)와 6~12개월이 걸리는 점을 미리 확인해 바로빌 중계로 방향을 바꿨고, 기간을 겹쳐 다시 조회해도 전표가 두 번 쌓이지 않도록 거래 고유키 기준으로 막았습니다.</li>
-                <li><strong>가이드 누락 항목과 암호화 규격을 잡아낸 보건복지부 W4C 인증</strong> — 공식 가이드에 빠져 있던 필수 항목을 담당자와 요청 패킷 단위로 대조해 찾아내고, 정부 수신 서버 규격에 맞는 <code>ARIA-256</code> 공백 패딩 암호화를 직접 구현해 27개 테스트 전 항목 적합 판정을 받았습니다.</li>
+                <li><strong>센터·세무대행 투트랙 플랫폼 단독 구축 및 바로빌 회계장부 연동</strong> — 외주 초기 프로토타입 이후 내재화를 전담해 예결산·통장·결의서·원천세·연말정산·4대보험 백엔드(<code>biz-api</code>)와 다수 기관을 일괄 기장하는 세무 파트너 웹(<code>partner</code>, React FSD + <code>@biz/api-sdk</code>)을 구축했습니다. 오픈뱅킹 직연동의 전자금융 인허가·장기 심사 절차 대신 바로빌 SOAP 3종(계좌·세금계산서·현금영수증) 중계로 선회해 중복 전표 없이 사회복지 계정과목(<code>관·항·목·세목</code>) 결의서·원장으로 이어지게 연결했습니다.</li>
+                <li><strong>Node.js 런타임 한계를 해결한 <code>Java 21 · Tomcat 11</code> 공동인증서 검증·수집 서버 구축</strong> — 기관별 공동인증서(<code>.pfx</code>) 전자서명 검증과 수집에 필요한 보안툴킷(<code>JUSToolkit.jar</code> + 리눅스 네이티브 <code>.so</code>)이 Java/JNI 전용이라 <code>NestJS</code>에서 직접 구동할 수 없었습니다. <code>Java 21 + Maven + Tomcat 11</code> 기반 서블릿 서버(<code>cert-manager.war</code>)를 별도 Docker 컨테이너로 직접 개발해 전자서명 검증(<code>CMS_VerifySignedData</code>)과 파일 보관을 처리하고 <code>biz-api</code>의 암호화·만료 관리와 연동했습니다.</li>
+                <li><strong>가이드 누락 항목과 암호화 규격을 잡아낸 보건복지부 W4C 27개 표준연계 인증</strong> — 회계·인사 27개 정부 연계 SOAP 모듈과 사전 검증 API(<code>/w4c/verify</code>)를 구축하면서, 오류 시 삼켜지던 원시 <code>Fault XML</code> 복원 파서와 정부 수신 규격에 맞는 <code>ARIA-256</code> 공백 패딩 암호화를 직접 구현해 27개 테스트 전 항목 공식 적합 판정을 받았습니다.</li>
               </ul>
 
               <div class="project-deepdive">
                 <div class="project-deepdive-head">
-                  <span class="project-deepdive-label">세법 스키마 · 금융 연동 · 정부 W4C 인증 상세 (3개 주제)</span>
+                  <span class="project-deepdive-label">투트랙 회계 플랫폼 · Java/Tomcat 인증 서버 · W4C 표준연계 상세 (3개 주제)</span>
                   <button type="button" class="project-deepdive-cta" data-open-case="bodumcare-biz">
                     전체 구축 기록 열기 →
                   </button>
                 </div>
                 <div class="project-topic-grid">
-                  <button type="button" class="project-topic-chip" data-open-case="bodumcare-biz" data-case-tab="tax-schema"><span class="project-topic-num">01</span>귀속·지급월 분리와 집계 장부 스키마</button>
-                  <button type="button" class="project-topic-chip" data-open-case="bodumcare-biz" data-case-tab="barobill"><span class="project-topic-num">02</span>오픈뱅킹 검토와 바로빌 입출금 연동</button>
-                  <button type="button" class="project-topic-chip" data-open-case="bodumcare-biz" data-case-tab="w4c"><span class="project-topic-num">03</span>보건복지부 W4C 27개 공식 인증</button>
+                  <button type="button" class="project-topic-chip" data-open-case="bodumcare-biz" data-case-tab="biz-platform"><span class="project-topic-num">01</span>센터·세무대행 플랫폼 &amp; 바로빌 연동</button>
+                  <button type="button" class="project-topic-chip" data-open-case="bodumcare-biz" data-case-tab="tomcat-cert"><span class="project-topic-num">02</span>Java 21 · Tomcat 11 공동인증 서버</button>
+                  <button type="button" class="project-topic-chip" data-open-case="bodumcare-biz" data-case-tab="w4c"><span class="project-topic-num">03</span>보건복지부 W4C 27개 표준연계 인증</button>
                 </div>
               </div>
 
               <ul class="tag-list small">
                 <li>TypeScript</li>
-                <li>NestJS</li>
-                <li>Prisma</li>
+                <li>NestJS · Prisma</li>
+                <li>Java 21 · Tomcat 11</li>
                 <li>React (FSD)</li>
                 <li>ARIA-256 · SOAP</li>
-                <li>바로빌 · 홈택스 · W4C</li>
+                <li>바로빌 · W4C</li>
               </ul>
             </article>
 

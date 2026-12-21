@@ -858,22 +858,22 @@ stage('3. BuildKit & Push')  { sh 'docker buildx build --secret id=verdaccio_tok
 
   "bodumcare-biz": {
     kicker: "실무 프로젝트 · ㈜엠게임 단독 풀스택 구축 (2025.02 ~ 2025.11)",
-    title: "보듬케어 비즈 — 사회복지 회계·세무·4대보험 플랫폼 구축 및 W4C 정부 인증",
+    title: "보듬케어 비즈 — 회계·세무 플랫폼 구축, Java·Tomcat 인증 서버 및 W4C 정부 인증",
     summary:
-      "외주 초기 프로토타입만 있던 프로젝트를 인수해 기획·법령 역검수부터 백엔드(biz-api), 세무 파트너 웹(partner), 실무 가이드(bas), 금융·홈택스 연동, 보건복지부 차세대 사회서비스정보시스템(W4C) 공식 적합 인증까지 단독으로 구축했습니다.",
+      "외주 초기 프로토타입만 있던 프로젝트를 인수해 회계·원천세·연말정산·4대보험 백엔드(biz-api), 세무 대행 파트너 웹(partner React FSD), Node.js 런타임 제약을 해결한 Java 21·Tomcat 11 공동인증서 서버, 바로빌 3종 전표 연동, 보건복지부 차세대 사회서비스정보시스템(W4C) 27개 공식 적합 인증까지 단독으로 구축했습니다.",
     links: [
       { label: "서비스 사이트 (bodumcare.com)", href: "https://www.bodumcare.com" },
     ],
     tabs: [
       {
-        id: "tax-schema",
+        id: "biz-platform",
         badge: "01",
-        label: "세법 역검수와 집계 장부 스키마",
-        title: "법령 역검수로 바로잡은 귀속·지급월 분리와 고유 행 ID 없는 연간 집계표 첨부 스키마 설계",
-        meta: "biz-api · partner (React FSD) · 연간 집계표 복합 인덱스",
+        label: "센터·세무대행 플랫폼 & 바로빌 연동",
+        title: "센터·세무대행 투트랙 플랫폼(biz-api · partner) 단독 구축과 바로빌 3종 회계장부 자동화",
+        meta: "biz-api (NestJS · Prisma) · partner (Vite · React 19 FSD) · @biz/api-sdk · 바로빌 SOAP 3종",
         html: `
           <p class="cs-lead">
-            외주 인수 직후 체계적인 기획 문서가 없는 상태였지만, 에이전시 시절 세무 ERP(파인케어)와 노무 시스템(일가다)을 만들며 익힌 서식·신고 흐름을 바탕으로 세법·보험법령부터 역검수해 데이터 모델을 새로 잡았습니다.
+            요양기관 원장님이 직접 관리하는 예결산·통장·전표 흐름과 세무·노무 대행 파트너사가 다수 기관을 한곳에서 기장·검토·신고하는 업무를 하나의 데이터 구조로 묶고, 금융 거래 수집부터 사회복지 재무회계 규칙 장부(<code>관·항·목·세목</code>) 출력까지 자동화했습니다.
           </p>
 
           <div class="cs-grid-3">
@@ -881,92 +881,88 @@ stage('3. BuildKit & Push')  { sh 'docker buildx build --secret id=verdaccio_tok
               <a href="/shots/bodum-biz-dashboard.webp">
                 <img src="/shots/bodum-biz-dashboard.webp" alt="보듬케어 비즈 대시보드 화면" loading="lazy" />
               </a>
-              <figcaption><strong>보듬케어 비즈 대시보드</strong> — 인건비 의무 지출비율, W4C 전송, 원천세·4대보험 신고 현황 통합 관리.</figcaption>
+              <figcaption><strong>보듬케어 비즈 통합 대시보드</strong> — 인건비 의무 지출비율, W4C 회계 전송, 원천세·4대보험 신고 현황 통합 관리.</figcaption>
             </figure>
-            <figure class="cs-fig">
-              <a href="/shots/bodum-withholding-tax.webp">
-                <img src="/shots/bodum-withholding-tax.webp" alt="귀속·지급월 분리 원천세 신고 및 3종 출력 화면" loading="lazy" />
-              </a>
-              <figcaption><strong>귀속·지급월 분리 원천세</strong> — 신고서·납부서·원천징수부 3종 서식을 자동 조립해 출력합니다.</figcaption>
-            </figure>
-            <figure class="cs-fig">
-              <a href="/shots/bodum-biz-insurance.webp">
-                <img src="/shots/bodum-biz-insurance.webp" alt="만 60세 이상 국민연금 예외 기준이 반영된 4대보험 취득신고 화면" loading="lazy" />
-              </a>
-              <figcaption><strong>연령 예외 반영 4대보험 취득신고</strong> — 만 60세 국민연금 제외 등 보험별 가입 예외를 안내·검증합니다.</figcaption>
-            </figure>
-          </div>
-
-          <h4 class="cs-h4">1. 근무 귀속월 vs 실제 지급월 분리와 보험 예외 규칙 코드화</h4>
-          <ul class="cs-list">
-            <li><strong>왜 월 하나로 묶으면 실무에서 틀리는가</strong>: 건보공단 인건비 지출비율 검증은 <strong>‘어느 달에 일했는가(귀속월)’</strong>를 기준으로 보고, 국세청 원천세 신고는 <strong>‘어느 달에 급여를 통장에 줬는가(지급월)’</strong>를 기준으로 봅니다. 익월 급여 지급 센터에서 두 기준이 어긋나는 문제를 귀속·지급 이중 축 설계로 해결했습니다.</li>
-            <li><strong>현장 예외 반영</strong>: 시급제 요양보호사의 유급휴일 수당, 감경 30%, 만 60세(국민연금)·만 65세(고용보험) 연령 도달 시점별 4대보험 가입 예외를 반영하고, 국세청 간이세액표 엑셀을 TypeScript 조견표로 자동 변환하는 생성기를 구축했습니다.</li>
-          </ul>
-
-          <h4 class="cs-h4">2. 고유 행 ID가 없는 연간 집계표를 위한 복합 인덱스 첨부 스키마</h4>
-          <ul class="cs-list">
-            <li><strong>기존 한계</strong>: 초기 프로토타입은 세무 증빙 첨부파일을 비고 문자열(<code>description</code>) 파싱으로 매핑하고 있어 조건이 조금만 바뀌어도 연결이 깨졌습니다.</li>
-            <li><strong>이원화 설계</strong>: 원천세 신고서(3종)·간이지급명세서(2종)처럼 고유 행 PK가 있는 문서는 직접 외래키로 연결하고, 매달 데이터를 합산해 보여줄 뿐 <strong>별도 테이블 행 ID가 없는 연간 집계표(원천징수부·징수부)는 기관·연도·서식 종류를 묶은 복합 인덱스(<code>@@index([ownerType, ownerId, ownerYear, docType])</code>)</strong>로 설계해 정합성과 조회 속도를 함께 잡았습니다.</li>
-          </ul>
-        `,
-      },
-      {
-        id: "barobill",
-        badge: "02",
-        label: "오픈뱅킹 검토와 바로빌 입출금 연동",
-        title: "심사비 1,237만 원·1년 일정을 확인하고 선회한 바로빌 중계와 중복 전표 방지 구조",
-        meta: "바로빌 SOAP 연동 · 199일 분할 조회 · 거래 고유키 upsert · 관·항·목·세목",
-        html: `
-          <p class="cs-lead">
-            센터 계좌 입출금 내역과 세금계산서·현금영수증을 자동으로 불러와 사회복지 재무회계 규칙(<code>관·항·목·세목</code>)에 맞는 결의서·현금출납장·총계정원장으로 이어주는 기능입니다.
-          </p>
-
-          <div class="cs-grid-2">
             <figure class="cs-fig">
               <a href="/shots/bodumcare-biz.webp">
                 <img src="/shots/bodumcare-biz.webp" alt="관·항·목·세목 계정과목 설정 화면" loading="lazy" />
               </a>
-              <figcaption><strong>사회복지 재무·회계 규칙 계정과목 트리</strong> — <code>관 → 항 → 목 → 세목</code> 위계에서 9자리 계정코드가 자동 조립됩니다.</figcaption>
+              <figcaption><strong>사회복지 회계 계정과목 트리 (<code>partner</code>)</strong> — <code>관 → 항 → 목 → 세목</code> 위계에서 9자리 계정코드가 자동 조립됩니다.</figcaption>
             </figure>
             <figure class="cs-fig">
               <a href="/shots/bodum-biz-ledger.webp">
                 <img src="/shots/bodum-biz-ledger.webp" alt="결의서·현금출납장·총계정원장 회계장부 조회 및 일괄 출력 화면" loading="lazy" />
               </a>
-              <figcaption><strong>결의서 · 현금출납장 · 총계정원장 조회</strong> — 수집된 입출금 내역이 결의서 승인과 일괄 출력으로 이어집니다.</figcaption>
+              <figcaption><strong>결의서 · 현금출납장 · 총계정원장</strong> — 수집된 입출금 내역이 결의서 승인과 일괄 문서 출력으로 이어집니다.</figcaption>
             </figure>
           </div>
 
-          <h4 class="cs-h4">1. 규제·비용 제약 확인: 왜 금융결제원 오픈뱅킹 직연동을 접었나</h4>
+          <h4 class="cs-h4">1. 센터 · 세무대행 투트랙 백엔드(<code>biz-api</code>)와 FSD 프론트엔드(<code>partner</code>) 단독 구축</h4>
           <ul class="cs-list">
-            <li>초기 기획은 금융결제원 오픈뱅킹 API 직연동이었으나, 사전 요건을 조사한 결과 전자금융업자에 준하는 자격 조건과 <strong>보안심사비(약 1,237만 원), 심사 및 제휴 소요 기간(6~12개월)</strong>이 필요하다는 점을 확인했습니다.</li>
-            <li>출시 일정과 초기 비용 부담을 근거로 팀에 대안을 제안해, 바로 상용 연동이 가능한 <strong>바로빌 SOAP 중계 방식</strong>으로 방향을 바꿨습니다.</li>
+            <li><strong>예결산·전표·원천세·연말정산·4대보험 도메인 내재화</strong>: 외주 초기 프로토타입 이후 내재화를 전담해 본예산·추경(<code>budget</code>), 통장·입출금 결의서·원장(<code>bankbook · business</code>), 원천세·연말정산(<code>tax · year-end-settlement</code>), 4대보험 취득·상실·보수총액(<code>insure</code>) API를 구축했습니다.</li>
+            <li><strong>React FSD 구조와 <code>@biz/api-sdk</code> 타입 연동</strong>: 다수 요양기관을 담당하는 세무 파트너 전용 웹(<code>partner</code>)을 Feature-Sliced Design(<code>pages · features · entities · shared</code>) 구조로 설계하고, <code>Nestia</code>로 자동 생성한 <code>@biz/api-sdk</code>를 사내 <code>Verdaccio</code>로 연동해 요청·응답 타입 오차를 없앴습니다.</li>
           </ul>
 
-          <h4 class="cs-h4">2. 199일 단위 분할 수집과 재조회 시 중복 전표 방지</h4>
+          <h4 class="cs-h4">2. 오픈뱅킹 인허가·심사 요건 사전 검토 후 바로빌 SOAP 3종 전환 및 중복 전표 차단</h4>
           <ul class="cs-list">
-            <li><strong>조회 구간 제한 우회</strong>: 과거 1년 치 장부를 한 번에 소급 등록해야 하는 세무 대행 특성상 외부 API의 단건 조회 일수 제한에 걸리지 않도록 요청 기간을 <strong>199일 단위</strong>로 자동 나누어 불러오게 구현했습니다.</li>
-            <li><strong>재조회 시 중복 등록 방지</strong>: 네트워크 재시도나 기간 중첩 조회가 일어나도 같은 입출금 내역이 장부에 두 번 잡히지 않도록 <code>계좌_거래고유키(refKey)</code> 기준 <code>upsert</code>를 걸어 결의서·현금출납장·총계정원장 잔액이 틀어지지 않게 했습니다.</li>
+            <li><strong>인허가·일정 리스크 사전 확인 후 바로빌 중계 채택</strong>: 초기 기획이었던 금융결제원 오픈뱅킹 직연동을 먼저 검토해 전자금융업자에 준하는 자격 요건과 장기간의 보안심사·제휴 일정이 필요한 점을 확인하고, 출시 일정에 맞춰 즉시 상용 연동이 가능한 <strong>바로빌 SOAP 3종(<code>계좌 · 세금계산서 · 현금영수증</code>) 중계</strong>로 방향을 바꿨습니다.</li>
+            <li><strong>장기 소급 분할 수집과 중복 전표 방지</strong>: 과거 1년 치 장부를 한 번에 소급 기장할 때도 외부 API 조회 기간 제한에 걸리지 않도록 구간을 자동 분할해 수집하고, 기간 중첩 재조회 시 같은 거래가 두 번 잡히지 않도록 거래 고유키 기준으로 차단해 결의서·현금출납장·총계정원장 잔액 정합성을 유지했습니다.</li>
           </ul>
+        `,
+      },
+      {
+        id: "tomcat-cert",
+        badge: "02",
+        label: "Java 21 · Tomcat 11 공동인증 서버",
+        title: "Node.js에서 구동할 수 없는 C/JNI 공동인증 툴킷을 위해 직접 구축한 Java 21 · Tomcat 11 서블릿 컨테이너",
+        meta: "Java 21 · Maven · Tomcat 11 (cert-manager.war) · JUSToolkit.jar + libUSToolkit.so · biz-api 연동",
+        html: `
+          <p class="cs-lead">
+            세무·4대보험 대행과 기관 연계를 위해 각 요양기관의 공동인증서(<code>.pfx</code>)를 웹에서 전자서명 검증 후 안전하게 수집·보관해야 했으나, 인증기관 서버 모듈이 Java/C 네이티브(<code>JNI</code>) 전용이라 <code>NestJS(Node.js)</code> 서버에서 직접 로드할 수 없었습니다. 이를 해결하기 위해 <strong><code>Java 21 + Maven + Tomcat 11</code> 기반 인증서 검증·관리 서블릿 컨테이너(<code>cert-manager</code>)</strong>를 직접 개발해 이원화했습니다.
+          </p>
+
+          <div class="cs-grid-2">
+            <div>
+              <h4 class="cs-h4" style="margin-top:0;">구현 구조 — Tomcat 서블릿 검증 서버와 <code>biz-api</code> 암호화 연동</h4>
+              <ul class="cs-list">
+                <li><strong><code>Java 21 · Tomcat 11</code> 컨테이너 빌드 자동화</strong>: <code>Dockerfile</code> 안에서 리눅스 네이티브 라이브러리(<code>libUSToolkit.so</code>, <code>LD_LIBRARY_PATH</code>)와 <code>JUSToolkit.jar</code> 로컬 Maven 등록, <code>cert-manager.war</code> 패키징까지 한 번에 빌드되도록 구성해 개발·운영 환경별 라이선스만 주입하면 동일하게 구동되게 만들었습니다.</li>
+                <li><strong>CMS 전자서명 검증 및 기관별 <code>.pfx</code> 격리 보관</strong>: 웹 표준 모듈에서 전달된 서명 데이터를 <code>JustoolkitService</code> 싱글턴 인스턴스의 <code>CMS_VerifySignedData</code>로 검증해 위변조 여부를 확인한 뒤 기관별 경로에 <code>.pfx</code> 인증서를 분리 저장·추출하는 서블릿(<code>ApiDispatcherServlet · UploadHandler · DownloadHandler</code>)을 구현했습니다.</li>
+                <li><strong><code>biz-api</code> 인증서 메타데이터·비밀번호 암호화 관리</strong>: 인증서 비밀번호와 만료일·상태 관리는 <code>biz-api</code>(<code>CenterCertService</code>)에서 랜덤 IV 기반 <code>AES</code> 암호화로 DB에 분리 저장하고 일반 조회에서는 복호화 값을 노출하지 않도록 권한을 격리했습니다.</li>
+              </ul>
+            </div>
+            <figure class="cs-fig">
+              <a href="/shots/bodum-pki-cert.webp">
+                <img src="/shots/bodum-pki-cert.webp" alt="Java Tomcat 공동인증 보안툴킷 서버 모듈 설치 및 검수 확인서" loading="lazy" />
+              </a>
+              <figcaption><strong>공동인증 보안툴킷 서버 모듈 설치·검수 확인서</strong> — <code>JUSToolkit.jar</code> · <code>libUSToolkit.so</code> · <code>PFX</code> 추출 및 암호화 패스워드 검증 모듈 구축 내역.</figcaption>
+            </figure>
+          </div>
+
+          <pre class="cs-code"><code>// ApiService.java (Tomcat 11 · JDK 21 cert-manager.war) — CMS 전자서명 검증 후 기관별 .pfx 인증서 분리 보관
+justoolkit toolkit = JustoolkitService.getInstance().getJustoolkit();
+byte[] plainJson = toolkit.CMS_VerifySignedData(toolkit.UTIL_Base64Decode(signedData));
+User centerUser = objectMapper.readValue(new String(plainJson, StandardCharsets.UTF_8), User.class);
+Files.write(Path.of(Constant.SAVE_PATH, centerUser.id, fileName + ".pfx"), toolkit.UTIL_Base64Decode(b64PFX));</code></pre>
         `,
       },
       {
         id: "w4c",
         badge: "03",
-        label: "보건복지부 W4C 27개 공식 인증",
-        title: "공식 가이드 누락 컬럼과 암호화 패딩 불일치를 패킷 대조로 풀어낸 정부 표준연계 인증",
-        meta: "ARIA-256 0x20 패딩 · 원시 Fault XML 파서 · /w4c/verify 사전 검증 · 27개 항목 적합",
+        label: "보건복지부 W4C 27개 표준연계 인증",
+        title: "27개 정부 연계 SOAP 인터페이스 구축과 Fault XML 복원·ARIA-256 구현을 통한 공식 적합 인증",
+        meta: "W4cService (27개 인터페이스) · ARIA-256 0x20 패딩 · 원시 Fault XML 파서 · /w4c/verify",
         html: `
           <p class="cs-lead">
-            장기요양기관 회계·예결산·인사 데이터를 보건복지부 차세대 사회서비스정보시스템(W4C)으로 직접 전송하려면 정부 공식 표준연계 검증 27개 항목을 통과해야 했습니다. 가이드 문서만 보고 구현했을 때 막혔던 세 가지 문제를 순서대로 해결했습니다.
+            장기요양기관의 예결산·결의서·원장·종사자·급여 데이터를 보건복지부 차세대 사회서비스정보시스템(W4C)으로 직접 전송하기 위해 <strong>27개 표준연계 SOAP 인터페이스와 사전 검증 체계</strong>를 단독으로 구축하고 정부 공식 적합 인증을 통과했습니다.
           </p>
 
           <div class="cs-grid-2">
             <div>
-              <h4 class="cs-h4" style="margin-top:0;">연동 과정에서 해결한 세 가지 문제</h4>
+              <h4 class="cs-h4" style="margin-top:0;">표준연계 구축과 인증 과정에서 해결한 세 가지 문제</h4>
               <ul class="cs-list">
-                <li><strong>1. <code>nestjs-soap</code>가 삼키던 에러 원인 복구</strong>: 정부 수신 서버가 오류(non-2xx)를 반환할 때 기존 SOAP 라이브러리가 상세 원인이 적힌 Fault XML 본문을 버리고 일반 예외만 던졌습니다. 네임스페이스를 걷어내고 원시 Fault XML을 직접 파싱하는 계층을 짜서 비로소 서버가 거부하는 정확한 필드명을 볼 수 있게 만들었습니다.</li>
-                <li><strong>2. 공식 연계 가이드(v3.2) 누락 컬럼 역추적</strong>: 가이드 문서대로 보냈는데도 스키마 오류가 나던 구간을 사회보장정보원 담당자와 실제 요청 패킷 단위로 대조해, 문서에서 빠져 있던 필수 컬럼(<code>sDATA_SRC_CLASS</code> 등)을 역추적 확정했습니다.</li>
-                <li><strong>3. <code>ARIA-256</code> 공백(<code>0x20</code>) 패딩 직접 구현</strong>: Node.js 표준 암호화 라이브러리의 기본 <code>PKCS#7</code> 패딩으로 암호화해 보내자 정부 수신 모듈에서 복호화에 실패했습니다. 수신 서버 규격에 맞춘 <strong>16바이트 블록 공백(<code>0x20</code>) 패딩 <code>ARIA-256</code> 암·복호화기</strong>를 직접 구현하고 전송 전 필수값 사전 검증 API(<code>/w4c/verify</code>)를 붙여 <strong>27개 전 항목 공식 적합 판정</strong>을 받았습니다.</li>
+                <li><strong>1. 27개 연계 인터페이스 및 <code>/w4c/verify</code> 검증기 구축</strong>: 기관·예결산·전표·원장·인사·급여 등 27개 SOAP 클라이언트 모듈과 연결 상태·인터페이스별 단독/일괄 검증을 수행하는 <code>/w4c/verify/ping · spec · :interfaceID</code> API를 구축했습니다.</li>
+                <li><strong>2. <code>nestjs-soap</code>가 삼키던 원시 Fault XML 복원 및 누락 스펙 역추적</strong>: 수신 서버가 오류(non-2xx)를 반환할 때 SOAP 라이브러리가 상세 원인이 적힌 XML 본문을 버리는 문제를 해결하기 위해, Axios 에러 응답에서 네임스페이스를 제거해 원시 <code>Fault XML</code>을 직접 파싱(<code>parseErrorXml</code>)하고 사회보장정보원 담당자와 패킷을 대조해 가이드에 누락된 필수 컬럼을 확정했습니다.</li>
+                <li><strong>3. 정부 수신 규격에 맞춘 <code>ARIA-256</code> 공백(<code>0x20</code>) 패딩 구현</strong>: Node.js 기본 <code>PKCS#7</code> 패딩으로 전송 시 정부 수신 모듈에서 복호화에 실패하던 문제를 16바이트 블록 공백(<code>0x20</code>) 패딩 <code>ARIA-256-ECB</code> 암·복호화기 직접 구현으로 해결해 <strong>27개 전 항목 공식 적합 판정</strong>을 받았습니다.</li>
               </ul>
             </div>
             <figure class="cs-fig">
