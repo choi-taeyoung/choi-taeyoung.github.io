@@ -37,19 +37,19 @@ const PAPYRUS_ERD_SVG = `
 
     <rect x="566" y="6" width="224" height="104" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
     <rect x="566" y="6" width="224" height="26" rx="6" fill="#1E293B" />
-    <text x="578" y="23" font-size="11.5" font-weight="700" fill="#FFFFFF">Person (인물 · 가계 · 재위)</text>
-    <text x="578" y="48" font-size="10.5" fill="#334155">· ParentChild (혈연 / 양자 입양)</text>
-    <text x="578" y="67" font-size="10.5" fill="#334155">· Spouse 다중 배우자 · 혼인 기간</text>
-    <text x="578" y="86" font-size="10.5" fill="#334155">· SovereignReign · 정당/내각 직책</text>
+    <text x="578" y="23" font-size="11.3" font-weight="700" fill="#FFFFFF">Person (인물 · 가계 · 인간관계)</text>
+    <text x="578" y="48" font-size="10.3" fill="#334155">· ParentChild · Spouse (혈연·입양·혼인)</text>
+    <text x="578" y="67" font-size="10.3" fill="#334155">· HumanRelation (친밀·신뢰·권력·시기)</text>
+    <text x="578" y="86" font-size="10.3" fill="#334155">· SovereignReign · 생애 연보·이동 경로</text>
 
     <line x1="790" y1="58" x2="826" y2="58" stroke="#64748B" stroke-width="1.5" marker-end="url(#csErdArr)" />
 
     <rect x="830" y="6" width="208" height="104" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
     <rect x="830" y="6" width="208" height="26" rx="6" fill="#1E293B" />
-    <text x="840" y="23" font-size="11.1" font-weight="700" fill="#FFFFFF">Org · MilitaryUnit · Party</text>
-    <text x="840" y="48" font-size="10.5" fill="#334155">· 일반 조직 vs 정규 군부대 분리</text>
-    <text x="840" y="67" font-size="10.5" fill="#334155">· 국가 접두어 · 전투 진영 연결</text>
-    <text x="840" y="86" font-size="10.5" fill="#334155">· 정당 공식명 이력 vs 합당·분당</text>
+    <text x="839" y="23" font-size="10.9" font-weight="700" fill="#FFFFFF">Org · Company · Military · Party</text>
+    <text x="840" y="48" font-size="10.3" fill="#334155">· 기업·일반 조직 vs 군부대·무기 분리</text>
+    <text x="840" y="67" font-size="10.3" fill="#334155">· 정당 공식명 이력 vs 합당·분당 계보</text>
+    <text x="840" y="86" font-size="10.3" fill="#334155">· Treaty · Source (조약 조항·사료 근거)</text>
   </svg>
 </div>
 `;
@@ -96,6 +96,43 @@ const PAPYRUS_COUNTRY_ARCH_SVG = `
     <text x="804" y="87" font-size="10.3" fill="#334155">· 기업: 주요 산업·기업과 기술 사건 연결</text>
     <text x="804" y="106" font-size="10.3" fill="#334155">· 민족 구성 및 시대별 인구·이주 맥락</text>
     <text x="804" y="126" font-size="9.6" font-weight="700" fill="#334155">과거국가 진입 시 현대 전용 탭 URL 정리</text>
+  </svg>
+</div>
+`;
+
+const PAPYRUS_PERSON_REL_SVG = `
+<div class="cs-svg-box">
+  <div class="cs-svg-head">
+    <strong>인물(Person) 입체 연결 구조 — 혈연·입양 가계도 + 4축·시기별 인간관계 조정 + 생애 이동·동시대 비교</strong>
+    <span>단일 MySQL 세대 단위 IN 조회 · 친밀도/신뢰도/권력/격식(-2~+2) 및 시기 변화(RelationshipPhase) · 미등록 상대 중첩 등록</span>
+  </div>
+  <svg viewBox="0 0 1040 148" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="파피루스 인물 가계도 및 인간관계 다축 조정 구조도">
+    <rect x="2" y="6" width="336" height="136" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
+    <rect x="2" y="6" width="336" height="26" rx="6" fill="#1E293B" />
+    <text x="14" y="23" font-size="11.2" font-weight="700" fill="#FFFFFF">1. 혈연 · 혼인 · 입양 가계도와 호칭·촌수</text>
+    <text x="14" y="49" font-size="10.3" fill="#334155">· 다중 배우자·재혼 자녀 묶음 너비 직접 계산(geometry.ts)</text>
+    <text x="14" y="68" font-size="10.3" fill="#334155">· 부부 공동 vs 한쪽 부모 분기선 · 양자 입양 점선 구분</text>
+    <text x="14" y="87" font-size="10.3" fill="#334155">· 친족 혼인·입양 중복 조상 순환 차단 및 양쪽 위치 강조</text>
+    <text x="14" y="106" font-size="10.3" fill="#334155">· 직계·방계·인척·입양 복합 촌수(‘손자 · 양손자 · 2촌’)</text>
+    <text x="14" y="126" font-size="9.6" font-weight="700" fill="#334155">세대 단위 WHERE person_id IN (...) 최대 6회 조회</text>
+
+    <rect x="352" y="6" width="352" height="136" rx="6" fill="#EEF2FF" stroke="#334687" stroke-width="1.5" />
+    <rect x="352" y="6" width="352" height="26" rx="6" fill="#334687" />
+    <text x="364" y="23" font-size="11.2" font-weight="700" fill="#FFFFFF">2. 혈연 밖 인간관계 4축(-2~+2) · 시기별 변화 조정</text>
+    <text x="364" y="49" font-size="10.3" fill="#1E293B">· 스승–제자 사승 계보(MENTOR) vs 일반(맹우·후원·라이벌·정적)</text>
+    <text x="364" y="68" font-size="10.3" fill="#1E293B">· 친밀도 · 신뢰도 · 권력 우위 · 격식 4개 축(-2 ~ +2) 분리 조정</text>
+    <text x="364" y="87" font-size="10.3" fill="#1E293B">· 쌍방 합의 대칭(MUTUAL) vs 한쪽 시점(SUBJECT/OTHER) 분리</text>
+    <text x="364" y="106" font-size="10.3" fill="#1E293B">· 동지→정적 변화 스냅샷(RelationshipPhase) + 계기 사건 연결</text>
+    <text x="364" y="126" font-size="9.6" font-weight="700" fill="#334687">AI 후보 점(-2~+2) 즉시 조정 &amp; 미등록 상대 중첩 모달 생성 연결</text>
+
+    <rect x="718" y="6" width="320" height="136" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
+    <rect x="718" y="6" width="320" height="26" rx="6" fill="#1E293B" />
+    <text x="730" y="23" font-size="11.2" font-weight="700" fill="#FFFFFF">3. 생애 공간 궤적 · 계승 · 동시대 비교</text>
+    <text x="730" y="49" font-size="10.3" fill="#334155">· 출생지~활동지~사망지 시간순 생애 이동 궤적 지도</text>
+    <text x="730" y="68" font-size="10.3" fill="#334155">· 재임·재위 전임/후임 계승 상자 · 같은 내각 동료 연결</text>
+    <text x="730" y="87" font-size="10.3" fill="#334155">· 생존·재임이 겹치는 동시대 인물·각국 정상 비교 띠</text>
+    <text x="730" y="106" font-size="10.3" fill="#334155">· 다중 인물 생몰·재임 교차 비교 뷰 &amp; 본문 엔티티 툴팁</text>
+    <text x="730" y="126" font-size="9.6" font-weight="700" fill="#334155">국가·사건·정당·기업·가문 화면과 양방향 즉시 이동</text>
   </svg>
 </div>
 `;
@@ -171,9 +208,9 @@ const BODUMCARE_ARCH_SVG = `
 const CASE_STUDIES = {
   papyrus: {
     kicker: "자체 서비스 개발 · 1인 기획 · 데이터 모델링 · 풀스택 구축 및 예비창업패키지 발표 심사 (2025.12 ~ 진행 중)",
-    title: "Papyrus — 사건·국가·인물을 시간과 관계로 엮은 아카이브",
+    title: "Papyrus — 사건·국가·인물·조직을 시간과 관계로 엮은 아카이브",
     summary:
-      "위키나 뉴스 기사에서 문서 한 장짜리 줄글로 끊겨 있는 과거 역사부터 현대 정치·외교·경제·기술 이슈까지, 국가(통치·내각·정당·과거국가 계보·영토 변천·지리·조약·경제)와 사건(참여국 역할·당시 정상 비교·개전 원장·전력 수치·인과 흐름), 인물(가계도·촌수)을 관계형 테이블과 외래키(ID)로 엮어 화면 이동 없이 탐색하는 아카이브입니다. 제출용 7p PDF에 다 담지 못한 국가 통합 아카이브와 사건 상세·비교 도메인 설계까지 이곳에 함께 정리했습니다.",
+      "문서 단위 줄글로 흩어진 역사 사건과 국제 정세·산업 이슈를 국가(통치·내각·정당·영토 변천·과거국가 계보·지리·조약·경제), 사건(참여국 역할·당시 정상 비교·개전 원장·전력 비교·인과 흐름), 인물(가계도·촌수·인간관계 다축 조정·생애 이동 지도·동시대 비교), 조직(정당·기업·군부대·무기) 관계로 연결한 아카이브입니다. 제출용 7p PDF에 다 싣지 못한 국가·사건·인물 인간관계 설계까지 함께 정리했습니다.",
     links: [],
     tabs: [
       {
@@ -267,7 +304,7 @@ return { lat: baseCoord.lat + Math.sin(angle) * radius, lng: baseCoord.lng + Mat
           <ul class="cs-list">
             <li><strong>데이터 성질 분류와 기존 토대 재사용 먼저 점검 (<code>political-party-model-review.md</code>)</strong>: 새 도메인을 추가할 때 화면 하나만 보고 컬럼부터 늘리지 않고, 값이 시간에 따라 바뀌는지·여러 개이고 출처마다 숫자가 갈리는지·다른 주체와 외래키로 연결되는지부터 나눴습니다. 새로 테이블을 만들기 전에 이미 있던 근거(<code>evidence</code>)·조직(<code>Organization</code>)·군부대(<code>MilitaryUnit</code>) 모델을 어떻게 재사용할지 먼저 정해 중복 설계를 막았습니다.</li>
             <li><strong>단순 컬럼·JSON 추가의 한계 검토 및 개명·합당 분리</strong>: 위키 인포박스 1:1 컬럼 추가, JSON(<code>extra</code>) 문자열 저장, 불필요한 일반 조직 1:1 연결 테이블 방식은 이력 조회와 검색에서 한계가 뚜렷해 설계 검토 단계에서 먼저 제외했습니다. 법적 동일성이 유지된 당명 변경은 같은 정당의 기간별 공식명(<code>Alias: OFFICIAL</code>)으로, 합당·분당·재창당은 새 정당 행과 계보(<code>Transition</code>) 연결로 나눴고 목록용 대표값은 같은 트랜잭션에서 캐시로 갱신되게 설계했습니다.</li>
-            <li><strong>국가 소속 인물·사건 역방향 조회 상한(<code>REVERSE_LIMIT = 60</code>)</strong>: 주요 국가 상세에서는 그 나라에 속한 사건·인물·부대·조약 등 역방향 참조가 수백~수천 건씩 달렸습니다. 한 번에 다 읽지 않고 조회 전용 병렬 쿼리(<code>CompletableFuture</code>)로 <strong>기본 60건 상한</strong>과 전체 건수(<code>totals</code>) 쿼리를 분리해 응답 지연을 막았습니다.</li>
+            <li><strong>국가 소속 인물·사건 역방향 조회 상한(<code>REVERSE_LIMIT = 60</code>)과 전역 빠른 탐색</strong>: 주요 국가 상세에서는 그 나라에 속한 사건·인물·기업·부대·조약 등 역방향 참조가 수백~수천 건씩 달렸습니다. 한 번에 다 읽지 않고 조회 전용 병렬 쿼리(<code>CompletableFuture</code>)로 <strong>기본 60건 상한</strong>과 전체 건수(<code>totals</code>) 쿼리를 분리해 응답 지연을 막았고, 어느 화면에 있든 통합 빠른 검색(<code>Cmd+K</code>)으로 국가·사건·인물·정당·기업·조약을 바로 찾아 건너뛸 수 있게 연결했습니다.</li>
           </ul>
 
           <pre class="cs-code"><code>// EntityGraphService.java — 국가 상세의 다중 도메인 역방향 연결을 병렬 조회하되 기본 상한(60건)과 전체 건수 분리
@@ -324,7 +361,7 @@ return new EntityConnections(subject, mergeEdges(dropRedundant(settled)), extrac
             <li><strong>1. 개별 사건에서 ‘큰 흐름의 어디쯤인지’ 안 보이던 문제와 목록 역순 버그 해결</strong>: 단일 전투 화면에 들어가면 상위 전쟁의 몇 번째 지점이고 앞뒤로 어떤 전투가 있었는지 연관 탭까지 내려가야 했고, 전체 목록 기본값을 최신순으로 두자 묶음 사건을 펼쳤을 때 세부 전개까지 거꾸로 읽혔습니다. 상세 머리에 형제 사건 중 현재 위치와 앞·뒤 이동을 보여주는 <strong>상위 흐름 띠</strong>를 올리고, 루트 목록 정렬과 분리해 묶음 안 하위 전개는 항상 시간순(과거→최신)으로 읽히게 고쳤습니다.</li>
             <li><strong>2. 당사국 역할 세분화, ‘당시 각국 수장 동시 비교’, 개전 원장 양방향 귀속</strong>: 단순 참여국 목록만으로는 누가 선제 공격했고 누가 중재했는지 드러나지 않아 <code>주도·선포 / 대상·피해 / 중재·참관 / 일반 참여</code>로 역할을 나누고, 사건 시점과 각국 원수 재임 기간을 교차 조회해 <strong>참여국들의 당시 수장을 한 화면에서 비교</strong>하게 했습니다. 전쟁 사건의 개전·선전포고 원장은 각 당사국의 국가 상세 전쟁사에도 자동 귀속됩니다.</li>
             <li><strong>3. 양측 전력 나비형 그래프와 ‘조망 탭 수치 0건’ 집계 누락 수정</strong>: ‘약 3,000~1만 명’ 같은 불확실한 범위·하한선 사료 수치를 좌우 대칭 막대와 배수 요약으로 시각화했습니다. 운영 중 상세 탭에는 수치가 17건 있는데 상위 묶음 조망 탭에서는 <code>수치 0</code>으로 뜨던 모순을 발견해 확인해 보니, 조망 API가 <code>사건 직접 귀속</code> 관측값만 읽고 실제 수치가 달린 <code>진영·참여국 귀속</code> 관측값을 빠뜨리고 있어 하위 진영·참여국 수치까지 함께 집계하도록 바로잡았습니다.</li>
-            <li><strong>4. 줄글 메모에 흩어지던 영토 할양·분할을 <code>event_territory_transfer</code> 테이블로 분리</strong>: 폴란드 분할이나 강화 조약 사건을 넣다 보니 기존 <code>건국·멸망</code> 칸으로는 나라가 소멸하지 않은 영토 할양을 담을 수 없어 참여국 메모에 자유 글로 적히고 있었습니다. <strong>‘내준 나라 → 받은 나라 · 지역명 · 방식(분할/할양/병합/매입/반환) · 면적·인구 · 근거 조약’</strong>을 별도 테이블로 분리해, 등록 시 피해국·수혜국 역할을 자동 채우고 국가 상세의 <code>영토 변천</code> 탭에서도 시간순으로 조회되게 풀었습니다.</li>
+            <li><strong>4. 줄글 메모에 흩어지던 영토 할양·분할과 조약·기업·사료 근거 연결</strong>: 폴란드 분할이나 강화 조약 사건을 넣다 보니 기존 <code>건국·멸망</code> 칸으로는 나라가 소멸하지 않은 영토 할양을 담을 수 없어 참여국 메모에 자유 글로 적히고 있었습니다. <strong>‘내준 나라 → 받은 나라 · 지역명 · 방식(분할/할양/병합/매입/반환) · 면적·인구 · 근거 조약’</strong>을 <code>event_territory_transfer</code> 테이블로 분리해 국가 상세의 <code>영토 변천 · 조약</code> 탭과 양방향으로 묶었고, 현대 반도체·금융 이슈의 참여 <strong>기업(<code>Company</code>)</strong>, 전쟁 참전 <strong>군부대·무기 체계</strong>, 각 수치의 <strong>1차 사료·출처 근거(<code>Source · Evidence</code>)</strong>까지 사건과 직접 외래키로 맞물리게 확장했습니다.</li>
           </ul>
         `,
       },
@@ -407,14 +444,16 @@ function phasePointToDecimalYear(era?: string | null, year?: number | null, mont
       },
       {
         id: "genealogy",
-        badge: "06",
-        label: "인물 가계도와 호칭·촌수",
-        title: "사건 속 인물들의 가족·혼인 맥락과 호칭·촌수를 한눈에 풀어내는 가계도",
-        meta: "PersonGenealogyService (JPA) · geometry.ts · forks.tsx · kinship.ts",
+        badge: "06 · 웹 상세",
+        label: "인물 가계도·촌수와 인간관계 조정",
+        title: "가족·혼인·입양 가계도와 호칭·촌수 계산부터, 다축(-2~+2)·시기별 인간관계 조정과 생애 궤적까지",
+        meta: "PersonGenealogyService (JPA) · geometry.ts · kinship.ts · person-human-relationships.ts · person-life-trajectory-map.tsx",
         html: `
           <p class="cs-lead">
-            정치·기업·역사 사건에 등장하는 인물을 누르면 그 사람을 중심으로 부모·배우자·자녀 세대를 펼치고, 기준 인물과의 호칭·촌수를 카드마다 자동 표시해 인물 간 맥락을 한눈에 파악하는 기능입니다. 처음엔 범용 트리 라이브러리를 붙였으나 <code>부모 1쌍 → 자녀</code>만 가정해 재혼·다중 배우자·양자 입양이 섞이자 분기선이 겹쳐 직접 좌표 계산 함수를 구현했습니다.
+            역사나 현대 정치·기업 이슈의 이면을 읽으려면 인물 사이의 혈연·혼인 관계뿐 아니라 누가 누구의 스승·후원자였고 언제 동맹에서 정적으로 돌아섰는지까지 함께 봐야 합니다. 파피루스 인물 도메인은 <strong>다중 배우자·입양 가계도와 호칭·촌수 자동 계산</strong>에 더해, <strong>혈연 밖 인간관계의 4개 축(<code>친밀도·신뢰도·권력 우위·격식</code>)과 시기별 변화를 직접 조정</strong>하고 <strong>생애 이동 지도·동시대 인물 비교</strong>까지 한 화면에서 이어 보도록 설계했습니다.
           </p>
+
+          ${PAPYRUS_PERSON_REL_SVG}
 
           <figure class="cs-fig">
             <a href="/shots/papyrus-genealogy-multi.webp">
@@ -423,17 +462,29 @@ function phasePointToDecimalYear(era?: string | null, year?: number | null, mont
             <figcaption><strong>다중 배우자·입양 가계도 (클릭 시 확대)</strong> — 배우자별 자녀 분기선(♥), 입양 점선, 카드 하단 ‘아들 · 1촌’, ‘자부(며느리)’, ‘손자 · 양손자 · 2촌’이 자동 계산됩니다.</figcaption>
           </figure>
 
-          <h4 class="cs-h4">1. 직접 짠 세대 너비 합산과 중복 조상 처리 (<code>geometry.ts</code>)</h4>
+          <h4 class="cs-h4">1. 기성 트리 라이브러리를 걷어내고 직접 짠 세대 너비 합산과 중복 조상 처리 (<code>geometry.ts</code>)</h4>
           <ul class="cs-list">
-            <li><strong>하위 세대 너비 사전 합산</strong>: 손자녀 세대가 차지할 가로 폭을 아래에서부터 재귀로 합산(<code>descendantSlotWidths</code>)해 배우자마다 자녀 묶음 자리를 따로 잡았습니다. SVG 분기선과 카드 배치가 이 폭 배열을 함께 참조해 중심축이 어긋나지 않습니다.</li>
-            <li><strong>부모별 분기선과 입양 점선</strong>: 부부 공동 자녀는 두 사람 사이에서, 한쪽 부모만 같은 자녀는 해당 부모에게서만 선을 내리고, 양자 입양은 점선으로 구분했습니다.</li>
-            <li><strong>친척 혼인·입양으로 인한 중복 조상 처리</strong>: 같은 조상이 양쪽 경로로 두 번 등장하면 트리가 두 배로 커지고 무한 루프에 빠집니다. <code>visited</code> 집합으로 순환을 끊고 중복 조상은 기본 접힘으로 둔 뒤, 마우스를 올리면 양쪽 위치를 동시에 강조하게 풀었습니다.</li>
+            <li><strong>하위 세대 너비 사전 합산</strong>: 범용 트리 라이브러리는 <code>부모 1쌍 → 자녀</code>만 가정해 재혼·다중 배우자·양자 입양이 섞이자 분기선이 겹쳤습니다. 손자녀 세대가 차지할 가로 폭을 아래에서부터 재귀로 합산(<code>descendantSlotWidths</code>)해 배우자마다 자녀 묶음 자리를 따로 잡았고, SVG 분기선과 카드 배치가 같은 폭 배열을 참조해 중심축이 어긋나지 않습니다.</li>
+            <li><strong>부모별 분기선과 중복 조상 순환 차단</strong>: 부부 공동 자녀와 한쪽 부모 자녀의 분기 시작점을 나누고 양자 입양은 점선으로 구분했습니다. 친척 혼인·입양으로 같은 조상이 두 경로에 중복 등장할 때는 <code>visited</code> 집합으로 무한 순환을 끊고 기본 접힘 처리 후 마우스를 올리면 양쪽 위치를 동시에 강조하게 풀었습니다.</li>
           </ul>
 
-          <h4 class="cs-h4">2. 혈연·입양 촌수 동시 계산 (<code>kinship.ts</code>)과 단일 DB 유지</h4>
+          <h4 class="cs-h4">2. 혈연·입양 촌수 동시 계산 (<code>kinship.ts</code>)과 단일 MySQL 세대 묶음 조회</h4>
           <ul class="cs-list">
-            <li><strong>호칭·촌수 합성</strong>: 직계 → 방계(공통 조상까지의 세대 합으로 백부·고모·외삼촌 구분) → 인척(며느리·사위) → 입양 계보를 순서대로 구해 합쳤습니다. 혈연 손자이면서 양자로 입양된 인물은 <strong><code>‘손자 · 양손자 · 2촌’</code></strong>처럼 두 관계를 나란히 보여줍니다.</li>
-            <li><strong>왜 그래프 DB(<code>Neo4j</code>)를 따로 두지 않았나</strong>: 서비스 전체에서 훨씬 잦은 작업은 연도 범위 필터와 여러 테이블을 묶는 저장 트랜잭션이었습니다. 가계도는 <strong>세대 단위 <code>WHERE person_id IN (...)</code> 일괄 조회(최대 6회 고정 쿼리)</strong>로 <code>N+1</code> 없이 6세대 관계 행만 끊어 읽은 뒤 메모리 <code>BFS</code>로 탐색해 단일 MySQL을 유지했습니다.</li>
+            <li><strong>호칭·촌수 합성</strong>: 직계 → 방계(공통 조상까지의 세대 합으로 백부·고모·외삼촌 구분) → 인척(며느리·사위) → 입양 계보를 순서대로 구해 합쳐, 혈연 손자이면서 양자로 입양된 인물은 <strong><code>‘손자 · 양손자 · 2촌’</code></strong>처럼 두 관계를 나란히 보여줍니다.</li>
+            <li><strong>그래프 DB 추가 대신 세대 단위 <code>IN</code> 조회</strong>: 연도 범위 필터와 다중 테이블 트랜잭션이 중심인 서비스 특성에 맞춰 별도 <code>Neo4j</code>를 두지 않고, <strong>세대 단위 <code>WHERE person_id IN (...)</code> 일괄 조회(최대 6회 고정 쿼리)</strong>로 <code>N+1</code> 없이 관계 행만 읽어 메모리 <code>BFS</code>로 탐색했습니다.</li>
+          </ul>
+
+          <h4 class="cs-h4">3. 혈연 밖 인간관계의 4축(<code>-2~+2</code>)·시기별 변화 조정과 미등록 상대 중첩 연결</h4>
+          <ul class="cs-list">
+            <li><strong>스승–제자 계보 분리와 4개 축(<code>친밀도·신뢰도·권력·격식</code>) 직접 조정</strong>: 가족이 아닌 인간관계를 <strong>스승–제자 사승 계보(<code>MENTOR</code>)</strong>와 <strong>일반 관계(<code>맹우·후원자·동료·친구·라이벌·정적</code> 다중 태그)</strong>로 나눴습니다. 단순 호감도 하나로는 정치·외교 관계를 표현하기 어려워 <code>친밀도 · 신뢰도 · 권력 우위 · 격식</code>을 각각 <code>-2 ~ +2</code> 5단계로 분리해 <em>“친밀도는 우호적이지만 신뢰하지 않는 동맹”</em>이나 <em>“후원–피후원 권력 비대칭”</em>을 조정할 수 있게 했고, 태그(<code>맹우</code>)와 친밀도(<code>-2</code>)가 모순되면 충돌 경고를 띄웁니다.</li>
+            <li><strong>쌍방·단방향 시점 구분과 시기별 관계 변화(<code>RelationshipPhase</code>)</strong>: 양쪽이 합의한 대칭 관계(<code>MUTUAL</code>)와 한쪽 인물 시점에서 기록한 단방향 관계(<code>SUBJECT / OTHER</code>)를 구분하고, 처음엔 동지·후원자였다가 정적으로 돌아선 경우 <strong>기간별 스냅샷(<code>RelationshipPhase</code>)과 계기가 된 생애 사건(<code>PersonLifeEvent</code>)</strong>을 묶어 시간에 따른 관계 변화를 남기게 만들었습니다.</li>
+            <li><strong>등록 단계 AI 인간관계 후보 즉시 조정 및 미등록 인물 중첩 생성</strong>: 인물을 AI 초안으로 등록하면 마지막 단계에 추출된 인간관계 후보가 뜨며, 줄 안의 점(<code>-2…+2</code>)을 눌러 친밀도를 바로 고쳐 추가할 수 있습니다. 상대가 아직 DB에 없는 미등록 인물이면 화면을 이탈하지 않고 그 자리에서 <code>[인물 등록]</code>으로 상대방의 AI 초안 중첩 모달을 열어 인물을 생성하자마자 관계까지 자동 연결합니다.</li>
+          </ul>
+
+          <h4 class="cs-h4">4. 생애 공간 이동 지도 · 전임/후임 계승 · 동시대 인물 비교</h4>
+          <ul class="cs-list">
+            <li><strong>생애 이동 궤적 지도와 직책 계승·내각 동료 연결</strong>: 인물 상세에서 출생지·생애 연보 활동지·사망지를 시간순으로 잇는 <strong>생애 공간 이동 지도(<code>PersonLifeTrajectoryMap</code>)</strong>를 그리고, 맡았던 각 관직·원수 직책마다 <strong>전임자·후임자 계승 상자(<code>SuccessionBox</code>)</strong>와 같은 내각에서 함께 일한 각료 목록으로 바로 건너뛸 수 있게 이었습니다.</li>
+            <li><strong>동시대 인물·정상 비교와 본문 엔티티 툴팁</strong>: 해당 인물의 생존·재임 기간과 겹치는 <strong>동시대 인물·각국 정상 비교 띠(<code>ContemporariesStrip</code>)</strong>와 다중 인물 생몰·재임 매트릭스 비교 뷰를 제공하며, 줄글 약력 안에 등장하는 다른 인물·국가·가문·용어를 누르면 페이지를 벗어나지 않고 요약 툴팁으로 즉시 확인할 수 있습니다.</li>
           </ul>
 
           <pre class="cs-code"><code>// geometry.ts — 화면 렌더링과 분리한 너비 계산 함수: 손자녀 세대 폭을 재귀 합산해 분기선과 카드 배치가 공유
