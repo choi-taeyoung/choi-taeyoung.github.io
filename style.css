@@ -112,7 +112,7 @@ svg{
   height: 100vh;
   position: fixed;
   opacity: 1;
-  z-index: 99999999999999999;
+  z-index: 200000;
 }
 
 .preloader-wrapper{
@@ -222,7 +222,7 @@ svg{
   position: fixed;
   top: 46px;
   left: 48px;
-  z-index: 99999999999999;
+  z-index: 100000;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -277,7 +277,7 @@ svg{
   background-color: var(--color-surface);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  z-index: 99999999999999;
+  z-index: 100000;
   transition: background-color 0.5s, border-color 0.5s;
 }
 
@@ -319,7 +319,7 @@ svg{
   position: fixed;
   top: 94px;
   right: 48px;
-  z-index: 99999999999999;
+  z-index: 100000;
   padding: 8px 14px;
   border: 1px solid var(--color-hairline);
   border-radius: 999px;
@@ -957,7 +957,7 @@ svg{
 .image-lightbox{
   position: fixed;
   inset: 0;
-  z-index: 9999999999999999;
+  z-index: 400000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1115,7 +1115,7 @@ body.case-modal-open{
 .case-overlay{
   position: fixed;
   inset: 0;
-  z-index: 999999999999999;
+  z-index: 300000;
   display: flex;
   align-items: center;
   justify-content: center;

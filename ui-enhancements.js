@@ -143,6 +143,9 @@ function setupImageLightbox() {
 
   function openLightbox(src, alt, captionText, trigger) {
     lastFocused = trigger || document.activeElement;
+    if (lightbox.parentNode === document.body && document.body.lastElementChild !== lightbox) {
+      document.body.appendChild(lightbox);
+    }
     imgEl.src = src;
     imgEl.alt = alt || "";
     capEl.textContent = captionText || alt || "";
