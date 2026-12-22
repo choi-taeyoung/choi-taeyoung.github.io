@@ -117,6 +117,106 @@ const BODUMCARE_ARCH_SVG = `
 </div>
 `;
 
+const BODUMCARE_PROC_SVG = `
+<div class="cs-svg-box">
+  <div class="cs-svg-head">
+    <strong>데이터 접근 · 프로시저 통제의 3단계 진화 — 블랙박스 DB 루틴 → 단일 파일 형상관리 → Prisma · Kysely</strong>
+    <span>5자리 호출 코드(APCODE) + 583개 루틴의 무이력·롤백/추적 불가 문제를 단계적으로 해결</span>
+  </div>
+  <svg viewBox="0 0 1040 198" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="보듬케어 프로시저 3단계 전환 구조도">
+    <defs>
+      <marker id="csProcArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#334687" />
+      </marker>
+    </defs>
+    <rect x="4" y="6" width="320" height="186" rx="7" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3" />
+    <rect x="4" y="6" width="320" height="27" rx="7" fill="#991B1B" />
+    <text x="16" y="24" font-size="11.2" font-weight="700" fill="#FFFFFF">1단계 · 초기 PHP + DB 블랙박스 프로시저</text>
+    <text x="16" y="51" font-size="10.2" font-weight="700" fill="#7F1D1D">React(5자리 코드) → PHP → DB 루틴 583개</text>
+    <text x="16" y="74" font-size="10.1" fill="#334155">· Git 밖 DB 내부에만 존재(전체 현황 파악 불가)</text>
+    <text x="16" y="95" font-size="10.1" fill="#334155">· DB 툴 직접 수정 시 누가·언제 바꿨는지 무이력</text>
+    <text x="16" y="116" font-size="10.1" fill="#334155">· 장애 시 롤백 불가 · 컬럼 변경 시 영향 화면 미추적</text>
+    <text x="16" y="137" font-size="10.1" fill="#334155">· 개발·운영 DB 루틴 불일치 · 음수 반환코드 의존</text>
+    <text x="16" y="162" font-size="9.7" font-weight="700" fill="#991B1B">→ 정산 로직 자동 테스트 및 모바일 확장 불가</text>
+
+    <line x1="326" y1="99" x2="356" y2="99" stroke="#334687" stroke-width="2" marker-end="url(#csProcArr)" />
+
+    <rect x="360" y="6" width="320" height="186" rx="7" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4" />
+    <rect x="360" y="6" width="320" height="27" rx="7" fill="#1E293B" />
+    <text x="372" y="24" font-size="11.2" font-weight="700" fill="#FFFFFF">2단계 · 단일 루틴 코드 파일 &amp; 매핑 명세 통제</text>
+    <text x="372" y="51" font-size="10.2" font-weight="700" fill="#0F172A">저장소로 전 루틴 추출 + 영향도 명세서 대조</text>
+    <text x="372" y="74" font-size="10.1" fill="#334155">· create-if-not-exists-routines.ts (약 2.8만 줄)</text>
+    <text x="372" y="95" font-size="10.1" fill="#334155">· updateRoutines.ts 반영 및 PR 코드 리뷰·롤백 확보</text>
+    <text x="372" y="116" font-size="10.1" fill="#334155">· 로컬 ↔ 운영 mysqldump 정규식 Diff로 누락 차단</text>
+    <text x="372" y="137" font-size="10.1" fill="#334155">· 프로시저정보 명세표로 화면 ↔ 호출코드 영향 확인</text>
+    <text x="372" y="162" font-size="9.7" font-weight="700" fill="#475569">남은 한계: 2.8만 줄 동시 수정 충돌 · 문자열 SQL 오타</text>
+
+    <line x1="682" y1="99" x2="712" y2="99" stroke="#334687" stroke-width="2" marker-end="url(#csProcArr)" />
+
+    <rect x="716" y="6" width="320" height="186" rx="7" fill="#EEF2FF" stroke="#334687" stroke-width="1.5" />
+    <rect x="716" y="6" width="320" height="27" rx="7" fill="#334687" />
+    <text x="728" y="24" font-size="11.2" font-weight="700" fill="#FFFFFF">3단계 · /api/v2 NestJS + Prisma + Kysely 이관</text>
+    <text x="728" y="51" font-size="10.2" font-weight="700" fill="#1E3A8A">일일 센터 운영 중단 없이 도메인별 서버 코드화</text>
+    <text x="728" y="74" font-size="10.1" fill="#1E293B">· 기존 PHP와 /api/v2 경로 분기 공존으로 무중단 전환</text>
+    <text x="728" y="95" font-size="10.1" fill="#1E293B">· Prisma: 3개 물리 DB 스키마 이력 관리 · 일반 CRUD</text>
+    <text x="728" y="116" font-size="10.1" fill="#1E293B">· Kysely&lt;DB&gt;: .prisma 타입 기반 복잡 조인·집계 이관</text>
+    <text x="728" y="137" font-size="10.1" fill="#1E293B">· 컴파일 단계 컬럼 오타 차단 + 청구 스냅샷 자동 검증</text>
+    <text x="728" y="162" font-size="9.7" font-weight="700" fill="#334687">→ 수기 명세표는 자동 생성 @bodumcare/api-sdk로 대체</text>
+  </svg>
+</div>
+`;
+
+const BODUMCARE_SDK_NX_SVG = `
+<div class="cs-svg-box">
+  <div class="cs-svg-head">
+    <strong>서버 API 작성 → 통합 통신 SDK 자동 생성 → Nx 모노레포 연쇄 검증 &amp; 사내 Verdaccio 외주 격리 구조</strong>
+    <span>프론트·모바일마다 axios/fetch를 각자 구현할 필요 없이 SDK 함수 하나로 통일하고 Nx 의존성 그래프로 연쇄 검증</span>
+  </div>
+  <svg viewBox="0 0 1040 192" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="보듬케어 API SDK 및 Nx 모노레포 연쇄 검증 구조도">
+    <defs>
+      <marker id="csSdkArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#334687" />
+      </marker>
+    </defs>
+    <rect x="4" y="6" width="290" height="180" rx="7" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
+    <rect x="4" y="6" width="290" height="27" rx="7" fill="#1E293B" />
+    <text x="16" y="24" font-size="11.1" font-weight="700" fill="#FFFFFF">1. 백엔드 API 작성 → SDK 함수 자동 생성</text>
+    <text x="16" y="51" font-size="10.2" font-weight="700" fill="#0F172A">api · biz-api (NestJS Controller · DTO)</text>
+    <text x="16" y="73" font-size="10.0" fill="#334155">· Nestia가 DTO 타입뿐 아니라 실제 HTTP 호출 함수</text>
+    <text x="16" y="91" font-size="10.0" font-family="monospace" fill="#334687">  api.functional.*(connection, dto)</text>
+    <text x="16" y="109" font-size="10.0" fill="#334155">  패키지(@bodumcare/api-sdk)를 자동 생성</text>
+    <rect x="16" y="124" width="266" height="48" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="26" y="142" font-size="9.7" font-weight="700" fill="#0F172A">효과: 클라이언트별 통신 구현 제거</text>
+    <text x="26" y="159" font-size="9.4" fill="#475569">웹·RN·Next 어디서든 axios/fetch 직접 작성 불필요</text>
+
+    <line x1="296" y1="96" x2="328" y2="96" stroke="#334687" stroke-width="2" marker-end="url(#csSdkArr)" />
+
+    <rect x="332" y="6" width="356" height="180" rx="7" fill="#EEF2FF" stroke="#334687" stroke-width="1.5" />
+    <rect x="332" y="6" width="356" height="27" rx="7" fill="#334687" />
+    <text x="344" y="24" font-size="11.1" font-weight="700" fill="#FFFFFF">2. 그래서 Nx 20 모노레포로 통합한 이유 (사내 코어)</text>
+    <text x="344" y="51" font-size="10.2" font-weight="700" fill="#1E3A8A">서버 + SDK + 10개 웹·앱을 단일 의존성 그래프로 연결</text>
+    <text x="344" y="74" font-size="10.0" fill="#1E293B">· staff(Webpack/RN) · protector(RN) · partner(Vite) · website(Next)</text>
+    <text x="344" y="95" font-size="10.0" fill="#1E293B">· dependsOn: ["^build"] 연쇄 빌드로 서버 DTO가 바뀌면</text>
+    <text x="344" y="114" font-size="10.0" font-weight="700" fill="#334687">  SDK 재생성 → 의존 프론트·앱 컴파일 에러가 배포 전 즉시 검출</text>
+    <text x="344" y="136" font-size="10.0" fill="#1E293B">· nx show projects --affected 로 영향받는 앱만 선별 빌드·배포</text>
+    <text x="344" y="159" font-size="9.6" font-weight="700" fill="#334155">+ 윈도우 원클릭 로컬·DB GUI로 3개 DB·프로시저·7개 앱 즉시 기동</text>
+
+    <line x1="690" y1="96" x2="722" y2="96" stroke="#334687" stroke-width="2" marker-end="url(#csSdkArr)" />
+
+    <rect x="726" y="6" width="310" height="180" rx="7" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
+    <rect x="726" y="6" width="310" height="27" rx="7" fill="#1E293B" />
+    <text x="738" y="24" font-size="11.1" font-weight="700" fill="#FFFFFF">3. 사내 Verdaccio 격리 (외주 협업 보안)</text>
+    <text x="738" y="51" font-size="10.2" font-weight="700" fill="#991B1B">✕ 모노레포 원본(정산 로직·DB 스키마) 외부 비공개</text>
+    <text x="738" y="74" font-size="10.0" fill="#334155">· 사내 Verdaccio에 api-sdk · 공통 UI · 공용 ESLint만 발행</text>
+    <text x="738" y="95" font-size="10.0" fill="#334155">· 코어팀만 publish 허용, 외주사는 readonly 토큰만 발급</text>
+    <text x="738" y="116" font-size="10.0" fill="#334155">· 외주 개발자도 원본 노출 없이 동일한 SDK 함수로 통신</text>
+    <rect x="738" y="128" width="286" height="44" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="748" y="145" font-size="9.6" font-weight="700" fill="#0F172A">협업 품질 통일 &amp; 토큰 보호</text>
+    <text x="748" y="161" font-size="9.3" fill="#475569">API 요청서(.md) · 공용 ESLint · BuildKit --secret 주입</text>
+  </svg>
+</div>
+`;
+
 const BODUMCARE_GUI_SVG = `
 <div class="cs-svg-box">
   <div class="cs-svg-head">
@@ -451,7 +551,7 @@ const CASE_STUDIES = {
     kicker: "실무 프로젝트 · ㈜엠게임 개발팀 대리 (2023.04 ~ 2025.11 · 2년 8개월)",
     title: "보듬케어 — 웹·모바일 장기요양 통합 SaaS 개편과 청구·인프라 설계",
     summary:
-      "기존 PHP + React 단일 웹을 일일 운영 중단 없이 NestJS 멀티 앱·K8s 플랫폼으로 전환한 핵심 설계 요약입니다. 상세 기록은 8p 포트폴리오 PDF에서 확인하실 수 있습니다.",
+      "블랙박스 프로시저로 묶여 있던 PHP + React 단일 웹을 운영 중단 없이 NestJS · 통합 통신 SDK · Nx 모노레포 · K8s 구조로 전환한 요약입니다.",
     links: [
       { label: "보듬케어 8p 포트폴리오 PDF", href: "/docs/taeyoung-bodumcare-portfolio.pdf" },
       { label: "서비스 사이트 (bodumcare.com)", href: "https://www.bodumcare.com" },
@@ -460,20 +560,26 @@ const CASE_STUDIES = {
       {
         id: "roadmap",
         badge: "01",
-        label: "PHP+React 한계와 NestJS 전환",
-        title: "프레임워크 없는 PHP + 프로시저 구조를 센터 운영 중단 없이 NestJS 멀티 앱으로 전환",
-        meta: "/api/v2 경로 분기 · 580여 개 프로시저 관리 → Prisma + Kysely 이관 · 5개 제품군 멀티 앱",
+        label: "블랙박스 프로시저 통제 → NestJS·Kysely",
+        title: "누가 바꿨는지조차 알 수 없던 580여 개 프로시저를 단일 파일로 통제한 뒤 NestJS · Prisma · Kysely로 전환",
+        meta: "단일 루틴 파일(2.8만 줄) · mysqldump Diff · /api/v2 무중단 경로 분기 · NestJS · Prisma · Kysely<DB>",
         html: `
           <div class="cs-showcase">
-            <div class="cs-shot-tabs" role="tablist" aria-label="보듬케어 플랫폼 화면 전환">
-              <button type="button" class="cs-shot-tab is-active">전체 플랫폼 아키텍처</button>
+            <div class="cs-shot-tabs" role="tablist" aria-label="보듬케어 프로시저 전환 및 플랫폼 화면">
+              <button type="button" class="cs-shot-tab is-active">프로시저 통제 · 전환 3단계 구조</button>
+              <button type="button" class="cs-shot-tab">전환 후 전체 플랫폼 아키텍처</button>
               <button type="button" class="cs-shot-tab">센터 통합 운영 ERP 웹</button>
               <button type="button" class="cs-shot-tab">현장 직원 · 보호자 · 재활 모바일 앱</button>
             </div>
 
             <figure class="cs-shot-slide">
+              ${BODUMCARE_PROC_SVG}
+              <figcaption><strong>데이터 접근 계층 3단계 전환</strong> — Git 밖 DB 프로시저를 단일 코드 파일과 매핑 명세로 먼저 끌어내 통제한 뒤 <code>Prisma · Kysely</code>로 이관했습니다.</figcaption>
+            </figure>
+
+            <figure class="cs-shot-slide" hidden>
               ${BODUMCARE_ARCH_SVG}
-              <figcaption><strong>전환 후 멀티 앱 · 사내 Verdaccio · 물리 DB 분리 · K8s 무중단 배포 아키텍처</strong></figcaption>
+              <figcaption><strong>전환 후 멀티 앱 · 사내 Verdaccio · 물리 DB 3종 분리 · K8s 무중단 배포 아키텍처</strong></figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
@@ -487,21 +593,60 @@ const CASE_STUDIES = {
               <a href="/shots/bodum-mobile-suite.webp">
                 <img src="/shots/bodum-mobile-suite.webp" alt="보듬케어 현장 직원 및 보호자 모바일 앱 3종 화면" decoding="async" />
               </a>
-              <figcaption><strong>현장 직원 · 보호자 · 재활 모바일 앱 (클릭 시 확대)</strong> — 현장 기록(<code>staff</code>), 보호자 소통(<code>protector</code>), 보행 재활(<code>TUG</code>)이 단일 타입 SDK로 연동됩니다.</figcaption>
+              <figcaption><strong>현장 직원 · 보호자 · 재활 모바일 앱 (클릭 시 확대)</strong> — 현장 기록(<code>staff</code>), 보호자 소통(<code>protector</code>), 보행 재활(<code>TUG</code>)이 동일한 SDK 함수로 연동됩니다.</figcaption>
             </figure>
           </div>
 
           <ul class="cs-takeaways">
-            <li><span class="cs-takeaway-num">01</span><div><strong><code>/api/v2</code> 경로 분기로 일일 운영 중단 없이 <code>NestJS</code> 도입</strong> — 매일 센터가 출결·돌봄 기록과 월초 공단 청구에 쓰는 서비스라 멈추고 새로 짤 수 없었기 때문에, 기존 <code>PHP + React</code>와 새 <code>NestJS</code> 서버를 공존시키며 청구·모바일·회계 도메인부터 단계적으로 옮겼습니다.</div></li>
-            <li><span class="cs-takeaway-num">02</span><div><strong>580여 개 프로시저 이중 관리 체계를 거쳐 <code>Prisma · Kysely</code>로 이관</strong> — 5자리 호출 코드와 580여 개 DB 프로시저를 입출력 매핑 명세 파일과 단일 루틴 파일(2.8만 줄)로 먼저 통제한 뒤, 병합 충돌과 타입 단절을 근본 해결하기 위해 일반 스키마는 <code>Prisma</code>, 복합 집계는 타입 빌더 <code>Kysely</code>로 전환했습니다.</div></li>
-            <li><span class="cs-takeaway-num">03</span><div><strong>단일 PC 웹에서 5개 제품군 멀티 클라이언트로 확장</strong> — <code>Nestia</code> 기반 자동 생성 타입 SDK(<code>@bodumcare/api-sdk</code>)로 백엔드 변경이 웹·모바일 앱 컴파일 단계에서 즉시 검증되는 구조를 정착시켰습니다.</div></li>
+            <li><span class="cs-takeaway-num">01</span><div><strong>DB 속 블랙박스 프로시저의 4가지 문제</strong> — 580여 개 프로시저·함수가 Git 밖 DB 안에만 있어 <strong>전체에 무엇이 있는지·누가 언제 바꿨는지 알 수 없고 장애 시 롤백이 불가능</strong>했으며, 5자리 호출 코드 뒤에 숨어 컬럼 수정 시 깨지는 화면 추적 불가·개발/운영 DB 불일치·자동 테스트 불가 문제가 반복됐습니다.</div></li>
+            <li><span class="cs-takeaway-num">02</span><div><strong>1차 해결 — 단일 루틴 파일(<code>2.8만 줄</code>)과 매핑 명세표로 형상관리 확보</strong> — 전 루틴 본문을 저장소 단일 파일(<code>create-if-not-exists-routines.ts</code>)과 반영 스크립트(<code>updateRoutines.ts</code>)로 끌어내 PR 리뷰·롤백과 로컬/운영 <code>mysqldump</code> Diff를 정착시키고, <code>화면 ↔ 호출코드 ↔ 프로시저명</code> 명세표를 만들어 영향 범위를 먼저 대조했습니다.</div></li>
+            <li><span class="cs-takeaway-num">03</span><div><strong>2차 근본 전환 — <code>/api/v2</code> 무중단 <code>NestJS · Prisma · Kysely</code> 이관</strong> — 단일 파일 동시 수정 충돌과 SQL 문자열 오타 한계를 없애기 위해 기존 PHP와 <code>/api/v2</code>를 공존시키며 <code>NestJS</code>를 도입해, 일반 스키마·CRUD는 <code>Prisma</code>로, 복잡한 다중 조인·청구 집계는 <code>.prisma</code> 타입을 자동 생성해 쓰는 <code>Kysely</code> 코드와 테스트로 쪼개 옮겼습니다.</div></li>
+          </ul>
+        `,
+      },
+      {
+        id: "nx-docker-pki",
+        badge: "02",
+        label: "통신 통일 SDK · Nx 통합 · 사내 Verdaccio",
+        title: "앱별 통신 구현을 없앤 API SDK와 Nx 모노레포 연쇄 검증, 원클릭 로컬 GUI 및 사내 Verdaccio",
+        meta: "@bodumcare/api-sdk (Nestia) · Nx 20 (^build · affected) · 사내 Verdaccio readonly · Windows 원클릭 관리 GUI",
+        html: `
+          <div class="cs-showcase">
+            <div class="cs-shot-tabs" role="tablist" aria-label="SDK·Nx·로컬 관리 GUI 화면 전환">
+              <button type="button" class="cs-shot-tab is-active">API SDK → Nx 통합 &amp; Verdaccio 구조</button>
+              <button type="button" class="cs-shot-tab">윈도우 원클릭 로컬·DB 관리 GUI</button>
+              <button type="button" class="cs-shot-tab">Nx 모노레포 &amp; 패키지 디렉터리</button>
+            </div>
+
+            <figure class="cs-shot-slide">
+              ${BODUMCARE_SDK_NX_SVG}
+              <figcaption><strong>통합 통신 SDK와 Nx 모노레포 설계 이유</strong> — 프론트마다 통신 코드를 따로 짜지 않고 SDK 함수만 호출하며, 서버 변경 시 전 앱 컴파일 검증이 연쇄 실행됩니다.</figcaption>
+            </figure>
+
+            <figure class="cs-shot-slide" hidden>
+              ${BODUMCARE_GUI_SVG}
+              <figcaption><strong>윈도우 원클릭 로컬·DB 관리 프로그램</strong> — hosts 도메인, 3개 물리 MariaDB·프로시저 시딩, 멀티 서버 기동·포트 감시, SDK 재생성을 버튼으로 처리합니다.</figcaption>
+            </figure>
+
+            <figure class="cs-shot-slide cs-fig" hidden>
+              <a href="/shots/bodum-monorepo-tree.webp">
+                <img src="/shots/bodum-monorepo-tree.webp" alt="Nx 단일 모노레포 apps 및 packages/verdaccio 디렉터리 구조" decoding="async" />
+              </a>
+              <figcaption><strong>Nx 모노레포 <code>apps/</code> · <code>packages/verdaccio/</code> 구조 (클릭 시 확대)</strong> — 코어 앱은 단일 저장소로 묶고 외주 공유 대상만 별도 패키지로 분리 발행합니다.</figcaption>
+            </figure>
+          </div>
+
+          <ul class="cs-takeaways">
+            <li><span class="cs-takeaway-num">01</span><div><strong>앱마다 제각각이던 통신 기술을 함수 하나로 통일한 <code>api-sdk</code></strong> — 웹(<code>Webpack·Next·Vite</code>)과 모바일(<code>RN</code>)마다 각자 <code>axios/fetch</code>·URL·DTO를 짜던 중복을 없애고, 서버 컨트롤러만 작성하면 호출 함수(<code>api.functional.*</code>)까지 자동 생성되는 <code>@bodumcare/api-sdk</code>만 호출해 개발하도록 통일했습니다.</div></li>
+            <li><span class="cs-takeaway-num">02</span><div><strong>그래서 <code>Nx</code> 모노레포로 묶은 이유 &amp; 외주 코드 격리용 사내 <code>Verdaccio</code></strong> — 서버와 10개 앱을 <code>Nx</code> 의존성 그래프(<code>^build</code>)로 묶어 <strong>서버 API 수정 시 SDK 재생성과 전 클라이언트 컴파일 검증·<code>affected</code> 선별 빌드</strong>가 한 번에 돌게 했고, 모노레포 원본을 열 수 없는 외주사에는 사내 <code>Verdaccio</code> <code>readonly</code> 토큰으로 이 SDK와 공통 UI·린트만 배포했습니다.</div></li>
+            <li><span class="cs-takeaway-num">03</span><div><strong>프로시저·3개 물리 DB 장벽을 푼 원클릭 윈도우 로컬 관리 GUI</strong> — <code>Prisma</code>로 생성 안 되는 잔여 프로시저(<code>DEFINER</code> 충돌)·3개 물리 MariaDB 볼륨 초기화·Windows <code>hosts</code> 도메인 10여 개 때문에 이틀 걸리던 환경 구축을 자동 시딩과 윈도우 관리 GUI로 묶어 당일 착수로 단축했습니다.</div></li>
           </ul>
         `,
       },
       {
         id: "backend-nhis",
-        badge: "02",
-        label: "독립 인증 · 이종 DB · 청구 검증",
+        badge: "03",
+        label: "독립 인증 · 이종 물리 DB · 청구 검증",
         title: "4개 앱 독립 JWT·메뉴 권한 가드, 재활 기기 물리 DB 통합, 실센터 청구 스냅샷 검증",
         meta: "Passport 멀티 JWT · Reflector 메뉴 가드 · 이종 물리 DB 매핑 · 건보공단 4종 동기화 · bills.spec.ts",
         html: `
@@ -530,39 +675,6 @@ const CASE_STUDIES = {
             <li><span class="cs-takeaway-num">01</span><div><strong>도메인 종속 파일 세션을 대체한 4개 앱 독립 JWT &amp; 메뉴 권한 가드</strong> — 보호자 앱·스마트 재활 기기·세무 파트너 웹·백오피스별 JWT 전략을 분리하고, 컨트롤러 <code>@MenuId</code> 메타데이터를 <code>Reflector</code>로 검사하는 가드로 계정별 메뉴 권한을 통제했습니다.</div></li>
             <li><span class="cs-takeaway-num">02</span><div><strong>스마트 측정 키오스크·인지/보행 재활 물리 DB 통합</strong> — 별도 물리 DB에 쌓이는 혈압·체온 키오스크, 인지 테이블, 보행 근력 평가(<code>TUG</code>) 기록을 센터 메인 DB 어르신 계정과 매핑해 간호 일지와 보호자 앱 리포트에 자동 반영했습니다.</div></li>
             <li><span class="cs-takeaway-num">03</span><div><strong>실운영 스냅샷 전수 대조로 출시 전 과다 청구 버그 차단</strong> — 타사 청구 결과와 실센터 수십 건을 스냅샷 테스트로 전수 대조해, 신양식 공단 서식에 추가된 기관 보전금(<code>이동서비스비·방역지원금</code>)이 어르신 본인부담금에 합산되던 오류를 출시 전 잡아냈습니다.</div></li>
-          </ul>
-        `,
-      },
-      {
-        id: "nx-docker-pki",
-        badge: "03",
-        label: "원클릭 로컬 GUI & 사내 Verdaccio",
-        title: "프로시저·3개 DB 로컬 세팅 원클릭 윈도우 GUI와 외주 코드 보호용 사내 Verdaccio 구축",
-        meta: "Nx 20 모노레포 · Windows 원클릭 로컬·DB 관리 GUI · 프로시저 시딩 · 사내 Verdaccio readonly 격리",
-        html: `
-          <div class="cs-showcase">
-            <div class="cs-shot-tabs" role="tablist" aria-label="로컬 관리 GUI 및 모노레포 화면 전환">
-              <button type="button" class="cs-shot-tab is-active">윈도우 원클릭 로컬·DB 관리 GUI 구성</button>
-              <button type="button" class="cs-shot-tab">Nx 모노레포 &amp; Verdaccio 패키지 구조</button>
-            </div>
-
-            <figure class="cs-shot-slide">
-              ${BODUMCARE_GUI_SVG}
-              <figcaption><strong>윈도우 원클릭 로컬·DB 관리 프로그램</strong> — hosts 도메인, 3개 물리 MariaDB·프로시저 시딩, 멀티 서버 기동·포트 감시, SDK 재생성을 버튼으로 처리합니다.</figcaption>
-            </figure>
-
-            <figure class="cs-shot-slide cs-fig" hidden>
-              <a href="/shots/bodum-monorepo-tree.webp">
-                <img src="/shots/bodum-monorepo-tree.webp" alt="Nx 단일 모노레포 apps 및 packages/verdaccio 디렉터리 구조" decoding="async" />
-              </a>
-              <figcaption><strong>Nx 모노레포 <code>apps/</code> · <code>packages/verdaccio/</code> 구조 (클릭 시 확대)</strong> — 코어 앱은 단일 저장소로 묶고 외주 공유 대상만 별도 패키지로 분리 발행합니다.</figcaption>
-            </figure>
-          </div>
-
-          <ul class="cs-takeaways">
-            <li><span class="cs-takeaway-num">01</span><div><strong>이틀 걸리던 프로시저·3개 물리 DB 로컬 세팅을 당일 착수로 단축</strong> — <code>Prisma</code>로 생성되지 않는 580여 개 프로시저(<code>DEFINER</code> 권한 충돌), 3개 물리 MariaDB 볼륨 초기화, Windows <code>hosts</code> 도메인 10여 개와 터미널 7개 기동을 컨테이너 시딩과 윈도우 관리 GUI로 한 번에 묶었습니다.</div></li>
-            <li><span class="cs-takeaway-num">02</span><div><strong>외주 협업 시 원본 소스를 열지 않는 사내 <code>Verdaccio</code> 패키지 격리</strong> — 정산 로직과 DB 스키마가 담긴 모노레포 원본을 비공개로 지키기 위해, 사내 <code>Verdaccio</code>에 타입 SDK·공통 UI·공용 ESLint만 발행하고 외주 개발자에게는 읽기 전용(<code>readonly</code>) 토큰만 배포했습니다.</div></li>
-            <li><span class="cs-takeaway-num">03</span><div><strong>API 요청서 양식과 공용 린트로 협업 비용 절감</strong> — 구두 요청 대신 저장소 내 API 요청 마크다운 양식과 기획자 합류 짧은 회의로 스펙을 확정하고, 반복되는 코드 리뷰 지적을 공용 ESLint 규칙으로 자동화했습니다.</div></li>
           </ul>
         `,
       },
