@@ -1130,7 +1130,7 @@ body.case-modal-open{
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 28px 20px;
+  padding: 18px 20px;
 }
 
 .case-backdrop{
@@ -1145,9 +1145,10 @@ body.case-modal-open{
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1060px;
-  height: min(860px, calc(100vh - 56px));
-  max-height: calc(100vh - 56px);
+  max-width: 1140px;
+  height: calc(100vh - 36px);
+  height: calc(100dvh - 36px);
+  max-height: calc(100vh - 36px);
   display: flex;
   flex-direction: column;
   border-radius: 18px;
@@ -1468,7 +1469,7 @@ body.case-modal-open{
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 390px;
+  height: clamp(410px, 46vh, 580px);
   max-height: none;
   object-fit: contain;
   background: #F8FAFC;
@@ -1492,8 +1493,8 @@ body.case-modal-open{
   margin: 0;
   border: none;
   border-radius: 0;
-  height: 390px;
-  min-height: 390px;
+  height: clamp(410px, 46vh, 580px);
+  min-height: clamp(410px, 46vh, 580px);
   display: flex;
   flex-direction: column;
   justify-content: center;
