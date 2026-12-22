@@ -205,6 +205,59 @@ const BODUMCARE_ARCH_SVG = `
 </div>
 `;
 
+const BARAEM_ILGADA_SVG = `
+<div class="cs-svg-box">
+  <div class="cs-svg-head">
+    <strong>일가다(노무 정산) — 사회서비스 바우처 원장 기반 법정제수당 시뮬레이션 · 사업주 수지 산출 파이프라인</strong>
+    <span>42개 급여 조건 연쇄 영향도 &amp; 73개 산식 명세 확정 · 구/신규 단말기 원장 호환 · 노무 자문사 교차 검증</span>
+  </div>
+  <svg viewBox="0 0 1040 132" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="일가다 바우처 급여 및 법정제수당 시뮬레이션 파이프라인">
+    <defs>
+      <marker id="csIlgadaArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#334687" />
+      </marker>
+    </defs>
+    <rect x="2" y="6" width="242" height="120" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
+    <rect x="2" y="6" width="242" height="25" rx="6" fill="#1E293B" />
+    <text x="12" y="22" font-size="11" font-weight="700" fill="#FFFFFF">1. 바우처 원장 · 계획표 수집</text>
+    <text x="12" y="47" font-size="10.1" fill="#334155">· 구양식 ↔ 신규 단말기 원장 호환 파싱</text>
+    <text x="12" y="66" font-size="10.1" fill="#334155">· 국비 / 시도·시군구비 재원 분리 집계</text>
+    <text x="12" y="85" font-size="10.1" fill="#334155">· 동일 일자 중복 제거(0일 왜곡 방지)</text>
+    <text x="12" y="104" font-size="10.1" fill="#334155">· 과오반납 차감 · 유급휴일 계획표 연동</text>
+
+    <line x1="244" y1="66" x2="266" y2="66" stroke="#334687" stroke-width="1.5" marker-end="url(#csIlgadaArr)" />
+
+    <rect x="270" y="6" width="246" height="120" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
+    <rect x="270" y="6" width="246" height="25" rx="6" fill="#1E293B" />
+    <text x="280" y="22" font-size="11" font-weight="700" fill="#FFFFFF">2. 자정 · 야간 · 공휴일 시간 절단</text>
+    <text x="280" y="47" font-size="10.1" fill="#334155">· 자정 경계(휴일 21시~익일 04시) 분리</text>
+    <text x="280" y="66" font-size="10.1" fill="#334155">· 야간(22~06시 · 0.5배) 구간 절단 합산</text>
+    <text x="280" y="85" font-size="10.1" fill="#334155">· 관공서 공휴일 휴일/평일 적용 분기</text>
+    <text x="280" y="104" font-size="10.1" fill="#334155">· 계획표 대비 근무↔미근무 4가지 판정</text>
+
+    <line x1="516" y1="66" x2="538" y2="66" stroke="#334687" stroke-width="1.5" marker-end="url(#csIlgadaArr)" />
+
+    <rect x="542" y="6" width="248" height="120" rx="6" fill="#EEF2FF" stroke="#334687" stroke-width="1.5" />
+    <rect x="542" y="6" width="248" height="25" rx="6" fill="#334687" />
+    <text x="552" y="22" font-size="11" font-weight="700" fill="#FFFFFF">3. 바우처 vs 근로기준법 시뮬레이션</text>
+    <text x="552" y="47" font-size="10.1" fill="#1E293B">· 바우처 지급합계(고정단가 / 비례율)</text>
+    <text x="552" y="66" font-size="10.1" fill="#1E293B">· 연장·휴일·휴일연장(8h 초과)·야간 수당</text>
+    <text x="552" y="85" font-size="10.1" fill="#1E293B">· 주휴(주5/6일·60/65h) · 1년 미만/이상 연차</text>
+    <text x="552" y="104" font-size="10.1" font-weight="700" fill="#334687">→ 바우처 지급액 대비 법정제수당 차액 산출</text>
+
+    <line x1="790" y1="66" x2="812" y2="66" stroke="#334687" stroke-width="1.5" marker-end="url(#csIlgadaArr)" />
+
+    <rect x="816" y="6" width="222" height="120" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
+    <rect x="816" y="6" width="222" height="25" rx="6" fill="#1E293B" />
+    <text x="826" y="22" font-size="11" font-weight="700" fill="#FFFFFF">4. 공제 · 이체 · 사업주 수익 정산</text>
+    <text x="826" y="47" font-size="10.1" fill="#334155">· 4대보험 · 갑근세/주민세 근로자 공제</text>
+    <text x="826" y="66" font-size="10.1" fill="#334155">· 활동지원사별 차인지급액 · 이체 명세</text>
+    <text x="826" y="85" font-size="10.1" fill="#334155">· 사업주 4대보험 · 퇴직적립금 · 반납분</text>
+    <text x="826" y="104" font-size="10.1" fill="#334155">· 기관 사업수입 대비 차감 사업주 수익</text>
+  </svg>
+</div>
+`;
+
 const CASE_STUDIES = {
   papyrus: {
     kicker: "자체 서비스 개발 · 1인 기획 · 데이터 모델링 · 풀스택 구축 및 예비창업패키지 발표 심사 (2025.12 ~ 진행 중)",
@@ -1036,9 +1089,9 @@ Files.write(Path.of(Constant.SAVE_PATH, centerUser.id, fileName + ".pfx"), toolk
 
   baraem: {
     kicker: "실무 프로젝트 · 바램인터렉티브 개발팀 대리 (2021.04 ~ 2022.07 · 1년 4개월 · 총 12건)",
-    title: "바램인터렉티브 — 대학 취업지원 통합 포털 · 다단계 수당 정산 쇼핑몰 · 세무·노무 ERP 구축",
+    title: "바램인터렉티브 — 대학 취업지원 포털 · 다단계 수당 정산 쇼핑몰 · 바우처 노무·세무 ERP",
     summary:
-      "Laravel(PHP)과 MariaDB·Oracle 연동을 기반으로 동아대학교 취업지원실 통합 포털(스터디룸 공간 예약·비교과/취업상담 접수·학사 SSO·워크넷 연동), 다단계 판매 라인별 직급 승격과 차등 수수료가 배분되는 가전 렌탈·판매 쇼핑몰(렌쿠), 세무 관리 ERP(파인케어), 노무 자동화 시스템(일가다) 등 12건을 풀스택으로 구축했습니다. 주요 5건은 고객사 PM을 겸임해 스펙 검증·역제안부터 보안 자율점검까지 직접 이끌었습니다.",
+      "Laravel(PHP) 기반으로 대학 취업지원 포털(동아대), 다단계 직급·수당 분배 쇼핑몰(렌쿠), 사회서비스 바우처 법정제수당 시뮬레이션(일가다)·세무 ERP(파인케어) 등 12건을 구축하고 주요 5건은 PM을 겸임했습니다.",
     links: [
       { label: "아쿠아리움 아라마루 (aramaruaquarium.com)", href: "https://aramaruaquarium.com" },
     ],
@@ -1132,28 +1185,45 @@ Files.write(Path.of(Constant.SAVE_PATH, centerUser.id, fileName + ".pfx"), toolk
       {
         id: "finecare-ilgada-pm",
         badge: "03",
-        label: "파인케어(세무) · 일가다(노무) · PM 12건",
-        title: "보듬케어 비즈의 밑바탕이 된 Laravel 세무·노무 ERP와 고객사 PM 겸임 프로젝트들",
-        meta: "Laravel (PHP) · 파인케어 · 일가다 · 동아대 발전기금 · 아쿠아리움 아라마루 외",
+        label: "일가다(바우처 급여·법정수당 정산) · 파인케어",
+        title: "사회서비스 바우처 원장 기반 법정제수당 시뮬레이션(일가다)과 세무 기장 ERP(파인케어)",
+        meta: "Laravel (PHP) · MariaDB · 42개 급여 조건 & 73개 산식 명세 · 바우처 원장 파싱 · 노무 자문사 검증",
         html: `
           <p class="cs-lead">
-            바램인터렉티브에서 <code>Laravel</code> 기반으로 마이그레이션과 MVC 계층이 잡힌 세무·노무·기부금 관리 시스템을 연달아 구축했던 경험이, 훗날 보듬케어의 프레임워크 없는 생 PHP + 500개 DB 프로시저 레거시를 <code>NestJS + Prisma</code>로 개편하고 보듬케어 비즈를 단독 설계하는 직접적인 토대가 됐습니다.
+            장애인활동지원 등 사회서비스 바우처 원장과 근로기준법 수당 규정이 얽힌 <strong>42개 입력 조건·73개 산식을 노무 자문사와 명세서 단위로 교차 검증해 구현한 정산 시스템</strong>으로, 이후 보듬케어 공단 청구와 보듬케어 비즈를 설계하는 직접적인 밑바탕이 됐습니다.
           </p>
+
+          ${BARAEM_ILGADA_SVG}
+
+          <div class="cs-point-grid">
+            <div class="cs-point-card">
+              <span class="cs-point-kicker">01 · 원장 양식 호환 &amp; 재원별 일수</span>
+              <div class="cs-point-title">바우처 구·신규 원장 파싱과 국비·지방비 중복 일수 처리</div>
+              <p class="cs-point-desc">단말기 개편으로 컬럼이 바뀐 구·신규 바우처 원장을 함께 지원하고, 같은 날 국비와 시도·시군구비 서비스를 병행 제공했을 때 총일수 중복은 빼되 지방비 일수가 <code>0일</code>로 묻히지 않도록 우선순위 포섭 규칙과 과오반납 차감을 구현했습니다.</p>
+            </div>
+            <div class="cs-point-card">
+              <span class="cs-point-kicker">02 · 교차 시간대 절단</span>
+              <div class="cs-point-title">자정을 넘기는 휴일·평일 야간(<code>22~06시</code>) 구간 분리</div>
+              <p class="cs-point-desc"><code>휴일 21시 ~ 익일 평일 04시</code>처럼 날짜 경계를 넘는 근무에서 가산금이 중복·누락되지 않도록 시작~종료 시각에서 야간(<code>0.5배</code>)·휴일(<code>1.5배</code>)·휴일연장(<code>8시간 초과</code>) 구간을 잘라 합산하고 월·연도 경계 주 40시간 예외 기준을 정립했습니다.</p>
+            </div>
+            <div class="cs-point-card">
+              <span class="cs-point-kicker">03 · 법정제수당 차액 &amp; 공휴일 4분기</span>
+              <div class="cs-point-title">바우처 지급합계 vs 근로기준법 시뮬레이션 · 사업주 수지</div>
+              <p class="cs-point-desc">유급휴일 근무계획표와 실근무를 대조한 4가지 분기(<code>근무↔미근무</code>), 주휴(<code>주5/6일·60/65시간</code>), 1년 미만/이상 연차를 반영해 바우처 단가 대비 법정제수당 차액과 4대보험·갑근세·퇴직적립금 차감 후 기관 수익을 한 번에 산출했습니다.</p>
+            </div>
+            <div class="cs-point-card">
+              <span class="cs-point-kicker">04 · 연쇄 영향도 명세 · 세무 ERP · PM</span>
+              <div class="cs-point-title">42개 조건 영향도 사전 확정 · 파인케어 외 12건 완수</div>
+              <p class="cs-point-desc">옵션 하나가 기본급부터 차인지급액까지 미치는 연쇄 영향 항목과 반올림 시점을 자문사와 표로 먼저 확정한 뒤 개발했으며, 원천징수·기장 세무 ERP(<code>파인케어</code>), <code>동아대 발전기금</code>, <code>아쿠아리움 아라마루</code>(PM·개발) 등 12건을 구축했습니다.</p>
+            </div>
+          </div>
 
           <figure class="cs-fig">
             <a href="/shots/baraem-aramaru.webp">
               <img src="/shots/baraem-aramaru.webp" alt="아쿠아리움 아라마루 실제 운영 사이트 화면" loading="lazy" />
             </a>
-            <figcaption><strong>아쿠아리움 아라마루 (<code>aramaruaquarium.com</code> · 현재 운영 중)</strong> — 고객사 PM 및 프로그램 개발·퍼블리싱을 맡아 구축한 반응형 웹·관리자 서비스입니다.</figcaption>
+            <figcaption><strong>아쿠아리움 아라마루 (<code>aramaruaquarium.com</code> · 현재 운영 중)</strong> — 바램인터렉티브 재직 중 고객사 PM 및 프로그램 개발·퍼블리싱을 맡아 구축한 웹·관리자 서비스</figcaption>
           </figure>
-
-          <h4 class="cs-h4">주요 수행 프로젝트 (총 12건)</h4>
-          <ul class="cs-list">
-            <li><strong>ERP프로그램 파인케어 (<code>2021.10 ~ 2021.12</code> · 세무 관리 ERP)</strong>: 원천징수·세무 신고 서식 데이터와 거래처별 기장·신고 일정을 관리하는 웹 ERP를 풀스택으로 개발하며 세무 서식 구조를 처음 코드로 옮겼습니다.</li>
-            <li><strong>일가다 (<code>2021.09</code> · 노무 업무 자동화 시스템)</strong>: 근로기준법 기반 시급·급여·수당·근태 산식을 자동 계산하는 노무 관리 시스템을 구축하며 수작업 급여 계산을 로직화하는 경험을 쌓았습니다.</li>
-            <li><strong>동아대학교 발전기금 (<code>2022.02</code>)</strong>: 대학 발전기금 모금 약정·납입 이력 및 기부자 예우 등급을 관리하는 백오피스와 웹 서비스를 개발했습니다.</li>
-            <li><strong>고객사 PM 겸임 및 기관·기업 구축 7건</strong>: <code>띵크이</code>(2022.03~05, PM·개발), <code>아쿠아리움 아라마루</code>(2022.06, PM·개발), <code>크립토끼</code>(2022.06, PM·개발), <code>알링크</code>(2022.05, PM·개발), <code>티랩</code>(2022.07), <code>창원청년비전센터</code>(2021.05~07), <code>청소기청소</code>(2021.04)를 구축했습니다.</li>
-          </ul>
         `,
       },
     ],
