@@ -887,25 +887,36 @@ svg{
   border: 1px solid var(--color-hairline);
   border-radius: 10px;
   overflow: hidden;
-  background: #FFFFFF;
+  background: #F8FAFC;
+}
+
+.dark-theme .showcase-video-wrap,
+.dark-theme .showcase-slide .project-figure-link{
+  background-color: #141827;
+}
+
+.showcase-slide .project-figure-link,
+.showcase-slide .showcase-video-wrap{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 315px;
+  background-color: #F8FAFC;
 }
 
 .showcase-video-wrap video,
 .cs-video-wrap video{
   display: block;
   width: 100%;
-  height: auto;
-}
-
-.showcase-slide .project-figure-link{
-  background-color: #FFFFFF;
+  height: 100%;
+  object-fit: contain;
 }
 
 .showcase-slide img{
   display: block;
   width: 100%;
-  height: auto;
-  max-height: 325px;
+  height: 100%;
+  max-height: none;
   object-fit: contain;
 }
 
@@ -1135,6 +1146,7 @@ body.case-modal-open{
   z-index: 1;
   width: 100%;
   max-width: 1060px;
+  height: min(860px, calc(100vh - 56px));
   max-height: calc(100vh - 56px);
   display: flex;
   flex-direction: column;
@@ -1450,30 +1462,41 @@ body.case-modal-open{
   border-color: rgba(148, 163, 184, 0.24);
 }
 
-.cs-shot-slide a{
+.cs-shot-slide a,
+.cs-shot-slide > video{
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  height: 390px;
+  max-height: none;
+  object-fit: contain;
   background: #F8FAFC;
 }
 
-.dark-theme .cs-shot-slide a{
+.dark-theme .cs-shot-slide a,
+.dark-theme .cs-shot-slide > video{
   background: #141827;
 }
 
 .cs-shot-slide img,
-.cs-shot-slide video{
+.cs-shot-slide.cs-fig img{
   display: block;
   width: 100%;
-  height: auto;
-  max-height: 410px;
+  height: 100%;
+  max-height: none;
   object-fit: contain;
 }
 
-.cs-shot-slide .cs-svg-box{
+.cs-shot-slide > .cs-svg-box{
   margin: 0;
   border: none;
   border-radius: 0;
+  height: 390px;
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .cs-shot-slide figcaption{
@@ -1743,11 +1766,25 @@ body.case-modal-open{
 }
 
 @media (max-width: 820px){
+  .showcase-slide .project-figure-link,
+  .showcase-slide .showcase-video-wrap{
+    height: clamp(190px, 52vw, 270px);
+  }
   .case-overlay{
     padding: 8px;
   }
   .case-dialog{
+    height: calc(100vh - 16px);
+    height: calc(100dvh - 16px);
     max-height: calc(100vh - 16px);
+  }
+  .cs-shot-slide a,
+  .cs-shot-slide > video{
+    height: clamp(205px, 54vw, 290px);
+  }
+  .cs-shot-slide > .cs-svg-box{
+    height: auto;
+    min-height: 205px;
   }
   .case-header{
     padding: 13px 16px 11px;

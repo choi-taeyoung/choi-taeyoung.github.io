@@ -243,28 +243,28 @@ const CASE_STUDIES = {
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/papyrus-reign-compare.webp">
-                <img src="/shots/papyrus-reign-compare.webp" alt="1918년 수장 지도 및 하단 16개국 동시 통치·교전·동맹 비교표 화면" loading="lazy" />
+                <img src="/shots/papyrus-reign-compare.webp" alt="1918년 수장 지도 및 하단 16개국 동시 통치·교전·동맹 비교표 화면" decoding="async" />
               </a>
               <figcaption><strong>수장 지도와 동시 통치 비교표 (클릭 시 확대)</strong> — 선택한 해 각국의 원수·정부수반, 재위 연차, 교전(적색)·동맹(청색) 관계를 한 표에서 대조합니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/papyrus-government-era.webp">
-                <img src="/shots/papyrus-government-era.webp" alt="트럼프 2기 행정부부터 20세기 내각까지 이어지는 정부·내각·부처 화면" loading="lazy" />
+                <img src="/shots/papyrus-government-era.webp" alt="트럼프 2기 행정부부터 20세기 내각까지 이어지는 정부·내각·부처 화면" decoding="async" />
               </a>
               <figcaption><strong>정부 · 내각 · 중앙부처 아카이브 (클릭 시 확대)</strong> — 현대 행정부부터 과거 내각까지 재임 막대, 각료 구성, 여당, 귀속 사건이 이어집니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/papyrus-party-detail.webp">
-                <img src="/shots/papyrus-party-detail.webp" alt="정당 이념 스펙트럼 및 존속기간·선거·내각·계보 연결 화면" loading="lazy" />
+                <img src="/shots/papyrus-party-detail.webp" alt="정당 이념 스펙트럼 및 존속기간·선거·내각·계보 연결 화면" decoding="async" />
               </a>
               <figcaption><strong>정당 · 정치 세력 계보 (클릭 시 확대)</strong> — 이념 스펙트럼과 참여 선거·내각, 단순 개명과 합당·분당 계보를 분리해 추적합니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/papyrus-treaties.webp">
-                <img src="/shots/papyrus-treaties.webp" alt="조약 및 국제협약 원장 표 화면" loading="lazy" />
+                <img src="/shots/papyrus-treaties.webp" alt="조약 및 국제협약 원장 표 화면" decoding="async" />
               </a>
               <figcaption><strong>조약 · 국제협약 원장 (클릭 시 확대)</strong> — 체결 당사국, 발효·파기 상태, 세부 조항과 선행·후속 사건이 양방향으로 연결됩니다.</figcaption>
             </figure>
@@ -309,35 +309,35 @@ const CASE_STUDIES = {
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/papyrus-event-actors.webp">
-                <img src="/shots/papyrus-event-actors.webp" alt="2025 이란-이스라엘 12일 전쟁 참여국 역할 및 당시 수장 비교 화면" loading="lazy" />
+                <img src="/shots/papyrus-event-actors.webp" alt="2025 이란-이스라엘 12일 전쟁 참여국 역할 및 당시 수장 비교 화면" decoding="async" />
               </a>
               <figcaption><strong>참여국 역할 분리와 당시 수장 비교 (클릭 시 확대)</strong> — 당사국을 <code>주도·중재·관찰·피해</code> 역할로 나누고 참여국 5곳의 당시 정상을 나란히 비교합니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/papyrus-event-wardecl.webp">
-                <img src="/shots/papyrus-event-wardecl.webp" alt="동부전선 상위 흐름 띠 및 개전·참전 원장 화면" loading="lazy" />
+                <img src="/shots/papyrus-event-wardecl.webp" alt="동부전선 상위 흐름 띠 및 개전·참전 원장 화면" decoding="async" />
               </a>
               <figcaption><strong>상위 흐름 띠와 개전·참전 원장 (클릭 시 확대)</strong> — 상위 전쟁 내 현재 위치(<code>11건 중 5번째</code>) 표시와 기습·선전포고·동맹 참전을 국가 전쟁사와 양방향 연결합니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/papyrus-evidence.webp">
-                <img src="/shots/papyrus-evidence.webp" alt="양측 진영 동원 병력 및 손실률 나비형 비교 막대 그래프" loading="lazy" />
+                <img src="/shots/papyrus-evidence.webp" alt="양측 진영 동원 병력 및 손실률 나비형 비교 막대 그래프" decoding="async" />
               </a>
               <figcaption><strong>양측 전력·손실률 나비형 그래프 (클릭 시 확대)</strong> — 동원 병력·손실률 우세 배수 자동 계산과 사료의 추정 하한선 범위를 구분해 시각화합니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/papyrus-mindmap-3d.webp">
-                <img src="/shots/papyrus-mindmap-3d.webp" alt="3층 입체 사건 인과 관계도 화면" loading="lazy" />
+                <img src="/shots/papyrus-mindmap-3d.webp" alt="3층 입체 사건 인과 관계도 화면" decoding="async" />
               </a>
               <figcaption><strong>3층 입체 인과 관계도 (클릭 시 확대)</strong> — 바닥(하위 소속) · 공중 곡선(원인→결과) · 상단 위성(공통 인물·국가)으로 선 겹침을 분리했습니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/papyrus-events-modern.webp">
-                <img src="/shots/papyrus-events-modern.webp" alt="21세기 현대 외교·경제·반도체 사건 목록 화면" loading="lazy" />
+                <img src="/shots/papyrus-events-modern.webp" alt="21세기 현대 외교·경제·반도체 사건 목록 화면" decoding="async" />
               </a>
               <figcaption><strong>현대 외교·경제·반도체 사건 확장 (클릭 시 확대)</strong> — 정상회담·반도체 팹·국채 금리 이슈까지 기업·국가·인물 관계 구조로 탐색합니다.</figcaption>
             </figure>
@@ -365,14 +365,14 @@ const CASE_STUDIES = {
 
             <figure class="cs-shot-slide cs-fig">
               <a href="/shots/papyrus-human-relations.webp">
-                <img src="/shots/papyrus-human-relations.webp" alt="현대 인물 상세 및 인간관계 등록(일반/스승-제자, 친밀도 -2~+2, 신뢰·권력 비대칭 분리, 태그·근거 사건) 화면" loading="lazy" />
+                <img src="/shots/papyrus-human-relations.webp" alt="현대 인물 상세 및 인간관계 등록(일반/스승-제자, 친밀도 -2~+2, 신뢰·권력 비대칭 분리, 태그·근거 사건) 화면" decoding="async" />
               </a>
               <figcaption><strong>현대 인물 상세 &amp; 인간관계 다축 조정 UI (클릭 시 확대)</strong> — 일반/스승–제자 구분, 쌍방·단방향 시점, 친밀도(<code>-2~+2</code>)와 신뢰도·권력 비대칭 분리 조정 및 근거 연보 연결을 지원합니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/papyrus-genealogy-multi.webp">
-                <img src="/shots/papyrus-genealogy-multi.webp" alt="다중 배우자 및 입양 가계도 화면" loading="lazy" />
+                <img src="/shots/papyrus-genealogy-multi.webp" alt="다중 배우자 및 입양 가계도 화면" decoding="async" />
               </a>
               <figcaption><strong>다중 배우자·입양 가계도와 복합 촌수 (클릭 시 확대)</strong> — 배우자별 자녀 분기선(♥), 입양 점선, 카드 하단 ‘아들 · 1촌’, ‘손자 · 양손자 · 2촌’이 자동 계산됩니다.</figcaption>
             </figure>
@@ -403,35 +403,35 @@ const CASE_STUDIES = {
 
             <figure class="cs-shot-slide cs-fig">
               <a href="/shots/papyrus-event-form.webp">
-                <img src="/shots/papyrus-event-form.webp" alt="AI 초안 반영 및 미등록 인물·조직·근거 확인 배너 화면" loading="lazy" />
+                <img src="/shots/papyrus-event-form.webp" alt="AI 초안 반영 및 미등록 인물·조직·근거 확인 배너 화면" decoding="async" />
               </a>
               <figcaption><strong>AI 초안 반영 후 서버 검증 배너 (클릭 시 확대)</strong> — DB 정본과 일치하는 항목만 연결하고, 확신이 낮은 항목은 상단에 <code>미등록 인물 · 미등록 조직 · 근거 확인 필요</code>로 보류합니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/papyrus-gap-fill.webp">
-                <img src="/shots/papyrus-gap-fill.webp" alt="비어 있는 칸만 요청해 채우는 빈 칸 채우기 화면" loading="lazy" />
+                <img src="/shots/papyrus-gap-fill.webp" alt="비어 있는 칸만 요청해 채우는 빈 칸 채우기 화면" decoding="async" />
               </a>
               <figcaption><strong>빈 칸 동적 스키마 보호 (클릭 시 확대)</strong> — 이미 작성된 제목·개요는 요청 출력 키에서 아예 제외해 기존 글 덮어쓰기를 원천 차단합니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/papyrus-causal-ai.webp">
-                <img src="/shots/papyrus-causal-ai.webp" alt="SQL 후보(E1~E60) 제한 원인 사건 추천 화면" loading="lazy" />
+                <img src="/shots/papyrus-causal-ai.webp" alt="SQL 후보(E1~E60) 제한 원인 사건 추천 화면" decoding="async" />
               </a>
               <figcaption><strong>실존 후보 번호(<code>E1~E60</code>) 제한 인과 추천 (클릭 시 확대)</strong> — DB에 없는 사건명을 지어내지 못하도록 SQL로 추린 인접 실존 사건 번호만 선택하게 막았습니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/papyrus-military-orbat.webp">
-                <img src="/shots/papyrus-military-orbat.webp" alt="일반 조직과 분리된 참전 군부대 편성 화면" loading="lazy" />
+                <img src="/shots/papyrus-military-orbat.webp" alt="일반 조직과 분리된 참전 군부대 편성 화면" decoding="async" />
               </a>
               <figcaption><strong>정규 군부대(<code>MilitaryUnit</code>) 도메인 분리 (클릭 시 확대)</strong> — 일반 조직·기업 칸에 섞이던 함대·사단을 별도 테이블과 국가 접두어 정규화로 분리해 진영에 연결했습니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/papyrus-dev-worklog.webp">
-                <img src="/shots/papyrus-dev-worklog.webp" alt="개발 작업 게시판 dev-worklog 화면" loading="lazy" />
+                <img src="/shots/papyrus-dev-worklog.webp" alt="개발 작업 게시판 dev-worklog 화면" decoding="async" />
               </a>
               <figcaption><strong>개발 작업 게시판(<code>/dev-worklog</code> · 클릭 시 확대)</strong> — 기능 수정마다 설계 검토 문서와 변경 파일을 기록해 작업 맥락 유실과 무분별한 AI 수정을 통제했습니다.</figcaption>
             </figure>
@@ -478,14 +478,14 @@ const CASE_STUDIES = {
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/bodum-staff-erp.webp">
-                <img src="/shots/bodum-staff-erp.webp" alt="보듬케어 센터 통합 운영 ERP 화면" loading="lazy" />
+                <img src="/shots/bodum-staff-erp.webp" alt="보듬케어 센터 통합 운영 ERP 화면" decoding="async" />
               </a>
               <figcaption><strong>센터 통합 운영 ERP 웹 (클릭 시 확대)</strong> — 수급자 출결·돌봄 기록부터 건보공단 청구와 본인부담금 수납까지 이어지는 운영 화면입니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/bodum-mobile-suite.webp">
-                <img src="/shots/bodum-mobile-suite.webp" alt="보듬케어 현장 직원 및 보호자 모바일 앱 3종 화면" loading="lazy" />
+                <img src="/shots/bodum-mobile-suite.webp" alt="보듬케어 현장 직원 및 보호자 모바일 앱 3종 화면" decoding="async" />
               </a>
               <figcaption><strong>현장 직원 · 보호자 · 재활 모바일 앱 (클릭 시 확대)</strong> — 현장 기록(<code>staff</code>), 보호자 소통(<code>protector</code>), 보행 재활(<code>TUG</code>)이 단일 타입 SDK로 연동됩니다.</figcaption>
             </figure>
@@ -513,14 +513,14 @@ const CASE_STUDIES = {
 
             <figure class="cs-shot-slide cs-fig">
               <a href="/shots/bodum-nhis-sync.webp">
-                <img src="/shots/bodum-nhis-sync.webp" alt="국민건강보험공단 업무포털 계약자 엑셀 연동 안내 화면" loading="lazy" />
+                <img src="/shots/bodum-nhis-sync.webp" alt="국민건강보험공단 업무포털 계약자 엑셀 연동 안내 화면" decoding="async" />
               </a>
               <figcaption><strong>건보공단(롱텀) 4종 서식 양방향 연동 (클릭 시 확대)</strong> — 오픈 API가 없는 공단 계약자·청구상세·급여계획·근무일정표의 구/신양식을 자동 판별해 동기화합니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/bodum-suga-notice.webp">
-                <img src="/shots/bodum-suga-notice.webp" alt="장기요양보험 등급·시간별 급여수가 및 월 한도액 초과 본인부담 기준 화면" loading="lazy" />
+                <img src="/shots/bodum-suga-notice.webp" alt="장기요양보험 등급·시간별 급여수가 및 월 한도액 초과 본인부담 기준 화면" decoding="async" />
               </a>
               <figcaption><strong>장기요양 수가·감경·한도초과 스냅샷 검증 (클릭 시 확대)</strong> — 실제 센터 케이스를 정답 스냅샷 통합 테스트(<code>bills.spec.ts</code>)로 묶어 매 배포마다 검증했습니다.</figcaption>
             </figure>
@@ -553,7 +553,7 @@ const CASE_STUDIES = {
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/bodum-monorepo-tree.webp">
-                <img src="/shots/bodum-monorepo-tree.webp" alt="Nx 단일 모노레포 apps 및 packages/verdaccio 디렉터리 구조" loading="lazy" />
+                <img src="/shots/bodum-monorepo-tree.webp" alt="Nx 단일 모노레포 apps 및 packages/verdaccio 디렉터리 구조" decoding="async" />
               </a>
               <figcaption><strong>Nx 모노레포 <code>apps/</code> · <code>packages/verdaccio/</code> 구조 (클릭 시 확대)</strong> — 코어 앱은 단일 저장소로 묶고 외주 공유 대상만 별도 패키지로 분리 발행합니다.</figcaption>
             </figure>
@@ -583,28 +583,28 @@ const CASE_STUDIES = {
 
             <figure class="cs-shot-slide cs-fig">
               <a href="/shots/bodum-static-log.webp">
-                <img src="/shots/bodum-static-log.webp" alt="7개월간 매 배포마다 기록한 정적 분석 타입·린트 에러 감축 로그" loading="lazy" />
+                <img src="/shots/bodum-static-log.webp" alt="7개월간 매 배포마다 기록한 정적 분석 타입·린트 에러 감축 로그" decoding="async" />
               </a>
               <figcaption><strong>7개월간 매 배포마다 기록한 정적 분석 감축 로그 (클릭 시 확대)</strong> — 누적된 타입·린트 에러 약 1,700건을 배포마다 추적하며 단계적으로 줄였습니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/bodum-vector-pdf.webp">
-                <img src="/shots/bodum-vector-pdf.webp" alt="법정 서식 벡터 PDF 출력물" loading="lazy" />
+                <img src="/shots/bodum-vector-pdf.webp" alt="법정 서식 벡터 PDF 출력물" decoding="async" />
               </a>
               <figcaption><strong>법정 서식 벡터 PDF 전환 (클릭 시 확대)</strong> — <code>wkhtmltopdf</code> 좀비 프로세스와 직인 밀림이 반복되던 핵심 법정 서식 20종을 벡터 PDF 서버로 옮겼습니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/bodum-bundle-after.webp">
-                <img src="/shots/bodum-bundle-after.webp" alt="지연 로딩 분할 후 번들 트리맵" loading="lazy" />
+                <img src="/shots/bodum-bundle-after.webp" alt="지연 로딩 분할 후 번들 트리맵" decoding="async" />
               </a>
               <figcaption><strong>로더 병목 측정 및 번들 분할 (클릭 시 확대)</strong> — <code>SpeedMeasurePlugin</code>으로 외부 패키지 재변환 병목을 찾아 제거하고 무거운 엑셀 모듈을 지연 분리했습니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/bodum-deploy-before.webp">
-                <img src="/shots/bodum-deploy-before.webp" alt="개편 전 수동 배포 매뉴얼 문서" loading="lazy" />
+                <img src="/shots/bodum-deploy-before.webp" alt="개편 전 수동 배포 매뉴얼 문서" decoding="async" />
               </a>
               <figcaption><strong>개편 전 주간 90분 점검·수동 배포 매뉴얼 (클릭 시 확대)</strong> — 수작업 비교·중지 배포를 Jenkins 동적 파드와 K8s 롤링 배포로 대체했습니다.</figcaption>
             </figure>
@@ -646,21 +646,21 @@ const CASE_STUDIES = {
 
             <figure class="cs-shot-slide cs-fig">
               <a href="/shots/bodum-biz-dashboard.webp">
-                <img src="/shots/bodum-biz-dashboard.webp" alt="보듬케어 비즈 통합 대시보드 화면" loading="lazy" />
+                <img src="/shots/bodum-biz-dashboard.webp" alt="보듬케어 비즈 통합 대시보드 화면" decoding="async" />
               </a>
               <figcaption><strong>보듬케어 비즈 통합 대시보드 (클릭 시 확대)</strong> — 인건비 의무 지출비율 검증, W4C 회계 전송, 원천세·4대보험 신고 현황을 한곳에서 관리합니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/bodumcare-biz.webp">
-                <img src="/shots/bodumcare-biz.webp" alt="관·항·목·세목 사회복지 계정과목 설정 화면" loading="lazy" />
+                <img src="/shots/bodumcare-biz.webp" alt="관·항·목·세목 사회복지 계정과목 설정 화면" decoding="async" />
               </a>
               <figcaption><strong>사회복지 회계 계정과목 트리 (클릭 시 확대)</strong> — <code>관 → 항 → 목 → 세목</code> 위계에서 9자리 계정코드가 자동 조립됩니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/bodum-biz-ledger.webp">
-                <img src="/shots/bodum-biz-ledger.webp" alt="결의서·현금출납장·총계정원장 조회 및 출력 화면" loading="lazy" />
+                <img src="/shots/bodum-biz-ledger.webp" alt="결의서·현금출납장·총계정원장 조회 및 출력 화면" decoding="async" />
               </a>
               <figcaption><strong>결의서 · 현금출납장 · 총계정원장 (클릭 시 확대)</strong> — 수집된 입출금 내역이 결의서 승인과 일괄 장부 출력으로 이어집니다.</figcaption>
             </figure>
@@ -683,7 +683,7 @@ const CASE_STUDIES = {
           <div class="cs-showcase">
             <figure class="cs-shot-slide cs-fig">
               <a href="/shots/bodum-pki-cert.webp">
-                <img src="/shots/bodum-pki-cert.webp" alt="Java Tomcat 공동인증 보안툴킷 서버 모듈 설치 및 검수 확인서" loading="lazy" />
+                <img src="/shots/bodum-pki-cert.webp" alt="Java Tomcat 공동인증 보안툴킷 서버 모듈 설치 및 검수 확인서" decoding="async" />
               </a>
               <figcaption><strong>공동인증 보안툴킷 서버 모듈 설치·검수 확인서 (클릭 시 확대)</strong> — <code>JUSToolkit.jar</code> · <code>libUSToolkit.so</code> 전자서명 검증 및 기관별 <code>.pfx</code> 추출 모듈 구축 내역입니다.</figcaption>
             </figure>
@@ -706,7 +706,7 @@ const CASE_STUDIES = {
           <div class="cs-showcase">
             <figure class="cs-shot-slide cs-fig">
               <a href="/shots/bodum-w4c-cert.webp">
-                <img src="/shots/bodum-w4c-cert.webp" alt="보건복지부 W4C 표준연계 공식 검증 결과서 공문" loading="lazy" />
+                <img src="/shots/bodum-w4c-cert.webp" alt="보건복지부 W4C 표준연계 공식 검증 결과서 공문" decoding="async" />
               </a>
               <figcaption><strong>보건복지부 W4C 표준연계 공식 검증 결과서 (클릭 시 확대)</strong> — 예결산·결의서·원장·종사자·급여 등 27개 연계 테스트 전 항목 공식 ‘적합’ 인증을 획득했습니다.</figcaption>
             </figure>
@@ -747,14 +747,14 @@ const CASE_STUDIES = {
 
             <figure class="cs-shot-slide cs-fig">
               <a href="/shots/baraem-donga-portal.webp">
-                <img src="/shots/baraem-donga-portal.webp" alt="동아대학교 취업지원실 학생용 메인 포털 화면" loading="lazy" />
+                <img src="/shots/baraem-donga-portal.webp" alt="동아대학교 취업지원실 학생용 메인 포털 화면" decoding="async" />
               </a>
               <figcaption><strong>동아대학교 취업지원실 학생 포털 (클릭 시 확대)</strong> — 스터디룸 예약, 상담·비교과 접수, 외부 취업 제휴(잡플래닛·위포트·에듀스 AI 자소서·토익 할인) 및 워크넷 진로·채용 연동 화면입니다.</figcaption>
             </figure>
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/baraem-donga-admin.webp">
-                <img src="/shots/baraem-donga-admin.webp" alt="동아대학교 취업지원실 관리자 백오피스 화면" loading="lazy" />
+                <img src="/shots/baraem-donga-admin.webp" alt="동아대학교 취업지원실 관리자 백오피스 화면" decoding="async" />
               </a>
               <figcaption><strong>취업지원실 관리자 백오피스 (클릭 시 확대)</strong> — 19개 관심 직무 기반 ‘학생 알리미’, 스터디룸 휴관·노쇼 제어, 허용 IP 접근 통제 및 감사 로그 화면입니다.</figcaption>
             </figure>
@@ -777,7 +777,7 @@ const CASE_STUDIES = {
           <div class="cs-showcase">
             <figure class="cs-shot-slide cs-fig">
               <a href="/shots/baraem-rencu-settlement.webp">
-                <img src="/shots/baraem-rencu-settlement.webp" alt="렌쿠 다단계 등급별 판매원 실적 및 렌탈·일시불 수수료 집계 화면(테스트 계정)" loading="lazy" />
+                <img src="/shots/baraem-rencu-settlement.webp" alt="렌쿠 다단계 등급별 판매원 실적 및 렌탈·일시불 수수료 집계 화면(테스트 계정)" decoding="async" />
               </a>
               <figcaption><strong>렌쿠(<code>rencu</code>) 직급별 산하 실적·수수료 집계 화면 (테스트 계정 · 클릭 시 확대)</strong> — 산하 직급별 인원, 렌탈/일시불 매출, 개인 수수료와 상위 팀 실적을 분리 집계하고 건별 주문서까지 추적합니다.</figcaption>
             </figure>
@@ -810,7 +810,7 @@ const CASE_STUDIES = {
 
             <figure class="cs-shot-slide cs-fig" hidden>
               <a href="/shots/baraem-aramaru.webp">
-                <img src="/shots/baraem-aramaru.webp" alt="아쿠아리움 아라마루 실제 운영 사이트 화면" loading="lazy" />
+                <img src="/shots/baraem-aramaru.webp" alt="아쿠아리움 아라마루 실제 운영 사이트 화면" decoding="async" />
               </a>
               <figcaption><strong>아쿠아리움 아라마루 (<code>aramaruaquarium.com</code> · 클릭 시 확대)</strong> — 고객사 PM 및 프로그램 개발·퍼블리싱을 맡아 현재도 운영 중인 서비스입니다.</figcaption>
             </figure>
@@ -842,7 +842,7 @@ const CASE_STUDIES = {
           <div class="cs-showcase">
             <figure class="cs-shot-slide cs-fig">
               <a href="/shots/mgame-numine-items.webp">
-                <img src="/shots/mgame-numine-items.webp" alt="누미네 마켓플레이스 실시간 아이템 매물 및 시세 화면" loading="lazy" />
+                <img src="/shots/mgame-numine-items.webp" alt="누미네 마켓플레이스 실시간 아이템 매물 및 시세 화면" decoding="async" />
               </a>
               <figcaption><strong>누미네 마켓플레이스 거래소 화면 (클릭 시 확대)</strong> — 실시간 아이템 매물·시세 조회 및 모바일 지갑 연동 거래를 제공합니다.</figcaption>
             </figure>
@@ -873,7 +873,7 @@ const CASE_STUDIES = {
           <div class="cs-showcase">
             <figure class="cs-shot-slide cs-fig">
               <a href="/shots/busan-cidi.webp">
-                <img src="/shots/busan-cidi.webp" alt="부산 동의대 IT융합부품연구소 실제 운영 화면" loading="lazy" />
+                <img src="/shots/busan-cidi.webp" alt="부산 동의대 IT융합부품연구소 실제 운영 화면" decoding="async" />
               </a>
               <figcaption><strong>부산 동의대 IT융합부품연구소 (<code>cidi.re.kr</code> · 클릭 시 확대)</strong> — 연구소 웹 및 자료·공지 백오피스 구축 화면입니다.</figcaption>
             </figure>
@@ -1046,9 +1046,29 @@ export default function setupCaseStudies() {
     }
   }
 
+  const preloadedProjects = new Set();
+  function preloadStudyImages(projectKey, study) {
+    if (preloadedProjects.has(projectKey)) return;
+    preloadedProjects.add(projectKey);
+    const urls = new Set();
+    for (const tab of study.tabs || []) {
+      const matches = (tab.html || "").matchAll(/src="(\/shots\/[^"]+\.(?:webp|png|jpg|jpeg))"/gi);
+      for (const m of matches) {
+        urls.add(m[1]);
+      }
+    }
+    urls.forEach((url) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = url;
+    });
+  }
+
   function openCase(projectKey, tabId = null, triggerEl = null) {
     const study = CASE_STUDIES[projectKey];
     if (!study) return;
+
+    preloadStudyImages(projectKey, study);
 
     if (triggerEl) {
       lastTriggerEl = triggerEl;
