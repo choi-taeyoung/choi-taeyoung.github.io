@@ -1279,6 +1279,16 @@ body.case-modal-open{
   background: rgba(30, 34, 53, 0.95);
 }
 
+.case-tabs[data-tab-count="4"]{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.case-tabs[data-tab-count="3"]{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .case-tabs[data-tab-count="6"]{
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1377,6 +1387,150 @@ body.case-modal-open{
   font-size: 13.8px;
   line-height: 1.78;
   margin-top: 6px;
+}
+
+/* 모달 내부 1단 대화면 쇼케이스 (.cs-showcase) */
+.cs-showcase{
+  margin-top: 12px;
+}
+
+.cs-shot-tabs{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
+.cs-shot-tab{
+  cursor: pointer;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(100, 116, 139, 0.28);
+  background: rgba(148, 163, 184, 0.08);
+  color: inherit;
+  font-family: inherit;
+  font-size: 11.8px;
+  font-weight: 600;
+  opacity: 0.82;
+  transition: border-color 0.18s, background-color 0.18s, color 0.18s, opacity 0.18s;
+}
+
+.cs-shot-tab:hover{
+  opacity: 1;
+  border-color: #6478B8;
+}
+
+.cs-shot-tab.is-active{
+  opacity: 1;
+  background: #1E293B;
+  border-color: #1E293B;
+  color: #FFFFFF;
+}
+
+.dark-theme .cs-shot-tab.is-active{
+  background: #CBD5E1;
+  border-color: #CBD5E1;
+  color: #0F172A;
+}
+
+.cs-shot-slide{
+  margin: 0;
+  border: 1px solid rgba(100, 116, 139, 0.22);
+  border-radius: 11px;
+  overflow: hidden;
+  background: #F8FAFC;
+}
+
+.cs-shot-slide[hidden]{
+  display: none !important;
+}
+
+.dark-theme .cs-shot-slide{
+  background: #141827;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+.cs-shot-slide a{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F8FAFC;
+}
+
+.dark-theme .cs-shot-slide a{
+  background: #141827;
+}
+
+.cs-shot-slide img,
+.cs-shot-slide video{
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 410px;
+  object-fit: contain;
+}
+
+.cs-shot-slide .cs-svg-box{
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+
+.cs-shot-slide figcaption{
+  padding: 8px 13px;
+  font-size: 12.2px;
+  line-height: 1.55;
+  border-top: 1px solid rgba(100, 116, 139, 0.16);
+  background: rgba(255, 255, 255, 0.6);
+  opacity: 0.92;
+}
+
+.dark-theme .cs-shot-slide figcaption{
+  background: rgba(30, 34, 53, 0.7);
+}
+
+/* 박스 중첩 없이 여백과 구분선으로 읽히는 핵심 설계 요약 (.cs-takeaways) */
+.cs-takeaways{
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  border-top: 1px solid rgba(100, 116, 139, 0.2);
+}
+
+.cs-takeaways li{
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 8px;
+  padding: 11px 2px;
+  border-bottom: 1px solid rgba(100, 116, 139, 0.15);
+  font-size: 13.5px;
+  line-height: 1.66;
+}
+
+.cs-takeaways li:last-child{
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.cs-takeaway-num{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #3B529E;
+  padding-top: 2px;
+}
+
+.dark-theme .cs-takeaway-num{
+  color: #A5B4FC;
+}
+
+.cs-takeaways strong{
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.dark-theme .cs-takeaways strong{
+  color: #F8FAFC;
 }
 
 /* 한눈에 스캔되는 2열 핵심 설계 카드 그리드 */
@@ -1605,6 +1759,8 @@ body.case-modal-open{
     padding: 12px 16px 22px;
   }
   .case-tabs,
+  .case-tabs[data-tab-count="3"],
+  .case-tabs[data-tab-count="4"],
   .case-tabs[data-tab-count="6"]{
     display: flex;
     flex-wrap: nowrap;
