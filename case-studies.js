@@ -30,7 +30,7 @@ const PAPYRUS_ERD_SVG = `
     <rect x="272" y="6" width="254" height="106" rx="6" fill="#EEF2FF" stroke="#334687" stroke-width="1.5" />
     <rect x="272" y="6" width="254" height="26" rx="6" fill="#334687" />
     <text x="284" y="23" font-size="11.4" font-weight="700" fill="#FFFFFF">사건 (단일 · 대형 묶음 사건)</text>
-    <text x="284" y="48" font-size="10.4" fill="#1E293B">· 상위 전쟁 · 시기 묶음(국면) 트리</text>
+    <text x="284" y="48" font-size="10.4" fill="#1E293B">· 상위 전쟁 · 시기 단계별 하위 트리</text>
     <text x="284" y="67" font-size="10.4" fill="#1E293B">· 앞선 원인 ↔ 이후 이어진 사건 연결</text>
     <text x="284" y="86" font-size="10.4" fill="#1E293B">· 참여 역할 · 참전 기록 · 양측 전력</text>
 
@@ -59,7 +59,7 @@ const BODUMCARE_ARCH_SVG = `
 <div class="cs-svg-box">
   <div class="cs-svg-head">
     <strong>보듬케어 웹·모바일 멀티 앱 · 사내 Verdaccio 격리 · K8s 무중단 배포 구조</strong>
-    <span>Nx 모노레포 · NestJS(api·biz-api) + Next.js/React/RN · 사내 Verdaccio(외주 코드 보호) · 물리 MariaDB 3종 · Jenkins/K8s</span>
+    <span>Nx 모노레포 · 요양·회계 NestJS 서버 + Next.js/React/RN · 사내 Verdaccio(외주 코드 보호) · 물리 MariaDB 3종 · Jenkins/K8s</span>
   </div>
   <svg viewBox="0 0 1040 216" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="보듬케어 멀티 앱 및 K8s 아키텍처 구조도">
     <defs>
@@ -72,19 +72,19 @@ const BODUMCARE_ARCH_SVG = `
 
     <rect x="18" y="38" width="232" height="122" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
     <text x="28" y="56" font-size="10.5" font-weight="700" fill="#0F172A">클라이언트 앱 &amp; Verdaccio SDK</text>
-    <text x="28" y="74" font-size="9.7" fill="#334155">· staff (센터 ERP 웹 · 현장 RN 앱)</text>
-    <text x="28" y="91" font-size="9.7" fill="#334155">· protector (보호자 소통 앱 · 웹)</text>
-    <text x="28" y="108" font-size="9.7" fill="#334155">· website (Next.js 알림톡·벡터 PDF)</text>
-    <text x="28" y="125" font-size="9.7" fill="#334155">· partner / bas (세무·회계 웹)</text>
+    <text x="28" y="74" font-size="9.7" fill="#334155">· 센터 운영 ERP 웹 · 현장 직원 RN 앱</text>
+    <text x="28" y="91" font-size="9.7" fill="#334155">· 보호자 소통·건강 리포트 앱 · 웹</text>
+    <text x="28" y="108" font-size="9.7" fill="#334155">· 알림톡 명세서 · 법정 벡터 PDF 서버</text>
+    <text x="28" y="125" font-size="9.7" fill="#334155">· 사회복지 회계 · 세무대행 기장 웹</text>
     <text x="28" y="146" font-size="9.4" font-weight="700" fill="#334687">@bodumcare/api-sdk (외주 readonly 배포)</text>
 
     <line x1="252" y1="100" x2="274" y2="100" stroke="#334687" stroke-width="1.7" marker-end="url(#csArchArr)" />
 
     <rect x="278" y="38" width="286" height="122" rx="6" fill="#EEF2FF" stroke="#A5B4FC" />
     <text x="288" y="56" font-size="10.5" font-weight="700" fill="#334687">백엔드 &amp; 인증·연동 계층 (TypeScript · NestJS)</text>
-    <text x="288" y="75" font-size="9.9" font-weight="700" fill="#0F172A">NestJS API 서버 (api · biz-api / HPA 2~6 파드)</text>
-    <text x="288" y="92" font-size="9.4" fill="#334155">· 현장 송영·전자동의서 · 공단 4종 동기화 · W4C · 바로빌</text>
-    <text x="288" y="108" font-size="9.4" fill="#334155">· 4개 앱 독립 JWT · Reflector 메뉴 가드 · 스냅샷 검증</text>
+    <text x="288" y="75" font-size="9.9" font-weight="700" fill="#0F172A">요양 · 회계 NestJS API 서버 (HPA 2~6 파드)</text>
+    <text x="288" y="92" font-size="9.4" fill="#334155">· 등·하원 출결(송영) · 건보공단 4종 동기화 · W4C · 바로빌</text>
+    <text x="288" y="108" font-size="9.4" fill="#334155">· 4개 앱 독립 JWT · Reflector 메뉴 가드 · 청구 금액 검증</text>
     <text x="288" y="127" font-size="9.7" font-weight="700" fill="#0F172A">이종 물리 DB(스마트 키오스크·재활) 어르신 계정 매핑</text>
     <text x="288" y="145" font-size="9.2" fill="#64748B">기존 PHP API와 /api/v2 경로 분기 공존으로 중단 없이 단계 대체</text>
 
@@ -99,7 +99,7 @@ const BODUMCARE_ARCH_SVG = `
     <text x="602" y="145" font-size="9.1" fill="#64748B">선행 마이그레이션 Job + 루틴 시딩/Diff</text>
 
     <rect x="18" y="168" width="780" height="30" rx="5" fill="#F1F5F9" stroke="#CBD5E1" />
-    <text x="30" y="187" font-size="9.7" font-weight="700" fill="#0F172A">원클릭 로컬·DB 관리 GUI(hosts·3개 물리 DB·프로시저 자동 시딩) &amp; 보안 — AES-256-GCM 주민번호 암호화 · iron-session BFF · ULID 알림톡</text>
+    <text x="30" y="187" font-size="9.7" font-weight="700" fill="#0F172A">원클릭 로컬·DB 관리 GUI(hosts·3개 물리 DB·프로시저 자동 시딩) &amp; 보안 — AES-256-GCM 주민번호 암호화 · 서버 암호화 쿠키 · ULID 알림톡</text>
 
     <line x1="814" y1="108" x2="840" y2="108" stroke="#334687" stroke-width="2" marker-end="url(#csArchArr)" />
 
@@ -181,7 +181,7 @@ const BODUMCARE_SDK_NX_SVG = `
     <rect x="4" y="6" width="290" height="180" rx="7" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
     <rect x="4" y="6" width="290" height="27" rx="7" fill="#1E293B" />
     <text x="16" y="24" font-size="11.1" font-weight="700" fill="#FFFFFF">1. 백엔드 API 작성 → SDK 함수 자동 생성</text>
-    <text x="16" y="51" font-size="10.2" font-weight="700" fill="#0F172A">api · biz-api (NestJS Controller · DTO)</text>
+    <text x="16" y="51" font-size="10.2" font-weight="700" fill="#0F172A">요양·회계 백엔드 (NestJS Controller · DTO)</text>
     <text x="16" y="73" font-size="10.0" fill="#334155">· Nestia가 DTO 타입뿐 아니라 실제 HTTP 호출 함수</text>
     <text x="16" y="92" font-size="10.0" font-weight="700" fill="#334687">  패키지(@bodumcare/api-sdk · @biz/api-sdk)</text>
     <text x="16" y="110" font-size="10.0" fill="#334155">  를 컨트롤러 코드에서 자동 생성</text>
@@ -195,7 +195,7 @@ const BODUMCARE_SDK_NX_SVG = `
     <rect x="332" y="6" width="356" height="27" rx="7" fill="#334687" />
     <text x="344" y="24" font-size="11.1" font-weight="700" fill="#FFFFFF">2. 그래서 Nx 20 모노레포로 통합한 이유 (사내 코어)</text>
     <text x="344" y="51" font-size="10.2" font-weight="700" fill="#1E3A8A">서버 + SDK + 10개 웹·앱을 단일 의존성 그래프로 연결</text>
-    <text x="344" y="74" font-size="10.0" fill="#1E293B">· staff(Webpack/RN) · protector(RN) · partner(Vite) · website(Next)</text>
+    <text x="344" y="74" font-size="10.0" fill="#1E293B">· 센터 웹/앱(Webpack/RN) · 보호자 앱 · 세무 웹(Vite) · 문서 서버(Next)</text>
     <text x="344" y="95" font-size="10.0" fill="#1E293B">· 의존성 순서 자동 빌드로 서버 API 스펙이 바뀌면</text>
     <text x="344" y="114" font-size="10.0" font-weight="700" fill="#334687">  SDK 재생성 → 의존 프론트·앱 컴파일 에러가 배포 전 즉시 검출</text>
     <text x="344" y="136" font-size="10.0" fill="#1E293B">· 변경 영향이 있는 앱만 골라 빌드·테스트해 배포 시간 단축</text>
@@ -240,8 +240,8 @@ const BODUMCARE_GUI_SVG = `
 
     <rect x="350" y="42" width="424" height="68" rx="6" fill="#1E293B" />
     <text x="364" y="60" font-size="10.2" font-weight="700" fill="#4ADE80">2. 멀티 컨테이너 · NestJS · 프론트 상태 이중 감시 (PID + TCP 포트)</text>
-    <text x="364" y="79" font-size="9.6" font-family="monospace" fill="#E2E8F0">● mariadb(3종) :53306  ● apache-php :443  ● website(PDF) :3000</text>
-    <text x="364" y="96" font-size="9.6" font-family="monospace" fill="#E2E8F0">● api :50001          ● biz-api :50002   ● staff :8888 · partner :5173</text>
+    <text x="364" y="79" font-size="9.6" font-family="monospace" fill="#E2E8F0">● mariadb(3종) :53306  ● 구형 PHP :443    ● 법정PDF 서버 :3000</text>
+    <text x="364" y="96" font-size="9.6" font-family="monospace" fill="#E2E8F0">● 요양 API :50001      ● 회계 API :50002  ● 센터웹 :8888 · 세무웹 :5173</text>
 
     <rect x="786" y="42" width="236" height="68" rx="6" fill="#1E293B" />
     <text x="798" y="60" font-size="10.2" font-weight="700" fill="#FDE047">3. 빌드 · 실시간 로그 · 브라우저</text>
@@ -399,9 +399,9 @@ const CASE_STUDIES = {
             ],
           },
           {
-            tabLabel: "조약 · 협약 원장",
+            tabLabel: "조약 · 영토 이전",
             img: "/shots/papyrus-treaties.webp",
-            alt: "조약 및 국제협약 원장 표 화면",
+            alt: "조약 및 국제협약 목록 표 화면",
             caption: "<strong>조약 · 국제협약 목록 (클릭 시 확대)</strong> — 체결 당사국, 발효·파기 상태, 세부 조항과 앞뒤 사건이 양방향으로 이어집니다.",
             meta: "Spring Data JPA · MySQL 조약·영토 테이블 연동",
             title: "당사국·발효 상태와 앞뒤 전쟁·영토 변화를 양방향으로 잇는 조약 관리",
@@ -482,13 +482,13 @@ const CASE_STUDIES = {
             ],
           },
           {
-            tabLabel: "전쟁 속 위치 띠 · 참전 기록",
+            tabLabel: "전쟁 내 전투 흐름 · 참전 기록",
             img: "/shots/papyrus-event-wardecl.webp",
-            alt: "동부전선 상위 흐름 띠 및 개전·참전 기록 화면",
-            caption: "<strong>상위 전쟁 속 위치 띠와 참전 기록 (클릭 시 확대)</strong> — 큰 전쟁 속 현재 위치(<code>11건 중 5번째</code>)와 기습·선전포고·동맹 참전 경위를 보여줍니다.",
+            alt: "동부전선 전체 전쟁 내 진행 위치 표시 바 및 개전·참전 기록 화면",
+            caption: "<strong>전쟁 내 진행 위치 바와 참전 기록 (클릭 시 확대)</strong> — 큰 전쟁 속 현재 전투 위치(<code>11건 중 5번째</code>)와 기습·선전포고·동맹 참전 경위를 보여줍니다.",
             meta: "Spring Data JPA · IN 묶음 조회 · 양방향 테이블 연동",
-            title: "개별 전투에서 큰 전쟁의 앞뒤 흐름을 잇는 상단 띠와 연관 목록 묶음 조회",
-            intro: "개별 전투를 보고 있을 때도 전체 전쟁에서 몇 번째 지점인지 상단 띠로 보여 주어 앞뒤 전투로 바로 넘어가고, 각 나라가 어떤 경위로 참전했는지 함께 보는 화면입니다.",
+            title: "개별 전투에서 전체 전쟁 흐름을 잇는 상단 진행 바와 연관 목록 묶음 조회",
+            intro: "개별 전투 화면 상단에 전체 전쟁 중 몇 번째 전투인지 진행 바를 띄워 앞뒤 전투로 바로 넘어가고, 각 나라가 어떤 경위로 참전했는지 함께 보는 화면입니다.",
             points: [
               {
                 title: "여러 하위 목록을 함께 읽을 때 생기는 JPA 제약과 <code>N+1</code>을 푼 <code>IN</code> 묶음 조회",
@@ -496,7 +496,7 @@ const CASE_STUDIES = {
               },
               {
                 title: "전쟁 안에서는 발생 순서로 흐름을 고정하고 각 나라 전쟁사와 양방향 연결",
-                desc: "전체 목록을 최신순으로 보더라도 전쟁 하나에 들어오면 실제 일어난 순서(<code>과거 → 최신</code>)로 흐름 띠가 이어지게 했고, 선전포고·기습·동맹 참전 기록은 별도 테이블로 두어 각 국가의 전쟁사 탭에서도 모아 볼 수 있게 연결했습니다.",
+                desc: "전체 목록을 최신순으로 보더라도 전쟁 하나에 들어오면 실제 일어난 순서(<code>과거 → 최신</code>)로 진행 바가 이어지게 했고, 선전포고·기습·동맹 참전 기록은 별도 테이블로 두어 각 국가의 전쟁사 탭에서도 모아 볼 수 있게 연결했습니다.",
               },
             ],
           },
@@ -529,8 +529,8 @@ const CASE_STUDIES = {
             intro: "수십~수백 개 세부 사건이 얽힌 큰 사건에서 하위 소속 구조와 앞뒤 원인→결과 흐름, 여러 사건에 걸친 공통 인물을 따라가는 관계도입니다.",
             points: [
               {
-                title: "Force 그래프 실패 후 소속 트리 고정과 <code>‘연결만’</code> 모드로 1차 정리",
-                desc: "처음에 물리 Force 그래프로 띄웠더니 아직 인과선이 없는 사건들이 섬처럼 흩어졌고, 100여 개 마디를 평면에 다 펼치니 글자가 점처럼 작아졌습니다. 소속 트리를 뼈대로 고정한 뒤 시기 묶음 접기와 인과선이 닿은 사건만 보는 <code>‘연결만’</code> 모드로 먼저 정리했습니다.",
+                title: "Force 그래프 실패 후 소속 트리 고정과 인과 연결 사건 필터로 1차 정리",
+                desc: "처음에 물리 Force 그래프로 띄웠더니 아직 인과선이 없는 사건들이 섬처럼 흩어졌고, 100여 개 마디를 평면에 다 펼치니 글자가 점처럼 작아졌습니다. 소속 트리를 뼈대로 고정한 뒤 큰 시기 단계별 접기와 원인·결과 선이 이어진 사건만 추려 보는 필터로 먼저 정리했습니다.",
               },
               {
                 title: "바닥(소속) · 공중 곡선(인과) · 상단(공통 인물) 3층 높이 분리",
@@ -565,21 +565,21 @@ const CASE_STUDIES = {
             ],
           },
           {
-            tabLabel: "가계도 선 정렬 · 촌수",
+            tabLabel: "가계도 좌표 계산 · 촌수",
             img: "/shots/papyrus-genealogy-multi.webp",
             alt: "다중 배우자 및 입양 가계도 화면",
-            caption: "<strong>다중 배우자·입양 가계도 선 정렬과 촌수 계산 (클릭 시 확대)</strong> — 사위·며느리를 침범하지 않는 자녀 중심 분기선, 배우자 브래킷, 촌수가 계산됩니다.",
-            meta: "TypeScript 픽셀 위치·촌수 계산 · MySQL 세대 단위 IN 조회",
-            title: "재혼·사위·이복형제가 섞여도 선이 어긋나지 않게 맞춘 가계도와 촌수",
-            intro: "기성 트리 라이브러리는 부모 한 쌍만 가정하고 CSS 비율 배치는 양가 조상·손자녀 수가 다를 때 선이 허공에 꽂혀, 카드 폭과 SVG 선 좌표를 픽셀 단위로 직접 맞춰 그렸습니다.",
+            caption: "<strong>다중 배우자·입양 가계도 좌표 정렬과 촌수 계산 (클릭 시 확대)</strong> — 하위 자손 폭 합산과 혈연 자녀 중심 추출·비대칭 오차 보정으로 선을 맞췄습니다.",
+            meta: "TypeScript 재귀 트리 좌표·촌수 계산 · MySQL 세대 단위 IN 조회",
+            title: "재혼·사위·이복형제 가계도의 재귀 좌표 수식과 촌수 계산",
+            intro: "부모 한 쌍만 가정하는 기성 트리나 양가 자손 수가 다를 때 선이 어긋나는 CSS 비율 배치 대신, 하위 자손 폭 합산부터 직교 선분 경로까지 좌표 수식으로 직접 계산한 가계도입니다.",
             points: [
               {
-                title: "사위·며느리 침범 방지, 짝수 배우자 브래킷, 이복형제 선 층 분리",
-                desc: "조상·손자녀 폭을 먼저 더해 카드와 SVG 선이 같은 픽셀 좌표를 쓰게 했고, <code>[자녀+배우자]</code> 묶음은 자녀 카드 중심까지만 선을 끊은 뒤 중심 오차만큼 줄을 밀어(<code>translateX</code>) 부모 선과 맞췄습니다. 짝수 배우자 브래킷과 친형제(<code>-20px</code>)·이복형제(<code>-29px</code>)·부모 꺾임선(<code>-34px</code>) 높이 분리로 겹침을 막았습니다.",
+                title: "바텀업 재귀 폭 합산과 혈연 자녀 중심 추출·비대칭 중심 오차(<code>Δx</code>) 보정",
+                desc: "칸 폭을 <code>max(카드 폭, 하위 자손 폭 합 + 간격 합)</code>으로 구해 누적 X좌표를 공유하고, <code>[자녀+배우자]</code> 묶음은 전체 중앙 대신 혈연 자녀 중심 X만 뽑은 뒤 첫·끝 자녀 중심 평균과 전체 폭 중앙의 오차(<code>Δx</code>)만큼 평행이동하고 부모별 Y축 경로를 나눴습니다.",
               },
               {
-                title: "친족 중복 조상 접기, 혈연·입양 촌수 동시 계산과 세대 단위 IN 조회",
-                desc: "친족 혼인으로 두 번 나오는 조상은 반복을 끊고 마우스를 올리면 양쪽을 함께 비추며, 친손자이자 양자인 경우 <code>‘손자 · 양손자 · 2촌’</code>을 함께 표시합니다. 그래프 DB 없이 MySQL 세대 단위 <code>IN</code> 묶음 조회(최대 6번)로 <code>N+1</code> 없이 불러왔습니다.",
+                title: "중복 조상 접기, 혈연·입양 촌수 동시 계산과 세대 단위 <code>IN</code> 조회",
+                desc: "친족 혼인으로 중복 등장하는 조상은 하위 확장을 멈추고 양쪽을 함께 강조하며, 친손자이자 양자인 경우 <code>‘손자 · 양손자 · 2촌’</code>을 함께 계산합니다. 그래프 DB 없이 세대 단위 <code>IN</code> 묶음 조회(최대 6회)로 <code>N+1</code> 없이 읽었습니다.",
               },
             ],
           },
@@ -591,17 +591,17 @@ const CASE_STUDIES = {
         label: "입력 보조 AI · 서버 검증 · 보안",
         items: [
           {
-            tabLabel: "초안 외래키 검증 · 보류 배너",
+            tabLabel: "신규 등록 초안 · DB 검증",
             img: "/shots/papyrus-event-form.webp",
-            alt: "AI 초안 반영 및 미등록 인물·조직·근거 확인 배너 화면",
-            caption: "<strong>AI 초안 반영 후 서버 검증 배너 (클릭 시 확대)</strong> — DB 데이터와 확실히 일치하는 항목만 잇고 애매한 항목은 상단 배너로 빼 둡니다.",
+            alt: "신규 사건 등록 시 AI 초안 반영 및 미등록 인물·조직·근거 확인 배너 화면",
+            caption: "<strong>신규 등록 AI 초안 및 서버 DB 대조 배너 (클릭 시 확대)</strong> — DB와 확실히 일치하는 ID만 잇고 애매한 항목은 상단 배너로 분리합니다.",
             meta: "Spring Boot · Gemini API · @Transactional 외부 호출 분리",
-            title: "원문으로 초안은 채우되, 기존 DB 연결은 서버 코드가 다시 검증",
-            intro: "기사나 요약글을 넣으면 20여 개 입력 칸의 초안을 채워 주지만, AI가 돌려준 이름을 그대로 믿고 저장하지 않고 서버 코드가 기존 DB와 대조해 확실한 ID만 연결하는 화면입니다.",
+            title: "새 문서 등록 시 원문으로 초안은 채우되, 기존 DB 연결은 서버가 다시 검증",
+            intro: "새 사건을 등록할 때 기사·위키 원문을 넣으면 20여 개 입력 칸의 초안을 채워 주지만, AI가 돌려준 이름을 그대로 저장하지 않고 서버 코드가 기존 DB와 대조해 확실한 ID만 잇는 기능입니다.",
             points: [
               {
                 title: "<code>김민수/김민주</code> · <code>부자(Jr.)</code> · 시대별 동명 국가 오연결 차단",
-                desc: "외래어 표기 흔들림을 잡으려 자모 유사도를 썼더니 <code>김민수 ↔ 김민주</code>가 한 사람으로 묶이거나 <code>트럼프 ↔ 트럼프 Jr.</code>가 합쳐졌습니다. 3글자 이하 자모 유사 제외, <code>Jr./Sr.</code> 및 활동 연도 대조, 사건 연도와 국가 존속 기간 대조를 넣고 애매하면 억지로 잇지 않고 상단 검토 배너로 보류합니다.",
+                desc: "외래어 표기 차이를 잡으려 자모 유사도를 썼더니 <code>김민수 ↔ 김민주</code>가 한 사람으로 묶이거나 <code>트럼프 ↔ 트럼프 Jr.</code>가 합쳐졌습니다. 3글자 이하 자모 유사 제외, <code>Jr./Sr.</code> 및 활동 연도 대조, 사건 연도와 국가 존속 기간 대조를 넣고 애매하면 상단 검토 배너로 보류합니다.",
               },
               {
                 title: "긴 AI 호출의 트랜잭션 분리와 한도 초과 시 다른 모델 자동 전환",
@@ -610,78 +610,78 @@ const CASE_STUDIES = {
             ],
           },
           {
-            tabLabel: "빈 칸만 채우기 (덮어쓰기 방지)",
+            tabLabel: "작성 중인 글 빈칸 채우기",
             img: "/shots/papyrus-gap-fill.webp",
-            alt: "비어 있는 칸만 요청해 채우는 빈 칸 채우기 화면",
-            caption: "<strong>비어 있는 칸만 채우기 (클릭 시 확대)</strong> — 이미 적어 둔 제목·개요는 요청 항목에서 제외해 기존 글을 건드리지 못하게 막습니다.",
-            meta: "Spring Boot · Gemini Structured Output · 되돌리기(Undo)",
-            title: "사람이 이미 적은 글은 건드리지 못하도록 비어 있는 칸만 추려 AI에 요청",
-            intro: "작성 중인 문서에서 빠진 항목만 채우고 싶을 때, 사람이 직접 다듬어 둔 제목이나 본문을 AI가 멋대로 고쳐 쓰지 못하도록 요청 구조부터 막은 기능입니다.",
+            alt: "작성 중인 문서에서 비어 있는 칸만 요청해 채우는 화면",
+            caption: "<strong>작성 중인 문서의 빈칸만 채우기 (클릭 시 확대)</strong> — 이미 적어 둔 제목·개요는 요청 스키마에서 빼서 기존 글을 덮어쓰지 못하게 막습니다.",
+            meta: "Spring Boot · 동적 요청 스키마 조립 · 되돌리기(Undo)",
+            title: "작성 중인 문서에서 사람이 이미 적은 칸은 요청 스키마에서 빼고 빈칸만 보완",
+            intro: "이미 일부 항목을 직접 작성해 둔 문서에서 아직 비어 있는 연도·요약·참여자 칸만 AI로 마저 채울 때, 기존에 다듬어 둔 글을 AI가 고쳐 쓰지 못하도록 막은 기능입니다.",
             points: [
               {
-                title: "말로만 “유지하라”고 하는 대신 비어 있는(<code>null</code>) 칸만 응답 항목에 포함",
-                desc: "전체 항목을 다 열어 두고 프롬프트로만 <em>“기존 값은 유지하라”</em>고 하면 다듬어 둔 문장까지 다시 써서 돌려줄 때가 있어, 현재 비어 있는 칸만 추려 매번 요청 스키마를 새로 만들어 기존 칸은 아예 반환할 수 없게 막았습니다.",
+                title: "프롬프트 지시 대신 현재 비어 있는(<code>null</code>) 칸만 응답 스키마에 포함",
+                desc: "전체 항목을 열어 두고 프롬프트로만 <em>“기존 값은 유지하라”</em>고 하면 적어 둔 문장까지 다시 써서 돌려줄 때가 있어, 서버에서 현재 비어 있는 칸만 추려 매번 요청 스키마를 새로 조립해 기존 칸은 아예 반환할 수 없게 막았습니다.",
               },
               {
                 title: "화면 확인 후 1클릭 되돌리기(<code>Undo</code>)와 긴 응답 잘림 분리 처리",
-                desc: "채워진 값을 DB에 곧바로 덮어쓰지 않고 화면에서 확인한 뒤 버튼 하나로 되돌릴 수 있게 했으며, 답변이 길어 중간에 잘린 경우는 모델 서버 장애와 구분해 처리해서 정확도 높은 상위 모델이 낮은 모델로 밀리지 않게 설계했습니다.",
+                desc: "채워진 값을 DB에 곧바로 덮어쓰지 않고 화면에서 비교·확인한 뒤 버튼 하나로 되돌릴 수 있게 했으며, 답변이 길어 중간에 잘린 경우는 모델 서버 장애와 구분해 처리해서 정확도 높은 상위 모델이 강등되지 않게 설계했습니다.",
               },
             ],
           },
           {
-            tabLabel: "실존 사건(E1~E60) 인과 추천",
+            tabLabel: "실존 사건 내 원인 추천",
             img: "/shots/papyrus-causal-ai.webp",
-            alt: "SQL 후보(E1~E60) 제한 원인 사건 추천 화면",
-            caption: "<strong>실존 후보 번호(<code>E1~E60</code>) 안에서만 고르는 인과 추천 (클릭 시 확대)</strong> — DB에 실제 있는 사건 번호와 이유만 받아 바로 연결합니다.",
+            alt: "DB 실존 후보 사건(E1~E60) 안에서만 고르는 원인 사건 추천 화면",
+            caption: "<strong>DB 실존 사건 후보(<code>E1~E60</code>) 내 인과 추천 (클릭 시 확대)</strong> — 실제 등록된 사건 번호와 이유만 받아 끊김 없이 링크를 연결합니다.",
             meta: "Spring Boot · MySQL 인접 사건 SQL 사전 조회 · Gemini API",
-            title: "없는 사건을 지어내지 못하도록 DB 실존 후보(E1~E60) 안에서만 선택",
-            intro: "현재 사건의 앞선 원인과 이후 파생 사건을 추천받을 때, DB에 실제로 등록된 사건으로만 바로 링크가 걸리도록 후보를 제한한 화면입니다.",
+            title: "DB에 없는 사건을 지어내지 못하도록 SQL로 먼저 추린 후보 안에서만 원인 추천",
+            intro: "편집 중인 사건의 앞선 원인과 이후 파생 사건을 연결할 때, AI가 DB에 없는 사건명을 지어내 링크가 끊기지 않도록 실제 등록된 사건 후보 안에서만 고르게 한 기능입니다.",
             points: [
               {
-                title: "자유 생성 대신 SQL로 먼저 추린 후보 번호(<code>E1~E60</code>)만 선택",
-                desc: "원인 사건을 자유롭게 적게 했더니 그럴듯하지만 DB에는 없는 사건 제목을 만들어 내서 링크를 걸 수 없었습니다. 호출 전에 SQL로 국가·분야·시기가 맞닿은 실존 사건 최대 60건을 먼저 뽑아 번호와 이유만 고르게 바꿨습니다.",
+                title: "자유 생성 대신 SQL로 먼저 추린 실존 후보 번호(<code>E1~E60</code>)만 선택",
+                desc: "원인 사건을 자유롭게 적게 했더니 그럴듯하지만 DB에는 없는 제목을 만들어 내 외래키로 연결할 수 없었습니다. AI 호출 전에 SQL로 국가·분야·시기가 맞닿은 실존 사건 최대 60건을 먼저 조회해 번호와 이유만 고르게 바꿨습니다.",
               },
               {
-                title: "추천 이유를 읽어 본 뒤 맞는 사건만 골라 연결",
-                desc: "자동으로 바로 저장하지 않고 후보마다 왜 원인과 결과인지 적힌 설명을 화면에서 확인한 뒤 원하는 항목만 체크해 양방향 관계로 반영합니다.",
+                title: "추천 이유를 읽어 본 뒤 맞는 사건만 골라 양방향 연결",
+                desc: "자동으로 바로 저장하지 않고 각 후보가 왜 원인과 결과인지 적힌 설명을 화면에서 확인한 뒤 원하는 항목만 체크해 양방향 인과 관계로 반영합니다.",
               },
             ],
           },
           {
-            tabLabel: "참전 군부대 분리 편성",
+            tabLabel: "참전 군부대 분리 배치",
             img: "/shots/papyrus-military-orbat.webp",
-            alt: "일반 조직과 분리된 참전 군부대 편성 화면",
-            caption: "<strong>참전 군부대 분리 편성 (클릭 시 확대)</strong> — 기업·국제기구와 성격이 다른 함대·사단을 전용 테이블로 분리해 양측 진영에 배치합니다.",
+            alt: "일반 기업·기구와 분리된 참전 군부대 진영 배치 화면",
+            caption: "<strong>참전 군부대 진영 배치 (클릭 시 확대)</strong> — 기업·국제기구와 성격이 다른 함대·사단을 전용 테이블로 분리해 양측 진영에 배치합니다.",
             meta: "Spring Data JPA · MySQL 군부대·진영 편성 테이블 분리",
-            title: "기업·국제기구와 성격이 다른 함대·사단을 군부대 전용 테이블로 분리해 배치",
-            intro: "전쟁·분쟁 기사에서 나오는 함대·사단·군단을 일반 기업이나 국제기구 목록과 섞지 않고, 소속 국가와 양측 교전 진영에 맞춰 따로 편성하는 구조입니다.",
+            title: "전쟁 기사의 함대·사단이 일반 기업 목록에 섞이지 않게 전용 테이블로 분리 배치",
+            intro: "전쟁·분쟁 문서에서 추출되는 함대·사단·군단을 일반 기업·국제기구 테이블과 섞지 않고, 소속 국가와 양측 교전 진영 아래로 바로 배치하는 기능입니다.",
             points: [
               {
                 title: "군종·상하위 편제·참전 진영을 담는 군부대 전용 테이블과 추출 칸 분리",
-                desc: "군부대는 일반 기업·기구와 달리 육·해·공 군종과 상하위 부대 관계, 어느 진영에 투입됐는지를 함께 다뤄야 합니다. 일반 조직 테이블과 분리해 전용 테이블과 AI 추출 항목을 따로 두어 진영 편성표로 바로 이어지게 설계했습니다.",
+                desc: "군부대는 일반 기업·기구와 달리 육·해·공 군종과 상하위 부대 관계, 어느 교전 진영에 투입됐는지를 함께 다뤄야 합니다. 일반 조직 테이블과 분리해 전용 테이블과 AI 추출 항목을 따로 두어 진영 전투서열표로 바로 이어지게 설계했습니다.",
               },
               {
                 title: "여러 나라에 똑같이 있는 부대 이름(<code>제1사단</code>)을 소속 국가별로 구분",
-                desc: "미국·독일·한국 등 여러 나라에 같은 이름의 <code>제1사단 · 제7함대</code>가 있어 이름만으로는 다른 나라 부대와 섞이기 쉽습니다. 소속 국가 연결과 국가명 표기 규칙을 함께 두어 각 나라 부대가 맞는 진영으로 들어가게 했습니다.",
+                desc: "미국·독일·한국 등 여러 나라에 같은 이름의 <code>제1사단 · 제7함대</code>가 있어 이름만으로는 다른 나라 부대와 섞이기 쉽습니다. 소속 국가 외래키와 국가명 표기 규칙을 함께 두어 각 나라 부대가 맞는 진영으로 들어가게 했습니다.",
               },
             ],
           },
           {
-            tabLabel: "개발 규칙 · 보안 설계",
+            tabLabel: "외부 AI 보안 · 개발 규칙",
             img: "/shots/papyrus-dev-worklog.webp",
-            alt: "개발 설계 이력 및 AI 통제·보안 구조 화면",
-            caption: "<strong>설계 이력 관리 화면 (클릭 시 확대)</strong> — 기능 추가 전 설계 검토 문서와 영향 범위를 기록하고 보안·테스트 기준을 점검합니다.",
-            meta: "Flyway · JUnit 5 · 권한 기본 차단 · 개인정보 마스킹",
-            title: "AI로 개발할 때 기존 코드가 깨지지 않게 세운 작업 순서와 외부 연동 보안 설계",
-            intro: "새 기능을 붙일 때 설계 검토 문서와 테스트 순서를 고정해 기존 구조를 지키고, 외부 AI 연동과 공개 운영에서 생길 수 있는 보안 위험을 함께 막은 구조입니다.",
+            alt: "외부 AI 연동 보안 및 설계 검토 이력 화면",
+            caption: "<strong>설계 검토 및 보안 점검 기록 (클릭 시 확대)</strong> — 외부 AI 전송 전 개인정보 마스킹, 조회·편집 API 경로 분리, 설계·테스트 순서를 통제합니다.",
+            meta: "권한 기본 차단(Fail-Closed) · 개인정보 마스킹 · API 경로 분리 · Flyway · JUnit 5",
+            title: "외부 AI 연동·공개 운영을 대비한 보안 설계와 기존 코드를 지키는 작업 규칙",
+            intro: "외부 AI API를 붙이고 서비스를 공개 운영할 때 생길 수 있는 개인정보 유출·과금 남용·정본 변조를 차단하고, AI 보조 코딩 시 기존 구조가 깨지지 않게 막은 기준입니다.",
             points: [
               {
-                title: "설계 문서 먼저 정리 → 기존 DB 이력 보존 → 공용 화면 부품 → 테스트 검증",
-                desc: "코드부터 바로 만들지 않고 기존 테이블 재사용 여부를 검토 문서로 먼저 정리한 뒤, 이미 적용된 <code>Flyway</code> DB 이력 수정 금지, 공용 모달 사용, 작은 단위 타입 검사와 <code>JUnit 5</code> 테스트 통과 후 반영하는 순서를 고정했습니다.",
+                title: "권한 기본 차단(<code>Fail-Closed</code>), 전송 전 개인정보 가림, 조회·편집 API 분리",
+                desc: "권한 조건이 누락되면 무조건 차단되도록 잡고 액세스 토큰 수명을 짧게(<code>15분</code> · DB 리프레시 회수) 두었으며, 외부 AI 전송 전 이메일·연락처·내부 식별자를 가리는 필터와 일반 조회 화면에서 편집·AI 호출 API 경로를 분리해 비용 유출과 DB 변조를 막았습니다.",
               },
               {
-                title: "권한 기본 차단, 외부 AI 전송 전 개인정보 가림, 조회·편집 API 경로 분리",
-                desc: "권한 확인 조건이 빠지면 무조건 차단되도록 기본 원칙을 잡고 로그인 토큰 수명을 짧게(<code>15분</code>) 두었으며, 외부 AI로 원문을 보내기 전 연락처·비공개 정보를 가리는 필터와 일반 조회 화면에서 편집·AI 호출 API를 분리하는 구조를 적용했습니다.",
+                title: "설계 검토 문서 선행 → <code>Flyway</code> 이력 보존 → <code>JUnit 5</code> 검증 고정",
+                desc: "코드부터 바로 생성하지 않고 기존 테이블 재사용 여부와 영향 범위를 설계 문서로 먼저 정리한 뒤, 이미 적용된 <code>Flyway</code> 마이그레이션 수정 금지와 작은 단위 타입 검사·<code>JUnit 5</code> 테스트 통과 후 반영하는 순서를 지켰습니다.",
               },
             ],
           },
@@ -727,13 +727,13 @@ const CASE_STUDIES = {
             tabLabel: "무중단 전환 후 전체 아키텍처",
             svg: BODUMCARE_ARCH_SVG,
             caption: "<strong>전환 후 멀티 앱 · 사내 Verdaccio · 물리 DB 3종 분리 · K8s 무중단 아키텍처</strong>",
-            meta: "/api/v2 경로 분기 · NestJS (api · biz-api) · MariaDB 3개 물리 DB 분리",
+            meta: "/api/v2 경로 분기 · 요양·회계 NestJS 서버 · MariaDB 3개 물리 DB 분리",
             title: "매일 센터가 쓰는 서비스를 멈추지 않고 옮긴 경로 분기와 DB 분리 구조",
             intro: "전국 요양기관이 매일 출결·돌봄 기록과 청구를 처리하는 서비스라 개발을 멈추고 처음부터 다시 짜는 방식은 선택할 수 없었습니다.",
             points: [
               {
                 title: "기존 PHP와 <code>/api/v2</code> <code>NestJS</code> 공존으로 운영 중단 없는 이관",
-                desc: "앞단 라우팅에서 <code>/api/v2/*</code> 요청만 새 <code>NestJS</code> 서버로 보내도록 길을 터 두고, 모바일 확장이 급하거나 수정이 잦은 송영·공단 청구·회계 도메인부터 순차적으로 옮겨 기존 센터 업무가 끊기지 않게 했습니다.",
+                desc: "앞단 라우팅에서 <code>/api/v2/*</code> 요청만 새 <code>NestJS</code> 서버로 보내도록 길을 터 두고, 모바일 확장이 급하거나 수정이 잦은 등·하원 출결(송영)·공단 청구·회계 도메인부터 순차적으로 옮겨 기존 센터 업무가 끊기지 않게 했습니다.",
               },
               {
                 title: "성격이 다른 데이터를 3개 물리 MariaDB로 분리",
@@ -824,27 +824,27 @@ const CASE_STUDIES = {
                 desc: "보호자 앱·스마트 재활 테이블·세무 파트너 웹·백오피스별로 JWT 전략과 토큰 갱신을 분리하고, 파트너 웹은 컨트롤러에 붙인 <code>@MenuId</code>를 서버 가드(<code>Reflector</code>)에서 검사해 권한 없는 메뉴 API 호출을 차단했습니다.",
               },
               {
-                title: "별도 물리 DB에 쌓이는 스마트 측정 키오스크·재활 기록 통합",
-                desc: "외부 혈압·체온 키오스크와 스마트 인지 테이블, 보행 근력 평가(<code>TUG</code>) 전용 물리 DB를 센터 메인 DB 어르신 계정과 매핑해, 기기에서 잰 데이터가 간호 일지와 보호자 앱 건강 리포트에 바로 이어지게 연결했습니다.",
+                title: "별도 물리 DB에 쌓이는 스마트 측정 키오스크·보행 재활 기록 통합",
+                desc: "외부 혈압·체온 키오스크와 스마트 인지 재활 기기, 보행 근력 평가 기기 전용 물리 DB를 센터 메인 DB 어르신 계정과 매핑해, 기기에서 잰 데이터가 간호 일지와 보호자 앱 건강 리포트에 바로 이어지게 연결했습니다.",
               },
             ],
           },
           {
             tabLabel: "건보공단 엑셀 4종 양방향 연동",
             img: "/shots/bodum-nhis-sync.webp",
-            alt: "국민건강보험공단 업무포털 계약자 엑셀 연동 안내 화면",
-            caption: "<strong>건보공단(롱텀) 4종 엑셀 양방향 연동 (클릭 시 확대)</strong> — 오픈 API가 없는 공단 포털의 구·신양식 엑셀을 자동 판별해 동기화합니다.",
-            meta: "건보공단 4대 서식 파서·생성기 · 단건 승하차 PATCH · 이중 자필 전자동의서",
+            alt: "국민건강보험공단 장기요양 업무포털 계약자 엑셀 연동 안내 화면",
+            caption: "<strong>건보공단 장기요양 포털 4종 엑셀 양방향 연동 (클릭 시 확대)</strong> — 오픈 API가 없는 공단 포털의 구·신양식 엑셀을 자동 판별해 동기화합니다.",
+            meta: "건보공단 4대 서식 파서·생성기 · 등·하원 단건 승하차 PATCH · 이중 자필 전자동의서",
             title: "오픈 API 없는 건보공단 서식 이중 입력 해소와 현장 동시 입력 충돌 해결",
-            intro: "건보공단 포털(롱텀)은 외부 연동 API를 제공하지 않아 사회복지사가 공단과 ERP 양쪽에 똑같은 일정과 수급자 정보를 두 번 입력하던 문제를 푼 기능입니다.",
+            intro: "국민건강보험공단 장기요양 업무포털은 외부 연동 API를 제공하지 않아 사회복지사가 공단과 ERP 양쪽에 똑같은 일정과 수급자 정보를 두 번 입력하던 문제를 푼 기능입니다.",
             points: [
               {
                 title: "공단 구·신양식 헤더 자동 판별과 4종 서식 양방향 연동",
                 desc: "공단 포털의 계약자·청구상세·급여계획·근무일정표 엑셀 양식이 개편될 때도 헤더 구성을 보고 구/신양식을 자동 구분해 읽고, 센터 일정도 공단 업로드용 파일로 바로 내보내게 구현했습니다.",
               },
               {
-                title: "동시 클릭 시 덮어쓰이던 차량 승하차 API 분리와 전자동의서",
-                desc: "여러 차량 동승자가 동시에 승하차를 누를 때 전체 배열이 덮어써지던 문제를 단건 <code>PATCH</code> API로 쪼개 보호자 알림과 이었고, 종이로 받던 개인정보 동의서는 직원 앱에서 수급자·보호자 이중 서명을 받아 보관하게 바꿨습니다.",
+                title: "동시 클릭 시 덮어쓰이던 등·하원 차량(송영) 승하차 API 분리와 전자동의서",
+                desc: "어르신 등·하원 차량 동승 직원이 동시에 승하차를 누를 때 전체 배열이 덮어써지던 문제를 단건 <code>PATCH</code> API로 쪼개 보호자 알림과 이었고, 종이로 받던 개인정보 동의서는 직원 앱에서 수급자·보호자 이중 서명을 받아 보관하게 바꿨습니다.",
               },
             ],
           },
@@ -907,8 +907,8 @@ const CASE_STUDIES = {
                 desc: "신규 기능 일정이 계속 도는 상황에서 올스톱 리팩터링은 불가능해, 배포할 때마다 남은 타입·린트 오류 수를 문서에 기록하며 건드리는 도메인부터 꾸준히 줄여 7개월 만에 타입 에러 약 1,000건과 린트 에러 700여 건을 정리했습니다.",
               },
               {
-                title: "모호한 이름과 원본 데이터 변이를 막는 팀 린트 규칙 정착",
-                desc: "<code>info·data</code> 같은 모호한 변수명이나 배열·객체 원본을 직접 바꾸는 코드를 공용 린트 규칙으로 막아 이후 새 코드에서 같은 문제가 다시 쌓이지 않게 했습니다.",
+                title: "런타임 흰 화면 오류 사전 차단과 원본 변이를 막는 린트 규칙 정착",
+                desc: "잘못된 필드 참조로 운영 중 화면이 멈추던 런타임 오류를 빌드 단계에서 미리 잡게 바꿨고, <code>info·data</code> 같은 모호한 변수명이나 배열·객체 원본을 직접 변이시키는 코드를 공용 린트 규칙으로 막아 재발을 차단했습니다.",
               },
             ],
           },
@@ -936,7 +936,7 @@ const CASE_STUDIES = {
             img: "/shots/bodum-vector-pdf.webp",
             alt: "법정 서식 벡터 PDF 출력물",
             caption: "<strong>벡터 PDF로 옮긴 법정 서식 출력물 (클릭 시 확대)</strong> — 직인·표 경계가 밀리지 않고 좀비 프로세스 없이 일괄 출력됩니다.",
-            meta: "Next.js @react-pdf/renderer · AES-256-GCM · iron-session BFF · ULID + 429 잠금",
+            meta: "Next.js @react-pdf/renderer · AES-256-GCM · 서버 암호화 쿠키(iron-session) · ULID + 429 잠금",
             title: "장애가 잦던 구형 PDF 출력기 단계 전환과 어르신·종사자 민감정보 보호",
             intro: "구형 PHP에서 40여 종 문서를 가상 화면(wkhtmltopdf)으로 찍어내며 생기던 좀비 프로세스와 직인 밀림을 고치고, 의료·급여 개인정보 보호를 강화한 작업입니다.",
             points: [
@@ -946,7 +946,7 @@ const CASE_STUDIES = {
               },
               {
                 title: "주민번호 암호화·기본 마스킹과 비로그인 알림톡 명세서 보호",
-                desc: "주민번호는 <code>AES-256-GCM</code> 암호화와 조회 기본 마스킹을 걸고, 어드민 토큰은 <code>iron-session</code> 서버 쿠키에 격리했으며 알림톡 급여명세서 링크는 <code>ULID</code>와 생년월일 5회 오류 잠금(<code>HTTP 429</code>)을 적용했습니다.",
+                desc: "주민번호는 <code>AES-256-GCM</code> 암호화와 조회 기본 마스킹을 걸고, 관리자 토큰은 브라우저 노출이 없는 서버 측 암호화 쿠키(<code>iron-session</code>)에 격리했으며 알림톡 급여명세서 링크는 <code>ULID</code>와 생년월일 5회 오류 잠금(<code>HTTP 429</code>)을 적용했습니다.",
               },
             ],
           },
@@ -975,13 +975,13 @@ const CASE_STUDIES = {
             img: "/shots/bodum-biz-dashboard.webp",
             alt: "보듬케어 비즈 통합 대시보드 화면",
             caption: "<strong>보듬케어 비즈 통합 대시보드 (클릭 시 확대)</strong> — 인건비 의무 지출비율, W4C 회계 전송, 원천세·4대보험 신고 현황을 한곳에서 다룹니다.",
-            meta: "NestJS (biz-api) · Prisma · React 19 (partner, FSD) · @biz/api-sdk",
+            meta: "NestJS · Prisma · React 19 · @biz/api-sdk",
             title: "요양기관과 세무대행사가 함께 쓰는 회계·세무·4대보험 플랫폼 단독 구축",
-            intro: "요양기관 원장님과 여러 기관을 맡아 기장하는 세무·노무 대행 파트너가 예결산·통장 전표·원천세·연말정산·4대보험·정부 보고까지 처리하는 플랫폼입니다.",
+            intro: "기존 서비스는 돌봄 기록과 공단 청구만 다루고 기관 회계·급여·세무 신고는 엑셀이나 외부 프로그램으로 따로 처리해야 해서, 이를 한곳에서 끝내도록 새로 단독 구축한 플랫폼입니다.",
             points: [
               {
-                title: "외주 초기 프로토타입 이후 백엔드와 세무대행 웹 전 과정 직접 구축",
-                desc: "초기 프로토타입 이후 사내 개발을 전담해 예결산·결의서·원천세·연말정산·4대보험(취득·상실·보수총액) 서버(<code>biz-api</code>)와 다수 기관을 일괄 기장하는 파트너 웹(<code>partner</code>)을 직접 구축했습니다.",
+                title: "외주 초기 시안 이후 회계·세무 백엔드와 세무대행 웹 전 과정 직접 구축",
+                desc: "초기 화면 시안 이후 사내 개발을 전담해 예결산·결의서·원천세·연말정산·4대보험(취득·상실·보수총액) 백엔드 서버와 여러 요양기관을 한꺼번에 맡아 기장하는 세무대행 파트너 웹을 직접 구축했습니다.",
               },
               {
                 title: "<code>@biz/api-sdk</code>로 회계·세무 화면과 서버 타입 일치",
@@ -1049,7 +1049,7 @@ const CASE_STUDIES = {
               },
               {
                 title: "인증서 비밀번호 <code>AES</code> 암호화 보관과 조회 응답 평문 차단",
-                desc: "<code>biz-api</code>에서는 인증서 비밀번호와 만료일만 받아 랜덤 IV 기반 <code>AES</code>로 암호화해 저장하고, 일반 화면 조회 API에서는 비밀번호 평문이 절대 내려가지 않도록 권한과 경로를 분리했습니다.",
+                desc: "회계 백엔드에서는 인증서 비밀번호와 만료일만 받아 랜덤 IV 기반 <code>AES</code>로 암호화해 저장하고, 일반 화면 조회 API에서는 비밀번호 평문이 절대 내려가지 않도록 권한과 경로를 분리했습니다.",
               },
             ],
           },
@@ -1183,8 +1183,8 @@ const CASE_STUDIES = {
                 desc: "단말기 개편 전후 엑셀 원장을 모두 읽게 만들고, 하루에 국비와 시도·시군구비 바우처를 함께 썼을 때 전체 근무일수 중복은 빼면서도 지방비 근무일수가 <code>0일</code>로 사라지지 않도록 노무 자문사와 우선순위 규칙 및 과오반납 차감을 확정해 반영했습니다.",
               },
               {
-                title: "자정 경계 야간(<code>22~06시</code>)·휴일 근무 시간 절단과 공휴일 4가지 분기",
-                desc: "<code>휴일 밤 21시~익일 04시</code>처럼 날짜를 넘기는 근무를 시간대별로 잘라 가산 시간을 구하고, 유급휴일 계획표 대조(<code>계획 유/무 × 실제 근무 유/무</code> 4가지), 주휴·연차를 반영해 바우처 지급액 대비 법정수당 차액을 계산했습니다.",
+                title: "자정을 넘기는 야간·휴일 근무 시간 분리와 바우처 대비 법정수당 차액 산출",
+                desc: "<code>휴일 밤 9시~다음 날 새벽 4시</code>처럼 날짜를 넘기는 근무를 자정 기준으로 쪼개 야간(<code>22~06시</code>)·휴일 가산 시간을 각각 구하고, 유급휴일 근무 계획표와 실제 출근 여부를 대조해 바우처 수입 대비 법정수당 차액을 계산했습니다.",
               },
             ],
           },

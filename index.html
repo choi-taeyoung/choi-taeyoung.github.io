@@ -273,7 +273,7 @@
               </div>
               <p class="section-meta">개인 프로젝트 · 1인 기획 · 데이터 모델링 · 풀스택 개발 (2025.12 ~ 진행 중)</p>
               <p class="section-text">위키나 뉴스로 역사 사건이나 국제 정세·산업 이슈를 찾아보면 정보가 문서 단위 줄글로 흩어져 있습니다. 그 시점에 누가 각국을 이끌었고 어느 정당이 집권했으며 국경은 어땠는지, 사건에 어떤 나라와 기업·부대가 어떤 역할로 참여했고 무엇이 원인과 결과로 이어졌는지 알려면 탭을 수십 개 열어 직접 이어 붙여야 했습니다.</p>
-              <p class="section-text"><strong>Papyrus</strong>는 국가·사건·인물·조직(정당·기업·군부대)을 기간과 역할이 있는 관계로 연결한 아카이브입니다. 예를 들어 전쟁이나 국제 분쟁 하나를 열면 참여국별 역할(<code>주도·중재·피해</code>)과 당시 각국 정상을 나란히 비교하고, 원인이 된 앞선 조약부터 영토 변화와 이후 파생 사건까지 바로 이어서 볼 수 있습니다. 국가에는 통치자·내각·정당·영토 변천·과거 국가 계보·지리·조약·경제를, 사건에는 상위 흐름 위치·참여국 역할·개전 원인·전력 비교·인과 흐름을 담았고, 인물에는 가계도와 촌수뿐 아니라 <strong>친밀도·신뢰·권력 관계와 시기별 변화까지 직접 조정하는 인간관계</strong>, 생애 이동 지도와 동시대 인물 비교를 함께 담았습니다.</p>
+              <p class="section-text"><strong>Papyrus</strong>는 국가·사건·인물·조직(정당·기업·군부대)을 기간과 역할이 있는 관계로 연결한 아카이브입니다. 예를 들어 전쟁이나 국제 분쟁 하나를 열면 참여국별 역할(<code>주도·중재·피해</code>)과 당시 각국 정상을 나란히 비교하고, 원인이 된 앞선 조약부터 영토 변화와 이후 파생 사건까지 바로 이어서 볼 수 있습니다. 국가에는 통치자·내각·정당·영토 변천·과거 국가 계보·지리·조약·경제를, 사건에는 전체 전쟁 내 진행 위치·참여국 역할·개전 경위·전력 비교·인과 흐름을 담았고, 인물에는 가계도와 촌수뿐 아니라 <strong>친밀도·신뢰·권력 관계와 시기별 변화까지 직접 조정하는 인간관계</strong>, 생애 이동 지도와 동시대 인물 비교를 함께 담았습니다.</p>
               <p class="section-text">새 데이터를 넣을 때마다 기존 국가·인물·사건·조직 수십 건을 찾아 연결하는 일이 가장 큰 병목이었습니다. 그래서 기사·위키 원문을 넣으면 AI가 초안을 채우고, 기존 데이터와의 연결은 서버 코드가 <strong>실존 ID 존재 여부와 한·영 표기 대조, 동명이인·부자(Jr.) 구분, 사건 연도와 국가 존속 기간 호환 여부, 이미 작성된 칸 보호</strong>를 다시 검증한 뒤에만 저장되는 입력 보조 AI를 함께 만들었습니다.</p>
 
               <div class="project-showcase">
@@ -315,12 +315,12 @@
                   <a class="project-figure-link" href="/shots/papyrus-event-actors.webp" aria-label="사건 상세 참여국 역할 및 당시 각국 수장 비교 화면 크게 보기">
                     <img src="/shots/papyrus-event-actors.webp" width="2366" height="1507" loading="lazy" decoding="async" alt="2025 이란-이스라엘 12일 전쟁 사건 상세 화면. 주도국·중재국·관찰국·피해국 역할 분리와 참여국 5곳의 당시 수장 비교, 소속 인물 목록이 표시된다." />
                   </a>
-                  <figcaption><strong>사건 참여국 역할 · 당시 수장 비교 · 개전/전력</strong> — 참여국을 <code>주도 · 중재 · 관찰 · 피해</code> 역할과 국가별 인물로 나누고, 그 시점 각국 수장 동시 비교와 개전 원장·양측 전력 비교 그래프까지 연결합니다.</figcaption>
+                  <figcaption><strong>사건 참여국 역할 · 당시 수장 비교 · 참전 경위/전력</strong> — 참여국을 <code>주도 · 중재 · 관찰 · 피해</code> 역할과 국가별 인물로 나누고, 그 시점 각국 수장 동시 비교와 참전 경위·양측 전력 비교 그래프까지 연결합니다.</figcaption>
                 </figure>
               </div>
 
               <ul class="section-list">
-                <li><strong>같은 데이터를 여러 각도의 화면으로 풀어내는 설계</strong> — 연도를 바꾸면 당시 영토·통치자·전쟁선이 함께 바뀌는 정세 지도와 <code>Three.js</code>로 직접 그린 3D 지구본, 국가 통치·내각·정당·영토 변천·조약, 사건별 당시 정상 비교·전력 그래프·3D 전투 흐름도, 다중 배우자·입양 촌수 가계도와 <strong>친밀도·신뢰·권력·격식 및 시기별 변화를 남기는 인간관계</strong>까지 한 데이터를 다양한 시점으로 볼 수 있게 구현했습니다. 데이터가 수백 건씩 몰리는 화면도 끊기지 않도록 묶음 조회(<code>IN</code>)·조회 상한(<code>60건</code>)·고정 탭바(<code>Layout Route</code>)로 응답과 화면 전환을 다듬었습니다.</li>
+                <li><strong>같은 데이터를 여러 각도의 화면으로 풀어내는 설계</strong> — 연도를 바꾸면 당시 영토·통치자·전쟁선이 함께 바뀌는 정세 지도와 <code>Three.js</code>로 직접 그린 3D 지구본, 국가 통치·내각·정당·영토 변천·조약, 사건별 당시 정상 비교·전력 그래프·3D 전투 흐름도, 재혼·입양까지 재귀 좌표 수식으로 정렬한 촌수 가계도와 <strong>친밀도·신뢰·권력·격식 및 시기별 변화를 남기는 인간관계</strong>까지 한 데이터를 다양한 시점으로 볼 수 있게 구현했습니다. 데이터가 수백 건씩 몰리는 화면도 끊기지 않도록 묶음 조회(<code>IN</code>)·조회 상한(<code>60건</code>)·고정 탭바(<code>Layout Route</code>)로 응답과 화면 전환을 다듬었습니다.</li>
                 <li><strong>수작업을 줄이되 오연결과 덮어쓰기를 서버가 막는 AI 활용</strong> — 연결 구조가 촘촘할수록 사람이 수십 개 항목을 일일이 찾아 잇기 힘들어 입력 보조 AI를 붙이되, 프롬프트에만 맡기지 않고 서버 검증 단계를 두었습니다. 이미 작성한 칸은 요청에서 빼서 기존 글을 덮어쓰지 못하게 막고, 인물·시대별 동명 국가·원인 사건(<code>E1~E60</code>)은 표기·존속 연도·실존 후보를 대조해 애매하면 검토 후보로 보류하며, 미등록 인물·조직은 화면 이탈 없이 중첩 초안 모달로 바로 생성해 이어 줍니다. <code>10~25초</code> 걸리는 외부 호출은 DB 트랜잭션 밖으로 분리하고 한도 초과 시 대체 모델로 자동 우회하게 만들었습니다.</li>
                 <li><strong>외부 AI 연동과 공개 운영까지 고려한 보안·데이터 보호</strong> — 기능을 붙이는 데 그치지 않고 AI 도입과 외부 공개 시의 보안 위험을 설계 단계부터 함께 챙겼습니다. 권한 확인 조건이 비어 있으면 무조건 차단(<code>Fail-Closed</code>)되도록 잡고 로그인 토큰 수명을 짧게(<code>15분</code> · DB 리프레시 회수) 두었으며, 외부 AI로 원문을 보내기 전 연락처·비공개 정보를 가리는 필터, 일반 조회 화면과 편집·AI 호출 API의 경로 분리(임의 호출 비용 유출·정본 DB 변조 방지), 환경변수 분리 원칙을 적용했습니다.</li>
               </ul>
@@ -364,14 +364,14 @@
                 <span class="project-tagline">노인장기요양 기관 통합 운영 B2B SaaS (웹 · 모바일 앱 · 공단 청구 · 전자문서)</span>
               </div>
               <p class="section-meta">㈜엠게임 개발팀 대리 · 2023.04 ~ 2025.11 (2년 8개월) · <a class="section-link" href="https://www.bodumcare.com" target="_blank" rel="noopener">bodumcare.com</a></p>
-              <p class="section-text">주야간보호·방문요양 기관의 송영 출결, 현장 요양·간호 기록, 건보공단 급여 청구, 보호자 소통 앱, 법정 전자문서를 통합 운영하는 B2B SaaS입니다. 합류 당시에는 프레임워크 없는 <code>PHP</code> + Git 밖 <strong>DB 프로시저(580여 개)</strong> + <code>React(JS)</code> 단일 웹으로만 운영되어, <strong>전체에 어떤 프로시저가 있는지·누가 언제 바꿨는지조차 알 수 없고 장애가 나도 롤백·영향도 추적·자동 테스트가 불가능</strong>했습니다. 여기에 도메인에 묶인 PHP 파일 세션과 매주 목요일 90분 점검 배포까지 겹쳐 모바일 앱과 회계 서비스 확장이 막혀 있었습니다.</p>
+              <p class="section-text">주야간보호·방문요양 기관의 어르신 등·하원 차량 출결(송영), 현장 요양·간호 기록, 건보공단 급여 청구, 보호자 소통 앱, 법정 전자문서를 통합 운영하는 B2B SaaS입니다. 합류 당시에는 프레임워크 없는 <code>PHP</code> + Git 밖 <strong>DB 프로시저(580여 개)</strong> + <code>React(JS)</code> 단일 웹으로만 운영되어, <strong>전체에 어떤 프로시저가 있는지·누가 언제 바꿨는지조차 알 수 없고 장애가 나도 롤백·영향도 추적·자동 테스트가 불가능</strong>했습니다. 여기에 도메인에 묶인 PHP 파일 세션과 매주 목요일 90분 점검 배포까지 겹쳐 모바일 앱과 회계 서비스 확장이 막혀 있었습니다.</p>
               <p class="section-text">매일 센터가 사용하는 운영을 멈추지 않기 위해 DB 속 프로시저를 단일 코드 파일로 끌어내 형상관리부터 잡은 뒤, <code>/api/v2</code> 경로 분기로 <em><code>NestJS(TypeScript)</code> 백엔드 서버를 도입</em>해 핵심 도메인부터 단계 전환했습니다. 나아가 <strong>서버 API만 만들면 각 프론트·모바일 앱이 별도 통신 코드(<code>axios/fetch</code>) 없이 함수 하나로 호출하는 자동 SDK</strong>와 이를 연쇄 빌드·검증하는 <strong><code>Nx</code> 모노레포</strong>, 외주 코드 보호용 사내 <code>Verdaccio</code>, 원클릭 로컬·DB 관리 도구, Kubernetes 무중단 배포까지 확장했습니다.</p>
 
               <div class="project-showcase">
                 <div class="showcase-tabs" role="tablist" aria-label="보듬케어 대표 화면 전환">
                   <button type="button" class="showcase-tab is-active" role="tab" aria-selected="true">센터 통합 운영 ERP</button>
                   <button type="button" class="showcase-tab" role="tab" aria-selected="false">현장 직원 · 보호자 모바일 앱</button>
-                  <button type="button" class="showcase-tab" role="tab" aria-selected="false">송영·공단 서식 양방향 연동</button>
+                  <button type="button" class="showcase-tab" role="tab" aria-selected="false">출결(송영)·공단 서식 연동</button>
                 </div>
 
                 <figure class="showcase-slide is-active">
@@ -383,7 +383,7 @@
 
                 <figure class="showcase-slide" hidden>
                   <a class="project-figure-link" href="/shots/bodum-mobile-suite.webp" aria-label="보듬케어 현장 직원 및 보호자 모바일 앱 화면 크게 보기">
-                    <img src="/shots/bodum-mobile-suite.webp" width="1560" height="980" loading="lazy" decoding="async" alt="보듬케어 모바일 앱 3종 화면. 좌측부터 현장 직원 요양급여제공기록 앱, 보호자 차량 탑승·건강정보 앱, 보행 근력 TUG 재활 데이터 화면이다." />
+                    <img src="/shots/bodum-mobile-suite.webp" width="1560" height="980" loading="lazy" decoding="async" alt="보듬케어 모바일 앱 3종 화면. 좌측부터 현장 직원 요양급여제공기록 앱, 보호자 차량 탑승·건강정보 앱, 보행 근력 평가 재활 데이터 화면이다." />
                   </a>
                   <figcaption><strong>현장 직원 · 보호자 · 보행 재활 모바일 앱</strong> — 단일 타입 SDK(<code>@bodumcare/api-sdk</code>)와 독립 JWT로 웹 ERP와 실시간 연동되는 모바일 제품군입니다.</figcaption>
                 </figure>
@@ -392,7 +392,7 @@
                   <a class="project-figure-link" href="/shots/bodumcare.webp" aria-label="보듬케어 송영 및 공단 일정 동기화 화면 크게 보기">
                     <img src="/shots/bodumcare.webp" width="1610" height="889" loading="lazy" decoding="async" alt="보듬케어 이동 관리 서비스 화면. 수급자 목록과 월간 일정 캘린더, 공단 일정 업로드 기능이 배치되어 있다." />
                   </a>
-                  <figcaption><strong>송영 관리와 공단 엑셀 서식 양방향 연동</strong> — 오픈 API가 없는 건보공단 엑셀 서식 4종을 자동 판별해 이중 입력을 없앴습니다(개인정보 열 가림 처리).</figcaption>
+                  <figcaption><strong>등·하원 이동 관리와 공단 엑셀 서식 양방향 연동</strong> — 오픈 API가 없는 건보공단 엑셀 서식 4종을 자동 판별해 이중 입력을 없앴습니다(개인정보 열 가림 처리).</figcaption>
                 </figure>
               </div>
 
@@ -440,8 +440,8 @@
                 <h3 class="project-title">보듬케어 비즈</h3>
                 <span class="project-tagline">사회복지 회계·원천세·4대보험 플랫폼 단독 구축 및 W4C 인증</span>
               </div>
-              <p class="section-meta">㈜엠게임 · 2025.02 ~ 2025.11 · 백엔드(<code>biz-api</code>) + 세무 파트너·가이드 웹(<code>partner · bas</code>) 단독 전담</p>
-              <p class="section-text">외주 초기 시안만 있던 상태에서 사내 개발을 단독으로 맡아, 세법·사회복지 재무회계 규칙 검토부터 서버·클라이언트 구축, 금융·홈택스 연동, <em>보건복지부 차세대 사회서비스정보시스템(W4C) 27개 항목 공식 적합 인증</em>까지 전 과정을 직접 구축했습니다.</p>
+              <p class="section-meta">㈜엠게임 · 2025.02 ~ 2025.11 · 회계·세무 백엔드 서버 + 세무대행 기장·안내 웹 단독 전담</p>
+              <p class="section-text">기존 보듬케어는 돌봄 기록과 공단 청구만 다루고 기관 회계·급여·세무 신고는 엑셀이나 외부 프로그램으로 따로 처리해야 했습니다. 이를 한 플랫폼에서 끝내도록 외주 초기 화면 시안만 있던 상태에서 사내 개발을 단독으로 맡아, 세법·사회복지 재무회계 규칙 검토부터 서버·세무대행 웹 구축, 금융·홈택스 연동, <em>보건복지부 차세대 사회서비스정보시스템(W4C) 27개 항목 공식 적합 인증</em>까지 전 과정을 직접 구축했습니다.</p>
 
               <div class="project-showcase">
                 <div class="showcase-tabs" role="tablist" aria-label="보듬케어 비즈 대표 화면 전환">
@@ -473,8 +473,8 @@
               </div>
 
               <ul class="section-list">
-                <li><strong>요양기관·세무대행 통합 플랫폼 단독 구축 및 바로빌 회계장부 연동</strong> — 초기 시안 이후 개발을 전담해 예결산·통장·결의서·원천세·연말정산·4대보험 백엔드(<code>biz-api</code>)와 여러 기관을 일괄 기장하는 세무 파트너 웹(<code>partner</code>, React FSD + <code>@biz/api-sdk</code>)을 구축했습니다. 오픈뱅킹 직연동의 전자금융 인허가·장기 심사 절차를 미리 확인해 바로빌 SOAP 3종(계좌·세금계산서·현금영수증) 중계로 방향을 바꿔 중복 전표 없이 사회복지 계정과목(<code>관·항·목·세목</code>) 결의서·원장으로 이어지게 연결했습니다.</li>
-                <li><strong>Node.js에서 구동할 수 없는 보안 모듈을 위해 분리한 <code>Java 21 · Tomcat 11</code> 공동인증서 서버</strong> — 기관별 공동인증서(<code>.pfx</code>) 전자서명 검증과 수집에 필요한 인증기관 서버 보안툴킷이 Java + 리눅스 C 라이브러리(<code>JNI</code>) 전용이라 <code>NestJS</code> 안에서는 실행할 수 없었습니다. <code>Java 21 + Maven + Tomcat 11</code> 기반 서블릿 서버를 별도 Docker 컨테이너로 직접 개발해 전자서명 검증과 파일 보관을 처리하고 <code>biz-api</code>의 암호화·만료 관리와 연동했습니다.</li>
+                <li><strong>요양기관·세무대행 통합 플랫폼 단독 구축 및 바로빌 회계장부 연동</strong> — 초기 시안 이후 개발을 전담해 예결산·통장·결의서·원천세·연말정산·4대보험 백엔드 서버와 여러 기관을 일괄 기장하는 세무대행 파트너 웹(React + <code>@biz/api-sdk</code>)을 구축했습니다. 오픈뱅킹 직연동의 전자금융 인허가·장기 심사 절차를 미리 확인해 바로빌 SOAP 3종(계좌·세금계산서·현금영수증) 중계로 방향을 바꿔 중복 전표 없이 사회복지 계정과목(<code>관·항·목·세목</code>) 결의서·원장으로 이어지게 연결했습니다.</li>
+                <li><strong>Node.js에서 구동할 수 없는 보안 모듈을 위해 분리한 <code>Java 21 · Tomcat 11</code> 공동인증서 서버</strong> — 기관별 공동인증서(<code>.pfx</code>) 전자서명 검증과 수집에 필요한 인증기관 서버 보안툴킷이 Java + 리눅스 C 라이브러리(<code>JNI</code>) 전용이라 <code>NestJS</code> 안에서는 실행할 수 없었습니다. <code>Java 21 + Maven + Tomcat 11</code> 기반 서블릿 서버를 별도 Docker 컨테이너로 직접 개발해 전자서명 검증과 파일 보관을 처리하고 회계 백엔드의 암호화·만료 관리와 연동했습니다.</li>
                 <li><strong>가이드 누락 항목과 암호화 규격을 잡아낸 보건복지부 W4C 27개 표준연계 인증</strong> — 회계·인사 27개 정부 연계 SOAP 모듈과 전송 전 사전 검증 API를 구축하면서, 오류 시 라이브러리가 버리던 원시 <code>Fault XML</code> 복원 파서와 정부 수신 규격에 맞는 <code>ARIA-256</code> 공백 패딩 암호화를 직접 구현해 27개 테스트 전 항목 공식 적합 판정을 받았습니다.</li>
               </ul>
 
@@ -499,7 +499,7 @@
                 <li>TypeScript</li>
                 <li>NestJS · Prisma</li>
                 <li>Java 21 · Tomcat 11</li>
-                <li>React (FSD)</li>
+                <li>React</li>
                 <li>ARIA-256 · SOAP</li>
                 <li>바로빌 · W4C</li>
               </ul>
@@ -599,7 +599,7 @@
               <ul class="section-list">
                 <li><strong>동아대학교 취업지원실 통합 포털(PM 겸임) &amp; 발전기금</strong> — 동반 학생 학번 확인과 노쇼 제재가 들어간 스터디룸 예약, 정원 마감 시 대기접수로 자동 전환되는 비교과·취업상담 신청, 외부 취업 솔루션 연동과 교내 학사 Oracle DB·SSO 로그인을 구축했습니다. 학교 측이 요청한 채용 정보 화면은 워크넷 OpenAPI가 실제 제공하는 항목을 전부 확인한 뒤 구현 가능한 범위로 역제안해 일정을 맞췄습니다.</li>
                 <li><strong>렌쿠(<code>rencu</code>) 다단계 상품 판매 쇼핑몰 &amp; 직급·라인별 수당 정산</strong> — 가전 렌탈·일시불 다단계 판매원용 쇼핑몰에서 개인 판매·직계 모집 인원·5개월 연속 팀 실적을 함께 따지는 4단계 직급(<code>VIP ~ AVENUEL</code>) 승격 판정을 구현했습니다. 주문 건마다 상위 추천 라인 조합에 따라 직접 판매 수당과 상위 직급 차액·팀 성과금(5%)이 나뉘어 정산되게 설계하고, 본인이 모집한 하위 추천 계보의 매출만 조회되도록 권한을 나누며 시점별 수수료율 이력 분리를 적용했습니다.</li>
-                <li><strong>일가다(바우처 노무·급여 정산) · 파인케어(세무 ERP) 외 7건</strong> — 장애인활동지원 등 사회서비스 바우처 결제 원장(구·신규 단말기 양식)을 파싱해 국비·지방비 중복 근무일수와 자정을 넘기는 야간(<code>22~06시</code>)·휴일 시간을 분리 집계하고, 유급휴일 근무계획표 대조(<code>근무↔미근무</code> 4분기) 기반 <strong>바우처 지급액 vs 근로기준법 법정제수당 차액·4대보험·사업주 수익 시뮬레이션(일가다)</strong>과 원천징수 기장 ERP(파인케어)를 구축했습니다. 이 사회서비스 정산 경험이 이후 보듬케어·보듬케어 비즈를 설계하는 밑바탕이 됐습니다.</li>
+                <li><strong>일가다(바우처 노무·급여 정산) · 파인케어(세무 ERP) 외 7건</strong> — 장애인활동지원 등 사회서비스 바우처 결제 원장(구·신규 단말기 양식)을 읽어 국비·지방비 중복 근무일수와 자정을 넘기는 야간(<code>22~06시</code>)·휴일 근무 시간을 분리 집계하고, 유급휴일 근무 계획표와 실제 출근 여부를 대조해 <strong>바우처 수입 대비 근로기준법 법정제수당 차액·4대보험·사업주 수익을 시뮬레이션하는 노무 시스템(일가다)</strong>과 원천징수 기장 ERP(파인케어)를 구축했습니다. 이 사회서비스 정산 경험이 이후 보듬케어·보듬케어 비즈를 설계하는 밑바탕이 됐습니다.</li>
               </ul>
 
               <div class="project-deepdive">
