@@ -326,10 +326,10 @@ const CASE_STUDIES = {
             videoWebm: "/shots/papyrus-globe-loop.webm",
             videoMp4: "/shots/papyrus-globe-loop.mp4",
             poster: "/shots/papyrus-globe.webp",
-            caption: "<strong>시대별 3D 지구본 (실제 동작)</strong> — 기성 지구본 위젯 없이 대륙 이미지부터 공중 연결선·앞면 이름표까지 <code>Three.js</code>로 직접 구현했습니다.",
+            caption: "<strong>시대별 3D 지구본 (실제 동작)</strong> — 예전부터 공부해 온 <code>Three.js</code>로 기성 지구본 위젯 없이 대륙 이미지부터 공중 연결선까지 직접 구현했습니다.",
             meta: "Three.js · d3-geo · React",
-            title: "기성 위젯 없이 대륙 이미지부터 공중 연결선까지 직접 구현한 3D 지구본",
-            intro: "연도를 고르면 그 시기 세계 각지의 사건 기둥과 지역 간 연결선을 입체 지구본 위에서 돌려 보는 기능입니다. 기성 지구본 위젯은 기둥·연결선 표현을 바꾸기 어렵고 외부 지도 타일 의존이 커서 Three.js로 직접 만들었습니다.",
+            title: "꾸준히 공부해 온 Three.js를 골라 기성 위젯 없이 직접 구현한 3D 지구본",
+            intro: "예전부터 공부해 이 포트폴리오 사이트를 만들 때도 썼던 Three.js로 직접 구현한 화면입니다. 무거운 외부 3D 지도 엔진이나 정해진 모양만 지원하는 기성 위젯 대신 손에 익은 Three.js를 골라, 지구본부터 3D 전투 흐름도·3층 인과도까지 한 기술로 직접 계산해 그렸습니다.",
             points: [
               {
                 title: "대륙·국경을 캔버스 이미지로 그려 입히고, 지구를 뚫지 않는 공중 곡선 계산",
