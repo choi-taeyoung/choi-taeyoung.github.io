@@ -1,6 +1,6 @@
 // 방문자 접속·열람 행동을 비동기(sendBeacon)로 조용히 수집하는 경량 모듈.
 // setup.sh 실행 시 배포된 본인 전용 Cloudflare Worker 수집 주소가 아래 상수에 자동 입력된다.
-const ANALYTICS_ENDPOINT = "";
+const ANALYTICS_ENDPOINT = "https://ewvxhpanbjiydjfojcce.supabase.co/functions/v1/visitor-log/collect";
 
 const PROJECT_NAMES = {
   papyrus: "Papyrus",

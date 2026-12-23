@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>포트폴리오 방문자 로그 (비공개)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #0B1120;
+      color: #E2E8F0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .center-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 380px;
+      background: #131C31;
+      border: 1px solid #26334D;
+      border-radius: 14px;
+      padding: 28px 24px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.4);
+    }
+    .login-card h1 { font-size: 18px; color: #F8FAFC; margin-bottom: 6px; }
+    .login-card p { font-size: 13px; color: #94A3B8; margin-bottom: 18px; line-height: 1.55; }
+    .login-card input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0B1120;
+      color: #F8FAFC;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .login-card button {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: none;
+      background: #2563EB;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .err { color: #FCA5A5; font-size: 12.5px; margin-bottom: 10px; }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #1E293B;
+      margin-bottom: 18px;
+    }
+    header h1 { font-size: 20px; font-weight: 800; color: #F8FAFC; }
+    .sub { font-size: 12.5px; color: #94A3B8; margin-top: 4px; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1E293B;
+      color: #E2E8F0;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: #60A5FA; }
+    .btn-primary { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat {
+      background: #131C31;
+      border: 1px solid #1E293B;
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .stat-k { font-size: 12px; color: #94A3B8; margin-bottom: 4px; }
+    .stat-v { font-size: 22px; font-weight: 800; color: #F8FAFC; }
+    .ignored-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      color: #94A3B8;
+      margin-bottom: 14px;
+    }
+    .chip-btn {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      background: #1E293B;
+      color: #CBD5E1;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .session-card {
+      background: #131C31;
+      border: 1px solid #1E293B;
+      border-radius: 11px;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+    }
+    .session-card.is-engaged { border-color: #3B82F6; background: #13203B; }
+    .s-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 9px;
+      font-size: 12.8px;
+    }
+    .s-left, .s-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .s-time { font-weight: 700; color: #F8FAFC; font-family: ui-monospace, Menlo, monospace; }
+    .s-dur {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #1E293B;
+      color: #93C5FD;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .s-ref {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6EE7B7;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .s-ip {
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #0B1120;
+      border: 1px solid #334155;
+      color: #FDE047;
+      font-size: 12.2px;
+      font-weight: 700;
+      font-family: ui-monospace, Menlo, monospace;
+    }
+    .s-loc { color: #CBD5E1; font-size: 12.2px; }
+    .s-dev { color: #94A3B8; font-size: 11.8px; }
+    .s-rawref {
+      font-size: 11.5px;
+      color: #94A3B8;
+      margin-bottom: 8px;
+      word-break: break-all;
+    }
+    .s-events { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .arr { color: #475569; font-size: 11px; }
+    .ev {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #1E293B;
+      color: #CBD5E1;
+      font-size: 11.8px;
+    }
+    .ev-sec { background: #172554; color: #BFDBFE; }
+    .ev-tab { background: #1E293B; border: 1px solid #334155; color: #E2E8F0; }
+    .ev-modal { background: #1D4ED8; color: #FFFFFF; font-weight: 700; }
+    .ev-pdf { background: #B45309; color: #FEF3C7; font-weight: 700; }
+    .empty {
+      padding: 40px;
+      text-align: center;
+      color: #64748B;
+      background: #131C31;
+      border-radius: 11px;
+      border: 1px dashed #334155;
+    }
+    [hidden] { display: none !important; }
+    @media (max-width: 720px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div id="login-view" class="center-screen">
+    <form id="login-form" class="login-card">
+      <h1>최태영 포트폴리오 접속 로그</h1>
+      <p>관리자 비밀번호를 입력하면 외부 방문자의 접속 IP, 유입 경로, 열람한 모달·PDF 내역을 확인합니다.</p>
+      <div id="login-err" class="err" hidden></div>
+      <input id="pw-input" type="password" placeholder="관리자 비밀번호" autocomplete="current-password" autofocus required />
+      <button id="login-btn" type="submit">확인</button>
+    </form>
+  </div>
+
+  <div id="dash-view" class="wrap" hidden>
+    <header>
+      <div>
+        <h1>포트폴리오 비공개 방문자 로그</h1>
+        <div class="sub">현재 내 IP: <code id="my-ip-text">-</code> · 최신 100개 세션 (한국 시간 KST)</div>
+      </div>
+      <div class="top-actions">
+        <button id="ignore-my-ip-btn" type="button" class="btn" hidden>내 현재 IP 기록 제외하기</button>
+        <button id="refresh-btn" type="button" class="btn btn-primary">↻ 새로고침</button>
+        <button id="logout-btn" type="button" class="btn">로그아웃</button>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat"><div class="stat-k">오늘 방문 고유 IP</div><div id="st-today" class="stat-v">0</div></div>
+      <div class="stat"><div class="stat-k">누적 고유 IP (세션)</div><div id="st-total" class="stat-v">0</div></div>
+      <div class="stat"><div class="stat-k">설계 모달 열람</div><div id="st-modal" class="stat-v">0</div></div>
+      <div class="stat"><div class="stat-k">PDF 포트폴리오 열람</div><div id="st-pdf" class="stat-v">0</div></div>
+    </section>
+
+    <div id="ignored-wrap" class="ignored-bar" hidden></div>
+
+    <div class="filters">
+      <button id="flt-all" type="button" class="btn btn-primary">전체 방문 기록</button>
+      <button id="flt-engaged" type="button" class="btn">모달 · PDF 열어본 방문자만</button>
+    </div>
+
+    <div id="sessions-list"></div>
+  </div>
+
+  <script>
+    const API_BASE = "https://ewvxhpanbjiydjfojcce.supabase.co/functions/v1/visitor-log";
+    const TOKEN_KEY = "_ty_admin_tok";
+    let currentFilter = "all";
+
+    const loginView = document.getElementById("login-view");
+    const dashView = document.getElementById("dash-view");
+    const loginForm = document.getElementById("login-form");
+    const pwInput = document.getElementById("pw-input");
+    const loginErr = document.getElementById("login-err");
+    const sessionsList = document.getElementById("sessions-list");
+    const myIpText = document.getElementById("my-ip-text");
+    const ignoreMyIpBtn = document.getElementById("ignore-my-ip-btn");
+    const ignoredWrap = document.getElementById("ignored-wrap");
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatKst(ms) {
+      const d = new Date(Number(ms) + 9 * 3600 * 1000);
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+      const day = String(d.getUTCDate()).padStart(2, "0");
+      const hh = String(d.getUTCHours()).padStart(2, "0");
+      const mi = String(d.getUTCMinutes()).padStart(2, "0");
+      const ss = String(d.getUTCSeconds()).padStart(2, "0");
+      return `${y}-${m}-${day} ${hh}:${mi}:${ss}`;
+    }
+
+    function formatDur(sec) {
+      const s = Number(sec) || 0;
+      if (s < 5) return "방금 진입";
+      if (s < 60) return `${s}초 체류`;
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return r > 0 ? `${m}분 ${r}초 체류` : `${m}분 체류`;
+    }
+
+    function badge(type, detail) {
+      const d = esc(detail);
+      if (type === "pdf") return `<span class="ev ev-pdf">📄 PDF: ${d}</span>`;
+      if (type === "modal") return `<span class="ev ev-modal">🔍 모달: ${d}</span>`;
+      if (type === "tab" || type === "subtab") return `<span class="ev ev-tab">${d}</span>`;
+      if (type === "contact") return `<span class="ev ev-pdf">✉️ ${d}</span>`;
+      if (type === "section") return `<span class="ev ev-sec">${d}</span>`;
+      if (type === "link") return `<span class="ev ev-tab">↗ ${d}</span>`;
+      return `<span class="ev">${d || esc(type)}</span>`;
+    }
+
+    function showError(msg) {
+      loginErr.textContent = msg;
+      loginErr.hidden = false;
+    }
+
+    async function loadLogs() {
+      if (!API_BASE) {
+        showError("아직 서버 수집 주소가 연결되지 않았습니다.");
+        return;
+      }
+      const token = localStorage.getItem(TOKEN_KEY);
+      if (!token) {
+        dashView.hidden = true;
+        loginView.hidden = false;
+        return;
+      }
+
+      const qs = currentFilter === "engaged" ? "?filter=engaged" : "";
+      const res = await fetch(`${API_BASE}/logs${qs}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (res.status === 401) {
+        localStorage.removeItem(TOKEN_KEY);
+        dashView.hidden = true;
+        loginView.hidden = false;
+        showError("세션이 만료되었거나 비밀번호가 변경되었습니다.");
+        return;
+      }
+
+      const data = await res.json();
+      loginView.hidden = true;
+      dashView.hidden = false;
+
+      const myIp = data.myIp || "";
+      myIpText.textContent = myIp || "-";
+
+      document.getElementById("st-today").textContent = data.stats?.todayIps ?? 0;
+      document.getElementById("st-total").innerHTML = `${data.stats?.uniqueIps ?? 0} <span style="font-size:13px;color:#94A3B8;font-weight:500;">(${data.stats?.totalSessions ?? 0})</span>`;
+      document.getElementById("st-modal").textContent = data.stats?.modalSessions ?? 0;
+      document.getElementById("st-pdf").textContent = data.stats?.pdfSessions ?? 0;
+
+      const ignoredList = data.ignoredIps || [];
+      const myIgnored = ignoredList.some((r) => r.ip === myIp);
+      if (myIp && !myIgnored) {
+        ignoreMyIpBtn.hidden = false;
+        ignoreMyIpBtn.textContent = `내 현재 IP(${myIp}) 기록 제외하기`;
+        ignoreMyIpBtn.onclick = async () => {
+          await fetch(`${API_BASE}/ignore-ip`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ ip: myIp }),
+          });
+          loadLogs();
+        };
+      } else {
+        ignoreMyIpBtn.hidden = true;
+      }
+
+      if (ignoredList.length > 0) {
+        ignoredWrap.hidden = false;
+        ignoredWrap.innerHTML =
+          `<span>수집 제외된 내 IP (${ignoredList.length}개):</span>` +
+          ignoredList
+            .map(
+              (r) =>
+                `<button type="button" class="chip-btn" data-unignore="${esc(r.ip)}">${esc(r.ip)} ✕</button>`
+            )
+            .join("");
+        ignoredWrap.querySelectorAll("[data-unignore]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            await fetch(`${API_BASE}/unignore-ip`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+              },
+              body: JSON.stringify({ ip: btn.getAttribute("data-unignore") }),
+            });
+            loadLogs();
+          });
+        });
+      } else {
+        ignoredWrap.hidden = true;
+      }
+
+      const evMap = new Map();
+      for (const ev of data.events || []) {
+        if (!evMap.has(ev.sid)) evMap.set(ev.sid, []);
+        evMap.get(ev.sid).push(ev);
+      }
+
+      const sessions = data.sessions || [];
+      if (!sessions.length) {
+        sessionsList.innerHTML = `<div class="empty">아직 기록된 외부 방문자가 없습니다.</div>`;
+        return;
+      }
+
+      sessionsList.innerHTML = sessions
+        .map((s) => {
+          const evs = evMap.get(s.sid) || [];
+          const loc = [s.city, s.country].filter(Boolean).join(", ") || "지역 미상";
+          const org = s.org ? ` · ${esc(s.org)}` : "";
+          const cls = s.opened_pdf || s.opened_modal ? "session-card is-engaged" : "session-card";
+          const showRawRef = s.referrer && !s.referrer.includes("choi-taeyoung.github.io");
+          return `
+            <article class="${cls}">
+              <div class="s-top">
+                <div class="s-left">
+                  <span class="s-time">${formatKst(s.first_seen)}</span>
+                  <span class="s-dur">${formatDur(s.duration_sec)}</span>
+                  <span class="s-ref">${esc(s.ref_label)}</span>
+                </div>
+                <div class="s-right">
+                  <code class="s-ip">${esc(s.ip)}</code>
+                  <span class="s-loc">${esc(loc)}${org}</span>
+                  <span class="s-dev">${esc(s.device)}${s.viewport ? ` (${esc(s.viewport)})` : ""}</span>
+                </div>
+              </div>
+              ${showRawRef ? `<div class="s-rawref">유입 원문: ${esc(s.referrer)}</div>` : ""}
+              <div class="s-events">
+                ${evs.map((e) => badge(e.event_type, e.detail)).join('<span class="arr">→</span>')}
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginErr.hidden = true;
+      if (!API_BASE) {
+        showError("아직 서버 수집 주소가 연결되지 않았습니다.");
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: pwInput.value }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.token) {
+          showError(data.error || "비밀번호가 일치하지 않습니다.");
+          return;
+        }
+        localStorage.setItem(TOKEN_KEY, data.token);
+        pwInput.value = "";
+        loadLogs();
+      } catch {
+        showError("서버와 통신할 수 없습니다.");
+      }
+    });
+
+    document.getElementById("refresh-btn").addEventListener("click", loadLogs);
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      localStorage.removeItem(TOKEN_KEY);
+      dashView.hidden = true;
+      loginView.hidden = false;
+    });
+    document.getElementById("flt-all").addEventListener("click", (e) => {
+      currentFilter = "all";
+      e.target.classList.add("btn-primary");
+      document.getElementById("flt-engaged").classList.remove("btn-primary");
+      loadLogs();
+    });
+    document.getElementById("flt-engaged").addEventListener("click", (e) => {
+      currentFilter = "engaged";
+      e.target.classList.add("btn-primary");
+      document.getElementById("flt-all").classList.remove("btn-primary");
+      loadLogs();
+    });
+
+    if (localStorage.getItem(TOKEN_KEY)) {
+      loadLogs();
+    }
+  </script>
+</body>
+</html>
