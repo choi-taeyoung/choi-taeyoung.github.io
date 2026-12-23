@@ -20,8 +20,8 @@ const PAPYRUS_ERD_SVG = `
     </defs>
     <rect x="2" y="6" width="232" height="106" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
     <rect x="2" y="6" width="232" height="26" rx="6" fill="#1E293B" />
-    <text x="12" y="23" font-size="11.4" font-weight="700" fill="#FFFFFF">Country · Polity (시대별 국가)</text>
-    <text x="12" y="48" font-size="10.4" fill="#334155">· startYear ~ endYear 존속 기간</text>
+    <text x="12" y="23" font-size="11.4" font-weight="700" fill="#FFFFFF">국가 · 통치 체제 (시대별 국가)</text>
+    <text x="12" y="48" font-size="10.4" fill="#334155">· 시작~종료 존속 연도 분리</text>
     <text x="12" y="67" font-size="10.4" fill="#334155">· 국가 교체 vs 정권 교체 · 내각</text>
     <text x="12" y="86" font-size="10.4" fill="#334155">· 영토 변천 · 지리 · 조약 · 경제</text>
 
@@ -29,28 +29,28 @@ const PAPYRUS_ERD_SVG = `
 
     <rect x="272" y="6" width="254" height="106" rx="6" fill="#EEF2FF" stroke="#334687" stroke-width="1.5" />
     <rect x="272" y="6" width="254" height="26" rx="6" fill="#334687" />
-    <text x="284" y="23" font-size="11.4" font-weight="700" fill="#FFFFFF">Event (단일 · 대형 묶음 사건)</text>
-    <text x="284" y="48" font-size="10.4" fill="#1E293B">· parentEventId · 시기 묶음(Phase)</text>
-    <text x="284" y="67" font-size="10.4" fill="#1E293B">· EventRelation 원인 ↔ 결과 사슬</text>
-    <text x="284" y="86" font-size="10.4" fill="#1E293B">· 참여 역할 · 개전 원장 · 양측 전력</text>
+    <text x="284" y="23" font-size="11.4" font-weight="700" fill="#FFFFFF">사건 (단일 · 대형 묶음 사건)</text>
+    <text x="284" y="48" font-size="10.4" fill="#1E293B">· 상위 전쟁 · 시기 묶음(국면) 트리</text>
+    <text x="284" y="67" font-size="10.4" fill="#1E293B">· 선행 원인 ↔ 파생 결과 양방향 연결</text>
+    <text x="284" y="86" font-size="10.4" fill="#1E293B">· 참여 역할 · 참전 기록 · 양측 전력</text>
 
     <line x1="526" y1="59" x2="560" y2="59" stroke="#64748B" stroke-width="1.5" marker-end="url(#csErdArr)" />
 
     <rect x="564" y="6" width="228" height="106" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
     <rect x="564" y="6" width="228" height="26" rx="6" fill="#1E293B" />
-    <text x="576" y="23" font-size="11.3" font-weight="700" fill="#FFFFFF">Person (인물 · 가계 · 인간관계)</text>
+    <text x="576" y="23" font-size="11.3" font-weight="700" fill="#FFFFFF">인물 · 가계 · 인간관계</text>
     <text x="576" y="48" font-size="10.3" fill="#334155">· 혈연 · 양자 입양 · 다중 배우자</text>
-    <text x="576" y="67" font-size="10.3" fill="#334155">· HumanRelation(친밀·신뢰·권력·시기)</text>
+    <text x="576" y="67" font-size="10.3" fill="#334155">· 친밀·신뢰·권력 · 시기별 관계 변화</text>
     <text x="576" y="86" font-size="10.3" fill="#334155">· 직책 계승 · 생애 이동 · 동시대 비교</text>
 
     <line x1="792" y1="59" x2="826" y2="59" stroke="#64748B" stroke-width="1.5" marker-end="url(#csErdArr)" />
 
     <rect x="830" y="6" width="208" height="106" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
     <rect x="830" y="6" width="208" height="26" rx="6" fill="#1E293B" />
-    <text x="839" y="23" font-size="10.9" font-weight="700" fill="#FFFFFF">Org · Company · Military · Party</text>
+    <text x="839" y="23" font-size="10.9" font-weight="700" fill="#FFFFFF">조직 · 기업 · 군부대 · 정당 · 조약</text>
     <text x="840" y="48" font-size="10.3" fill="#334155">· 기업·일반 조직 vs 군부대·무기 분리</text>
     <text x="840" y="67" font-size="10.3" fill="#334155">· 정당 당명 변경 vs 합당·분당 계보</text>
-    <text x="840" y="86" font-size="10.3" fill="#334155">· Treaty · Source (조약 · 1차 사료)</text>
+    <text x="840" y="86" font-size="10.3" fill="#334155">· 조약 당사국·조항 · 사료 출처 근거</text>
   </svg>
 </div>
 `;
@@ -145,10 +145,10 @@ const BODUMCARE_PROC_SVG = `
     <rect x="360" y="6" width="320" height="27" rx="7" fill="#1E293B" />
     <text x="372" y="24" font-size="11.2" font-weight="700" fill="#FFFFFF">2단계 · 단일 루틴 코드 파일 &amp; 매핑 명세 통제</text>
     <text x="372" y="51" font-size="10.2" font-weight="700" fill="#0F172A">저장소로 전 루틴 추출 + 영향도 명세서 대조</text>
-    <text x="372" y="74" font-size="10.1" fill="#334155">· create-if-not-exists-routines.ts (약 2.8만 줄)</text>
-    <text x="372" y="95" font-size="10.1" fill="#334155">· updateRoutines.ts 반영 및 PR 코드 리뷰·롤백 확보</text>
+    <text x="372" y="74" font-size="10.1" fill="#334155">· 단일 루틴 코드 파일(약 2.8만 줄)로 전량 추출</text>
+    <text x="372" y="95" font-size="10.1" fill="#334155">· 자동 반영 스크립트 및 PR 코드 리뷰·롤백 확보</text>
     <text x="372" y="116" font-size="10.1" fill="#334155">· 로컬 ↔ 운영 mysqldump 정규식 Diff로 누락 차단</text>
-    <text x="372" y="137" font-size="10.1" fill="#334155">· 프로시저정보 명세표로 화면 ↔ 호출코드 영향 확인</text>
+    <text x="372" y="137" font-size="10.1" fill="#334155">· 연결 명세표로 화면 ↔ 호출코드 영향 범위 확인</text>
     <text x="372" y="162" font-size="9.7" font-weight="700" fill="#475569">남은 한계: 2.8만 줄 동시 수정 충돌 · 문자열 SQL 오타</text>
 
     <line x1="682" y1="99" x2="712" y2="99" stroke="#334687" stroke-width="2" marker-end="url(#csProcArr)" />
@@ -212,7 +212,7 @@ const BODUMCARE_SDK_NX_SVG = `
     <text x="738" y="116" font-size="10.0" fill="#334155">· 외주 개발자도 원본 노출 없이 동일한 SDK 함수로 통신</text>
     <rect x="738" y="128" width="286" height="44" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
     <text x="748" y="145" font-size="9.6" font-weight="700" fill="#0F172A">협업 품질 통일 &amp; 토큰 보호</text>
-    <text x="748" y="161" font-size="9.3" fill="#475569">API 요청서(.md) · 공용 ESLint · BuildKit --secret 주입</text>
+    <text x="748" y="161" font-size="9.3" fill="#475569">API 요청 양식 · 공용 ESLint · BuildKit --secret 주입</text>
   </svg>
 </div>
 `;
@@ -327,7 +327,7 @@ const CASE_STUDIES = {
             videoMp4: "/shots/papyrus-globe-loop.mp4",
             poster: "/shots/papyrus-globe.webp",
             caption: "<strong>시대별 3D 지구본 (실제 동작)</strong> — 연도 슬라이더를 움직이면 그 시기 각 나라의 사건 기둥과 지역 간 연결선이 표시됩니다.",
-            meta: "Three.js · d3-geo (world-atlas) · chrono-globe.lib.ts",
+            meta: "Three.js · d3-geo · React",
             title: "연도 구간별 세계 사건을 펼치는 3D 지구본과 수도 마커 겹침 해결",
             intro: "연도 슬라이더로 시점을 고르면 그 시기 각 나라에서 일어난 사건 기둥과 지역 간 연결선이 지구본 위에 한꺼번에 올라오는 탐색 화면입니다.",
             points: [
@@ -346,7 +346,7 @@ const CASE_STUDIES = {
             img: "/shots/papyrus-reign-compare.webp",
             alt: "1918년 수장 지도 및 하단 16개국 동시 통치·교전·동맹 비교표 화면",
             caption: "<strong>수장 지도와 동시 통치 비교표 (클릭 시 확대)</strong> — 선택한 해 각국 정상·재임 연차와 교전(적색)·동맹(청색) 관계를 한 표에서 비교합니다.",
-            meta: "Leaflet · Polity · SovereignReign · MySQL (start_year, end_year) 인덱스",
+            meta: "Leaflet · Spring Data JPA · MySQL 복합 인덱스",
             title: "선택한 해의 각국 정상·전쟁·동맹 비교와 시대별 동명 국가 분리",
             intro: "나라별 문서를 일일이 열지 않아도 선택한 해에 누가 각국을 이끌었고 어느 나라끼리 전쟁·동맹 중이었는지 지도와 표로 나란히 비교하는 기능입니다.",
             points: [
@@ -384,7 +384,7 @@ const CASE_STUDIES = {
             img: "/shots/papyrus-party-detail.webp",
             alt: "정당 이념 스펙트럼 및 존속기간·선거·내각·계보 연결 화면",
             caption: "<strong>정당 · 정치 세력 계보 (클릭 시 확대)</strong> — 이념 스펙트럼과 참여 선거·내각, 당명 변경과 합당·분당 계보를 함께 보여줍니다.",
-            meta: "PoliticalParty · PartyAlias · PartyTransition",
+            meta: "Spring Data JPA · MySQL 이력·계보 테이블 분리",
             title: "단순 당명 변경과 합당·분당을 구분해 이어 주는 정당 계보",
             intro: "정당의 이념 위치와 참여 선거·배출 내각은 물론, 이름이 자주 바뀌고 합쳐졌다 갈라지는 정당 계보를 시간순으로 따라가는 화면입니다.",
             points: [
@@ -403,7 +403,7 @@ const CASE_STUDIES = {
             img: "/shots/papyrus-treaties.webp",
             alt: "조약 및 국제협약 원장 표 화면",
             caption: "<strong>조약 · 국제협약 목록 (클릭 시 확대)</strong> — 체결 당사국, 발효·파기 상태, 세부 조항과 앞뒤 사건이 양방향으로 이어집니다.",
-            meta: "Treaty · TreatyParticipant · TerritoryTransfer",
+            meta: "Spring Data JPA · MySQL 조약·영토 테이블 연동",
             title: "당사국·발효 상태와 앞뒤 전쟁·영토 변화를 양방향으로 잇는 조약 관리",
             intro: "동맹·강화·무역 조약의 체결 당사국과 발효·파기 상태, 주요 조항을 정리하고, 조약을 낳은 앞선 전쟁과 파기 뒤 벌어진 후속 사건으로 바로 건너갈 수 있는 화면입니다.",
             points: [
@@ -421,13 +421,13 @@ const CASE_STUDIES = {
             tabLabel: "핵심 테이블 구조",
             svg: PAPYRUS_ERD_SVG,
             caption: "<strong>핵심 도메인 외래키 연결 구조</strong> — 국가·사건·인물·조직을 기간과 역할이 있는 관계형 테이블로 엮었습니다.",
-            meta: "MySQL 8 · Spring Data JPA · Flyway · docs/*-review.md",
+            meta: "MySQL 8 · Spring Data JPA · Flyway",
             title: "여러 시각화 화면이 함께 쓰는 관계형 DB 스키마 설계 방식",
             intro: "지도용 데이터, 가계도용 JSON을 화면마다 따로 만들지 않고, 국가·사건·인물·조직을 기간과 역할이 달린 외래키(ID)로 묶어 둔 중심 테이블 구조입니다.",
             points: [
               {
                 title: "컬럼이나 JSON부터 덧붙이지 않고 시간 변화 여부부터 구분",
-                desc: "새 기능을 넣을 때 급하게 컬럼부터 늘리지 않고, 시간에 따라 이력이 남는 값인지 다른 테이블과 ID로 이어질 대상인지를 먼저 따져 설계 메모(<code>docs/*-review.md</code>)로 정리한 뒤 <code>Flyway</code>로 반영했습니다.",
+                desc: "새 기능을 넣을 때 급하게 컬럼부터 늘리지 않고, 시간에 따라 이력이 남는 값인지 다른 테이블과 ID로 이어질 대상인지를 먼저 따져 설계 메모로 정리한 뒤 <code>Flyway</code>로 반영했습니다.",
               },
               {
                 title: "한 번 연결한 데이터로 지도·가계도·인과도·비교표를 함께 표시",
@@ -467,7 +467,7 @@ const CASE_STUDIES = {
             img: "/shots/papyrus-event-actors.webp",
             alt: "2025 이란-이스라엘 12일 전쟁 참여국 역할 및 당시 수장 비교 화면",
             caption: "<strong>참여국 역할 분리와 당시 수장 비교 (클릭 시 확대)</strong> — 당사국을 <code>주도·중재·관찰·피해</code>로 나누고 당시 각국 정상을 나란히 보여줍니다.",
-            meta: "EventCountryRole · SovereignReign 기간 교차 조회",
+            meta: "Spring Data JPA · 사건 기간 × 통치자 재임 교차 조회",
             title: "참여국 역할을 나누고 사건 당시 각국 정상을 나란히 비교",
             intro: "현대 국제 분쟁이나 과거 전쟁을 열면 참여국을 ‘주도 · 중재 · 관찰 · 피해’ 역할과 소속 인물로 나누어 보여주고, 그 시점에 각 나라를 이끌던 정상을 한 줄에 띄워 주는 화면입니다.",
             points: [
@@ -486,7 +486,7 @@ const CASE_STUDIES = {
             img: "/shots/papyrus-event-wardecl.webp",
             alt: "동부전선 상위 흐름 띠 및 개전·참전 기록 화면",
             caption: "<strong>상위 전쟁 속 위치 띠와 참전 기록 (클릭 시 확대)</strong> — 큰 전쟁 속 현재 위치(<code>11건 중 5번째</code>)와 기습·선전포고·동맹 참전 경위를 보여줍니다.",
-            meta: "parentEventId · WarDeclaration · JPA IN 묶음 조회",
+            meta: "Spring Data JPA · IN 묶음 조회 · 양방향 테이블 연동",
             title: "개별 전투에서 큰 전쟁의 앞뒤 흐름을 잇는 상단 띠와 연관 목록 묶음 조회",
             intro: "개별 전투를 보고 있을 때도 전체 전쟁에서 몇 번째 지점인지 상단 띠로 보여 주어 앞뒤 전투로 바로 넘어가고, 각 나라가 어떤 경위로 참전했는지 함께 보는 화면입니다.",
             points: [
@@ -505,7 +505,7 @@ const CASE_STUDIES = {
             img: "/shots/papyrus-evidence.webp",
             alt: "양측 진영 동원 병력 및 손실률 나비형 비교 막대 그래프",
             caption: "<strong>양측 전력·손실률 비교 그래프 (클릭 시 확대)</strong> — 동원 병력과 손실 구성, 우세 배수, 사료별 추정 범위를 함께 비교합니다.",
-            meta: "EventSide · 진영·국가별 수치 테이블 · 사료 출처(Source) 연결",
+            meta: "MySQL 진영·국가별 수치 분리 · 사료 출처 연결",
             title: "진영·국가별 병력·피해 테이블 분리와 사료별 추정 범위를 살린 비교 그래프",
             intro: "맞붙은 양측 진영의 동원 병력·장비·사상자 규모와 어느 쪽이 몇 배 많았는지를 가운데 축 기준 양방향 막대그래프로 비교하고, 기록 출처까지 함께 확인하는 화면입니다.",
             points: [
@@ -524,7 +524,7 @@ const CASE_STUDIES = {
             img: "/shots/papyrus-mindmap-3d.webp",
             alt: "3층 입체 사건 인과 관계도 화면",
             caption: "<strong>3층 입체 인과 관계도 (클릭 시 확대)</strong> — 바닥(하위 소속) · 공중 곡선(원인→결과) · 상단 위성(공통 인물)으로 선 겹침을 나눴습니다.",
-            meta: "Three.js · @xyflow/react · mindmap-3d.lib.ts",
+            meta: "Three.js · @xyflow/react · 최단 연결 경로 탐색",
             title: "하위 100여 건 사건의 선 겹침을 세 번 고쳐 그린 3층 인과 관계도",
             intro: "수십~수백 개 세부 사건이 얽힌 큰 사건에서 하위 소속 구조와 앞뒤 원인→결과 흐름, 여러 사건에 걸친 공통 인물을 따라가는 관계도입니다.",
             points: [
@@ -550,7 +550,7 @@ const CASE_STUDIES = {
             img: "/shots/papyrus-human-relations.webp",
             alt: "현대 인물 상세 및 인간관계 등록(일반/스승-제자, 친밀도 -2~+2, 신뢰·권력 비대칭 분리, 태그·근거 사건) 화면",
             caption: "<strong>현대 인물 상세 &amp; 인간관계 조정 화면 (클릭 시 확대)</strong> — 친밀·신뢰·권력·격식(<code>-2~+2</code>) 분리 조정과 시기별 변화, 근거 사건 연결을 지원합니다.",
-            meta: "HumanRelation · RelationshipPhase · 중첩 인물 등록 모달",
+            meta: "Spring Data JPA · React · 중첩 인물 등록 모달",
             title: "친밀·신뢰·권력·격식(-2~+2)과 시기별 변화까지 조정하는 인간관계",
             intro: "가족 밖 인물 관계를 단순히 ‘동료·라이벌’ 한 단어로만 적지 않고, 서로 얼마나 가까운지·신뢰하는지·누가 우위에 있는지와 시간에 따른 관계 변화까지 직접 조정하는 기능입니다.",
             points: [
@@ -569,7 +569,7 @@ const CASE_STUDIES = {
             img: "/shots/papyrus-genealogy-multi.webp",
             alt: "다중 배우자 및 입양 가계도 화면",
             caption: "<strong>다중 배우자·입양 가계도와 복합 촌수 (클릭 시 확대)</strong> — 배우자별 자녀 분기선(♥), 입양 점선, ‘손자 · 양손자 · 2촌’이 계산됩니다.",
-            meta: "geometry.ts · kinship.ts · 단일 MySQL 세대 단위 IN 조회",
+            meta: "TypeScript 좌표·촌수 순수 함수 · MySQL 세대 단위 IN 조회",
             title: "기성 트리 라이브러리 대신 직접 좌표를 계산한 가계도와 복합 촌수",
             intro: "인물을 누르면 부모·여러 배우자·자녀 세대의 분기선과 입양 점선, 기준 인물 대비 호칭과 촌수(‘아들 · 1촌’, ‘손자 · 양손자 · 2촌’)를 계산해 그려 주는 가계도입니다.",
             points: [
@@ -595,7 +595,7 @@ const CASE_STUDIES = {
             img: "/shots/papyrus-event-form.webp",
             alt: "AI 초안 반영 및 미등록 인물·조직·근거 확인 배너 화면",
             caption: "<strong>AI 초안 반영 후 서버 검증 배너 (클릭 시 확대)</strong> — DB 데이터와 확실히 일치하는 항목만 잇고 애매한 항목은 상단 배너로 빼 둡니다.",
-            meta: "KoreanNameSimilarity · HistoricalTransitionMatcher · @Transactional 분리",
+            meta: "Spring Boot · Gemini API · @Transactional 외부 호출 분리",
             title: "원문으로 초안은 채우되, 기존 DB 연결은 서버 코드가 다시 검증",
             intro: "기사나 요약글을 넣으면 20여 개 입력 칸의 초안을 채워 주지만, AI가 돌려준 이름을 그대로 믿고 저장하지 않고 서버 코드가 기존 DB와 대조해 확실한 ID만 연결하는 화면입니다.",
             points: [
@@ -614,7 +614,7 @@ const CASE_STUDIES = {
             img: "/shots/papyrus-gap-fill.webp",
             alt: "비어 있는 칸만 요청해 채우는 빈 칸 채우기 화면",
             caption: "<strong>비어 있는 칸만 채우기 (클릭 시 확대)</strong> — 이미 적어 둔 제목·개요는 요청 항목에서 제외해 기존 글을 건드리지 못하게 막습니다.",
-            meta: "AiEventGapFillService · 빈 칸 전용 요청 구성 · 미리보기 & 되돌리기(Undo)",
+            meta: "Spring Boot · Gemini Structured Output · 되돌리기(Undo)",
             title: "사람이 이미 적은 글은 건드리지 못하도록 비어 있는 칸만 추려 AI에 요청",
             intro: "작성 중인 문서에서 빠진 항목만 채우고 싶을 때, 사람이 직접 다듬어 둔 제목이나 본문을 AI가 멋대로 고쳐 쓰지 못하도록 요청 구조부터 막은 기능입니다.",
             points: [
@@ -633,7 +633,7 @@ const CASE_STUDIES = {
             img: "/shots/papyrus-causal-ai.webp",
             alt: "SQL 후보(E1~E60) 제한 원인 사건 추천 화면",
             caption: "<strong>실존 후보 번호(<code>E1~E60</code>) 안에서만 고르는 인과 추천 (클릭 시 확대)</strong> — DB에 실제 있는 사건 번호와 이유만 받아 바로 연결합니다.",
-            meta: "AiEventCausalLinksService · SQL 인접 사건 사전 조회",
+            meta: "Spring Boot · MySQL 인접 사건 SQL 사전 조회 · Gemini API",
             title: "없는 사건을 지어내지 못하도록 DB 실존 후보(E1~E60) 안에서만 선택",
             intro: "현재 사건의 앞선 원인과 이후 파생 사건을 추천받을 때, DB에 실제로 등록된 사건으로만 바로 링크가 걸리도록 후보를 제한한 화면입니다.",
             points: [
@@ -652,7 +652,7 @@ const CASE_STUDIES = {
             img: "/shots/papyrus-military-orbat.webp",
             alt: "일반 조직과 분리된 참전 군부대 편성 화면",
             caption: "<strong>참전 군부대 분리 편성 (클릭 시 확대)</strong> — 기업·국제기구와 성격이 다른 함대·사단을 전용 테이블로 분리해 양측 진영에 배치합니다.",
-            meta: "MilitaryUnit · MilitaryUnitMatcher · SideDeployedUnit",
+            meta: "Spring Data JPA · MySQL 군부대·진영 편성 테이블 분리",
             title: "기업·국제기구와 성격이 다른 함대·사단을 군부대 전용 테이블로 분리해 배치",
             intro: "전쟁·분쟁 기사에서 나오는 함대·사단·군단을 일반 기업이나 국제기구 목록과 섞지 않고, 소속 국가와 양측 교전 진영에 맞춰 따로 편성하는 구조입니다.",
             points: [
@@ -670,14 +670,14 @@ const CASE_STUDIES = {
             tabLabel: "개발 규칙 · 보안 설계",
             img: "/shots/papyrus-dev-worklog.webp",
             alt: "개발 설계 이력 및 AI 통제·보안 구조 화면",
-            caption: "<strong>설계 이력 관리(<code>/dev-worklog</code> · 클릭 시 확대)</strong> — 기능 추가 전 설계 검토 문서와 영향 범위를 기록하고 보안·테스트 기준을 점검합니다.",
-            meta: "docs/*-review.md · Flyway · JUnit 5 · 권한 기본 차단 · 개인정보 마스킹",
+            caption: "<strong>설계 이력 관리 화면 (클릭 시 확대)</strong> — 기능 추가 전 설계 검토 문서와 영향 범위를 기록하고 보안·테스트 기준을 점검합니다.",
+            meta: "Flyway · JUnit 5 · 권한 기본 차단 · 개인정보 마스킹",
             title: "AI로 개발할 때 기존 코드가 깨지지 않게 세운 작업 순서와 외부 연동 보안 설계",
             intro: "새 기능을 붙일 때 설계 검토 문서와 테스트 순서를 고정해 기존 구조를 지키고, 외부 AI 연동과 공개 운영에서 생길 수 있는 보안 위험을 함께 막은 구조입니다.",
             points: [
               {
                 title: "설계 문서 먼저 정리 → 기존 DB 이력 보존 → 공용 화면 부품 → 테스트 검증",
-                desc: "코드부터 바로 만들지 않고 기존 테이블 재사용 여부를 검토 문서(<code>docs/*-review.md</code>)로 먼저 정리한 뒤, 이미 적용된 <code>Flyway</code> DB 이력 수정 금지, 공용 모달 사용, 작은 단위 타입 검사와 <code>JUnit 5</code> 테스트 통과 후 반영하는 순서를 고정했습니다.",
+                desc: "코드부터 바로 만들지 않고 기존 테이블 재사용 여부를 검토 문서로 먼저 정리한 뒤, 이미 적용된 <code>Flyway</code> DB 이력 수정 금지, 공용 모달 사용, 작은 단위 타입 검사와 <code>JUnit 5</code> 테스트 통과 후 반영하는 순서를 고정했습니다.",
               },
               {
                 title: "권한 기본 차단, 외부 AI 전송 전 개인정보 가림, 조회·편집 API 경로 분리",
@@ -709,7 +709,7 @@ const CASE_STUDIES = {
             tabLabel: "프로시저 3단계 전환 과정",
             svg: BODUMCARE_PROC_SVG,
             caption: "<strong>DB 프로시저 버전 관리부터 서버 코드 전환까지의 3단계</strong> — Git 밖 프로시저를 코드 파일로 먼저 끌어낸 뒤 <code>Prisma · Kysely</code>로 옮겼습니다.",
-            meta: "create-if-not-exists-routines.ts (2.8만 줄) · mysqldump Diff · Prisma · Kysely",
+            meta: "Git 단일 루틴 파일(2.8만 줄) · mysqldump Diff · Prisma · Kysely",
             title: "이력 없던 580여 개 DB 프로시저를 코드로 관리한 뒤 서버로 전환",
             intro: "합류 당시 PHP 서버는 5자리 코드로 DB 안의 프로시저·함수 580여 개를 실행하는 구조라, 무슨 로직이 있는지와 변경 이력을 아무도 알 수 없었습니다.",
             points: [
@@ -815,7 +815,7 @@ const CASE_STUDIES = {
             img: "/shots/bodum-mobile-suite.webp",
             alt: "보듬케어 현장 직원 및 보호자 모바일 앱 3종 화면",
             caption: "<strong>현장 직원 · 보호자 · 보행 재활 모바일 앱 (클릭 시 확대)</strong> — 앱별 독립 JWT와 단일 SDK로 센터 웹 ERP 및 재활 기기 DB와 연동됩니다.",
-            meta: "Passport 멀티 JWT · PartnerMenuAuthGuard (Reflector) · 재활 전용 물리 DB 연동",
+            meta: "NestJS · Passport 멀티 JWT · Reflector 메뉴 권한 가드 · 멀티 물리 DB",
             title: "웹 도메인에 묶여 있던 파일 세션을 걷어내고 모바일·스마트 재활 기기로 확장",
             intro: "기존 PHP 파일 세션은 센터 PC 웹 도메인 하나에서만 동작해 모바일 앱과 외부 기기 확장이 막혀 있었습니다. 서비스별 독립 로그인과 외부 기기 DB 연동을 새로 짰습니다.",
             points: [
@@ -853,12 +853,12 @@ const CASE_STUDIES = {
             img: "/shots/bodum-suga-notice.webp",
             alt: "장기요양보험 등급·시간별 급여수가 및 월 한도액 초과 본인부담 기준 화면",
             caption: "<strong>장기요양 고시 수가·한도초과 및 청구 검증 (클릭 시 확대)</strong> — 실제 운영 센터의 다양한 수급자 케이스를 자동 테스트로 묶어 매 배포마다 대조합니다.",
-            meta: "고시 수가·감경·월 한도초과 분리 청구 · 실센터 정답 대조 테스트 (bills.spec.ts)",
+            meta: "NestJS · 장기요양 고시 수가·한도초과 계산 · CI 통합 테스트",
             title: "복잡한 장기요양 본인부담금 계산과 실제 센터 데이터 기반 자동 대조 테스트",
             intro: "장기요양 본인부담금은 등급·시간별 고시 수가에 감경 비율, 기초수급 여부, 월 한도액 초과분 100% 부담까지 얽혀 있어, 10원만 틀려도 센터 수납 사고로 이어집니다.",
             points: [
               {
-                title: "실운영 센터 수십 건을 정답 테스트셋(<code>bills.spec.ts</code>)으로 구축",
+                title: "실운영 센터 수십 건을 정답 비교 통합 테스트로 구축",
                 desc: "등급·감경·기초수급·등급외·한도 초과가 섞인 실제 센터 케이스들을 통합 테스트로 만들고 기존 청구 결과와 전수 비교해, 서식이나 규칙을 고칠 때마다 CI에서 금액이 맞는지 자동 검사했습니다.",
               },
               {
@@ -1038,14 +1038,14 @@ const CASE_STUDIES = {
             tabLabel: "Java · Tomcat 공동인증 서버 구축",
             img: "/shots/bodum-pki-cert.webp",
             alt: "Java Tomcat 공동인증 보안툴킷 서버 모듈 설치 및 검수 확인서",
-            caption: "<strong>공동인증 보안툴킷 서버 모듈 설치·검수 확인서 (클릭 시 확대)</strong> — <code>JUSToolkit.jar</code> · <code>libUSToolkit.so</code> 기반 전자서명 검증 및 인증서 관리 서버입니다.",
-            meta: "Java 21 · Maven · Tomcat 11 (cert-manager.war) · JUSToolkit + JNI (.so) · AES 암호화",
+            caption: "<strong>공동인증 보안툴킷 서버 모듈 설치·검수 확인서 (클릭 시 확대)</strong> — Java · 리눅스 네이티브(<code>JNI</code>) 보안툴킷 기반 전자서명 검증 및 인증서 관리 서버입니다.",
+            meta: "Java 21 · Maven · Tomcat 11 · 공인인증 보안툴킷(JNI) · AES 암호화",
             title: "Node.js에서 돌릴 수 없는 인증기관 모듈을 위해 따로 구축한 Java · Tomcat 서버",
             intro: "세무 대행과 정부 시스템 연계를 위해 각 요양기관의 공동인증서(.pfx)를 웹에서 전자서명 검증 후 안전하게 수집·보관해야 해서 구축한 전용 인증 서버입니다.",
             points: [
               {
                 title: "Java · C 라이브러리(<code>JNI</code>) 전용 보안툴킷을 <code>Tomcat 11</code> 컨테이너로 분리",
-                desc: "인증기관 서버 보안툴킷(<code>JUSToolkit.jar</code> + 리눅스 C 라이브러리 <code>libUSToolkit.so</code>)이 Java 전용이라 <code>NestJS(Node.js)</code> 안에서는 실행할 수 없었습니다. 그래서 <code>Java 21 + Maven + Tomcat 11</code> 서블릿 서버(<code>cert-manager.war</code>)를 별도 Docker 컨테이너로 직접 개발해 전자서명 검증(<code>CMS_VerifySignedData</code>)과 기관별 <code>.pfx</code> 보관을 처리했습니다.",
+                desc: "인증기관 서버 보안툴킷(Java 라이브러리 + 리눅스 C 네이티브 모듈)이 Java 전용이라 <code>NestJS(Node.js)</code> 안에서는 실행할 수 없었습니다. 그래서 <code>Java 21 + Maven + Tomcat 11</code> 서블릿 서버를 별도 Docker 컨테이너로 직접 개발해 전자서명 검증과 기관별 <code>.pfx</code> 보관을 처리했습니다.",
               },
               {
                 title: "인증서 비밀번호 <code>AES</code> 암호화 보관과 조회 응답 평문 차단",
@@ -1065,7 +1065,7 @@ const CASE_STUDIES = {
             img: "/shots/bodum-w4c-cert.webp",
             alt: "보건복지부 W4C 표준연계 공식 검증 결과서 공문",
             caption: "<strong>보건복지부 W4C 표준연계 공식 검증 결과서 (클릭 시 확대)</strong> — 예결산·결의서·원장·종사자·급여 등 27개 항목 모두 공식 ‘적합’ 인증을 받았습니다.",
-            meta: "W4cService (27개 SOAP 연계) · 원시 Fault XML 복원 · ARIA-256 공백(0x20) 패딩",
+            meta: "NestJS · SOAP 27개 표준연계 · 원시 Fault XML 복원 · ARIA-256",
             title: "삼켜지던 에러 XML 복원과 ARIA-256 패딩 직접 구현으로 통과한 27개 정부 인증",
             intro: "요양기관이 회계·인사 데이터를 보건복지부 사회서비스정보시스템(W4C)에 따로 수기 업로드하지 않고 클릭만으로 바로 전송할 수 있게 만든 27개 정부 표준연계 모듈입니다.",
             points: [
@@ -1075,7 +1075,7 @@ const CASE_STUDIES = {
               },
               {
                 title: "정부 수신 서버 규격에 맞춘 <code>ARIA-256</code> 공백(<code>0x20</code>) 패딩 구현",
-                desc: "일반적인 <code>PKCS#7</code> 패딩으로 암호화해 보냈더니 수신 측 복호화 오류가 나서, 정부 규격에 맞는 16바이트 공백(<code>0x20</code>) 패딩 암·복호화기와 사전 검증 API(<code>/w4c/verify</code>)를 직접 구현해 27개 전 항목 공식 적합 공문을 받았습니다.",
+                desc: "일반적인 <code>PKCS#7</code> 패딩으로 암호화해 보냈더니 수신 측 복호화 오류가 나서, 정부 규격에 맞는 16바이트 공백(<code>0x20</code>) 패딩 암·복호화기와 전송 전 사전 검증 API를 직접 구현해 27개 전 항목 공식 적합 공문을 받았습니다.",
               },
             ],
           },
