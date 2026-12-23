@@ -110,7 +110,7 @@ const BODUMCARE_ARCH_SVG = `
     <text x="856" y="90" font-size="9.8" fill="#334155">2. Nx affected &amp; 청구 통합 테스트</text>
     <text x="856" y="112" font-size="9.8" fill="#334155">3. BuildKit --secret 주입</text>
     <text x="856" y="134" font-size="9.8" fill="#334155">4. 선행 DB Migrate Job</text>
-    <text x="856" y="156" font-size="9.8" fill="#334155">5. maxUnavailable:0 롤링 배포</text>
+    <text x="856" y="156" font-size="9.8" fill="#334155">5. 파드 무중단 순차 교체 배포</text>
     <text x="856" y="178" font-size="9.8" fill="#334155">6. 독립 CronJob 배치 분리</text>
     <text x="856" y="198" font-size="9.8" font-weight="700" fill="#334687">→ 주간 점검 없는 배포</text>
   </svg>
@@ -183,8 +183,8 @@ const BODUMCARE_SDK_NX_SVG = `
     <text x="16" y="24" font-size="11.1" font-weight="700" fill="#FFFFFF">1. 백엔드 API 작성 → SDK 함수 자동 생성</text>
     <text x="16" y="51" font-size="10.2" font-weight="700" fill="#0F172A">api · biz-api (NestJS Controller · DTO)</text>
     <text x="16" y="73" font-size="10.0" fill="#334155">· Nestia가 DTO 타입뿐 아니라 실제 HTTP 호출 함수</text>
-    <text x="16" y="91" font-size="10.0" font-family="monospace" fill="#334687">  api.functional.*(connection, dto)</text>
-    <text x="16" y="109" font-size="10.0" fill="#334155">  패키지(@bodumcare/api-sdk)를 자동 생성</text>
+    <text x="16" y="92" font-size="10.0" font-weight="700" fill="#334687">  패키지(@bodumcare/api-sdk · @biz/api-sdk)</text>
+    <text x="16" y="110" font-size="10.0" fill="#334155">  를 컨트롤러 코드에서 자동 생성</text>
     <rect x="16" y="124" width="266" height="48" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
     <text x="26" y="142" font-size="9.7" font-weight="700" fill="#0F172A">효과: 클라이언트별 통신 구현 제거</text>
     <text x="26" y="159" font-size="9.4" fill="#475569">웹·RN·Next 어디서든 axios/fetch 직접 작성 불필요</text>
@@ -196,9 +196,9 @@ const BODUMCARE_SDK_NX_SVG = `
     <text x="344" y="24" font-size="11.1" font-weight="700" fill="#FFFFFF">2. 그래서 Nx 20 모노레포로 통합한 이유 (사내 코어)</text>
     <text x="344" y="51" font-size="10.2" font-weight="700" fill="#1E3A8A">서버 + SDK + 10개 웹·앱을 단일 의존성 그래프로 연결</text>
     <text x="344" y="74" font-size="10.0" fill="#1E293B">· staff(Webpack/RN) · protector(RN) · partner(Vite) · website(Next)</text>
-    <text x="344" y="95" font-size="10.0" fill="#1E293B">· dependsOn: ["^build"] 연쇄 빌드로 서버 DTO가 바뀌면</text>
+    <text x="344" y="95" font-size="10.0" fill="#1E293B">· 의존성 순서 자동 빌드로 서버 API 스펙이 바뀌면</text>
     <text x="344" y="114" font-size="10.0" font-weight="700" fill="#334687">  SDK 재생성 → 의존 프론트·앱 컴파일 에러가 배포 전 즉시 검출</text>
-    <text x="344" y="136" font-size="10.0" fill="#1E293B">· nx show projects --affected 로 영향받는 앱만 선별 빌드·배포</text>
+    <text x="344" y="136" font-size="10.0" fill="#1E293B">· 변경 영향이 있는 앱만 골라 빌드·테스트해 배포 시간 단축</text>
     <text x="344" y="159" font-size="9.6" font-weight="700" fill="#334155">+ 윈도우 원클릭 로컬·DB GUI로 3개 DB·프로시저·7개 앱 즉시 기동</text>
 
     <line x1="690" y1="96" x2="722" y2="96" stroke="#334687" stroke-width="2" marker-end="url(#csSdkArr)" />
@@ -486,13 +486,13 @@ const CASE_STUDIES = {
             img: "/shots/papyrus-event-wardecl.webp",
             alt: "동부전선 상위 흐름 띠 및 개전·참전 원장 화면",
             caption: "<strong>상위 흐름 띠와 개전·참전 기록 (클릭 시 확대)</strong> — 큰 전쟁 속 현재 위치(<code>11건 중 5번째</code>)와 기습·선전포고·동맹 참전 경위를 보여줍니다.",
-            meta: "parentEventId · WarDeclaration · JPA default_batch_fetch_size (IN)",
+            meta: "parentEventId · WarDeclaration · JPA IN 묶음 조회",
             title: "큰 전쟁 속 현재 위치를 알려 주는 흐름 띠와 JPA 다중 컬렉션 조회 정리",
             intro: "개별 전투 화면을 보고 있을 때도 상위 전쟁 전체에서 몇 번째 지점인지 상단 띠로 알려 주어 앞뒤 사건으로 바로 넘어가고, 누가 어떤 방식으로 참전했는지 확인하는 화면입니다.",
             points: [
               {
                 title: "여러 하위 목록 조회 시 생기는 JPA 예외와 <code>N+1</code> 해결",
-                desc: "사건 상세는 하위 사건·참여국·인물·진영 등 여러 목록을 한꺼번에 읽습니다. 한 번에 <code>Fetch Join</code>하면 <code>MultipleBagFetchException</code>이 나고 그냥 두면 <code>N+1</code>이 생겨서 <code>IN</code> 묶음 조회(<code>batch_fetch_size</code>)로 풀고, 하위 순서가 거꾸로 나오던 정렬 버그도 함께 고쳤습니다.",
+                desc: "사건 상세는 하위 사건·참여국·인물·진영 등 여러 목록을 한꺼번에 읽습니다. 한 번에 <code>Fetch Join</code>하면 <code>MultipleBagFetchException</code>이 나고 그냥 두면 <code>N+1</code>이 생겨서 <code>IN</code> 묶음 조회로 풀고, 하위 순서가 거꾸로 나오던 정렬 버그도 함께 고쳤습니다.",
               },
               {
                 title: "참전 경위 기록을 각 나라의 전쟁사 탭과 양방향 연결",
@@ -752,17 +752,17 @@ const CASE_STUDIES = {
             tabLabel: "통신 SDK 통일과 Nx 모노레포",
             svg: BODUMCARE_SDK_NX_SVG,
             caption: "<strong>서버 API 작성 → 통신 SDK 자동 생성 → Nx 연쇄 검증 구조</strong> — 프론트마다 <code>axios/fetch</code>를 따로 짜지 않고 SDK 함수 하나로 통신합니다.",
-            meta: "@bodumcare/api-sdk (Nestia) · Nx 20 (dependsOn: ^build · nx affected)",
+            meta: "@bodumcare/api-sdk (Nestia) · Nx 20 모노레포 (연쇄 타입 검증 · 선별 빌드)",
             title: "앱마다 통신 코드를 따로 짜던 중복을 없앤 SDK와, Nx로 묶은 이유",
             intro: "웹(Webpack·Next·Vite)과 모바일(React Native) 앱이 늘어나면서 앱마다 axios/fetch 호출과 URL·응답 타입을 각자 짜다 보니 스펙이 조금만 바뀌어도 런타임 오류가 반복됐습니다.",
             points: [
               {
                 title: "백엔드 API만 만들면 프론트는 SDK 함수만 부르면 끝나는 구조",
-                desc: "<code>NestJS</code> 컨트롤러를 작성하면 타입뿐 아니라 실제 호출 함수(<code>api.functional.*</code>)까지 자동 생성되는 <code>@bodumcare/api-sdk</code>를 도입해, 프론트 개발자는 별도 통신 기술을 신경 쓸 필요 없이 SDK 함수 호출만으로 개발하게 통일했습니다.",
+                desc: "<code>NestJS</code> 컨트롤러를 작성하면 타입뿐 아니라 실제 호출 함수까지 자동 생성되는 <code>@bodumcare/api-sdk</code>를 도입해, 프론트 개발자는 별도 통신 기술을 신경 쓸 필요 없이 SDK 함수 호출만으로 개발하게 통일했습니다.",
               },
               {
                 title: "이 SDK 효과를 살리기 위해 <code>Nx 20</code> 모노레포로 통합",
-                desc: "서버와 10개 웹·앱을 <code>Nx</code> 의존성 그래프(<code>^build</code>)로 묶자 <strong>백엔드 수정 → SDK 자동 재생성 → 이를 쓰는 모든 앱의 타입 깨짐 여부 확인</strong>이 배포 전에 한 번에 돌았고, <code>nx affected</code>로 영향받는 앱만 골라 빌드할 수 있게 됐습니다.",
+                desc: "서버와 10개 웹·앱을 <code>Nx</code> 의존성 그래프로 묶자 <strong>백엔드 수정 → SDK 자동 재생성 → 이를 쓰는 모든 앱의 타입 깨짐 여부 확인</strong>이 배포 전에 한 번에 돌았고, 변경 영향이 있는 앱만 골라 빌드할 수 있게 됐습니다.",
               },
             ],
           },
@@ -775,7 +775,7 @@ const CASE_STUDIES = {
             intro: "신규 인원이나 다른 작업자가 로컬 PC에 개발 환경을 꾸릴 때 잔여 프로시저와 여러 DB·서버 세팅이 너무 복잡해 이틀씩 걸리던 병목을 푼 도구입니다.",
             points: [
               {
-                title: "<code>Prisma</code>가 못 만드는 프로시저(<code>DEFINER</code> 충돌)와 3개 DB 자동 시딩",
+                title: "<code>Prisma</code>가 못 만드는 프로시저 권한 충돌과 3개 DB 자동 시딩",
                 desc: "아직 남아 있던 프로시저들에 실서버 전용 계정명이 박혀 있어 로컬 DB에 그냥 넣으면 권한 오류가 났습니다. Docker 기동 시 3개 물리 DB 스키마와 로컬 계정 권한, 프로시저 본문을 순서대로 자동 주입하도록 시딩 스크립트를 표준화했습니다.",
               },
               {
@@ -889,7 +889,7 @@ const CASE_STUDIES = {
               },
               {
                 title: "파드 교체 중 <code>502</code> 끊김과 다중 파드 배치 중복 실행 해결",
-                desc: "파드 종료 시 간헐적 <code>502</code>가 나던 문제를 <code>maxUnavailable: 0</code> + <code>preStop</code> 대기 + Nest 종료 훅으로 잡고, 파드 확장(2~6개) 시 스케줄러가 중복 실행되지 않게 배치를 독립 K8s <code>CronJob</code>으로 분리했습니다.",
+                desc: "파드 종료 시 간헐적 <code>502</code>가 나던 문제를 새 파드 준비 확인 후 이전 파드에 종료 대기 시간과 Nest 정상 종료 처리를 두어 잡고, 파드 확장(2~6개) 시 스케줄러가 중복 실행되지 않게 배치를 독립 K8s <code>CronJob</code>으로 분리했습니다.",
               },
             ],
           },
