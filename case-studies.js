@@ -160,7 +160,7 @@ const BODUMCARE_PROC_SVG = `
     <text x="728" y="74" font-size="10.1" fill="#1E293B">· 기존 PHP와 /api/v2 경로 분기 공존으로 무중단 전환</text>
     <text x="728" y="95" font-size="10.1" fill="#1E293B">· Prisma: 3개 물리 DB 스키마 이력 관리 · 일반 CRUD</text>
     <text x="728" y="116" font-size="10.1" fill="#1E293B">· Kysely&lt;DB&gt;: .prisma 타입 기반 복잡 조인·집계 이관</text>
-    <text x="728" y="137" font-size="10.1" fill="#1E293B">· 컴파일 단계 컬럼 오타 차단 + 청구 스냅샷 자동 검증</text>
+    <text x="728" y="137" font-size="10.1" fill="#1E293B">· 컴파일 단계 컬럼 오타 차단 + 실제 청구 금액 자동 검증</text>
     <text x="728" y="162" font-size="9.7" font-weight="700" fill="#334687">→ 수기 명세표는 자동 생성 @bodumcare/api-sdk로 대체</text>
   </svg>
 </div>
@@ -277,11 +277,11 @@ const BARAEM_ILGADA_SVG = `
 
     <rect x="270" y="6" width="246" height="120" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
     <rect x="270" y="6" width="246" height="25" rx="6" fill="#1E293B" />
-    <text x="280" y="22" font-size="11" font-weight="700" fill="#FFFFFF">2. 자정 · 야간 · 공휴일 시간 절단</text>
+    <text x="280" y="22" font-size="11" font-weight="700" fill="#FFFFFF">2. 자정 · 야간 · 공휴일 시간 분리</text>
     <text x="280" y="47" font-size="10.1" fill="#334155">· 자정 경계(휴일 21시~익일 04시) 분리</text>
-    <text x="280" y="66" font-size="10.1" fill="#334155">· 야간(22~06시 · 0.5배) 구간 절단 합산</text>
+    <text x="280" y="66" font-size="10.1" fill="#334155">· 야간(22~06시 · 0.5배) 시간 분리 합산</text>
     <text x="280" y="85" font-size="10.1" fill="#334155">· 관공서 공휴일 휴일/평일 적용 분기</text>
-    <text x="280" y="104" font-size="10.1" fill="#334155">· 계획표 대비 근무↔미근무 4가지 판정</text>
+    <text x="280" y="104" font-size="10.1" fill="#334155">· 유급휴일 계획표 ↔ 실제 출근 대조</text>
 
     <line x1="516" y1="66" x2="538" y2="66" stroke="#334687" stroke-width="1.5" marker-end="url(#csIlgadaArr)" />
 
@@ -332,12 +332,12 @@ const CASE_STUDIES = {
             intro: "상용 3D 지도 엔진은 무겁고 타일 서버 의존도가 크며 기성 지구본 위젯은 정해진 점·선만 지원해 확장하기 어려웠습니다. 개인 3D 포트폴리오 사이트를 제작하며 다뤄 본 Three.js로 지구본·3D 전투 흐름도·3층 인과도까지 직접 구현했습니다.",
             points: [
               {
-                title: "<code>&lt;canvas&gt;</code> 대륙 텍스처와 지구를 뚫지 않는 3D 베지어 곡선",
-                desc: "외부 지도 서버 없이 세계 대륙·국경 <code>GeoJSON</code>을 <code>d3-geo</code>로 <code>&lt;canvas&gt;</code>에 그려 구체(<code>SphereGeometry</code>)에 입히고, 위경도를 3D 좌표로 변환해 거리에 비례해 공중으로 휘어지는 3D 곡선으로 지구를 뚫지 않는 연결선을 그렸습니다.",
+                title: "<code>&lt;canvas&gt;</code>에 그린 대륙 이미지와 지구를 뚫지 않는 공중 3D 곡선",
+                desc: "외부 지도 서버 없이 대륙·국경 <code>GeoJSON</code>을 <code>d3-geo</code>로 <code>&lt;canvas&gt;</code>에 그려 구체(<code>SphereGeometry</code>)에 입히고, 두 지점을 직선으로 이으면 지구 안쪽을 파고들어서 거리가 멀수록 가운데를 공중으로 더 높게 띄운 3D 곡선으로 그렸습니다.",
               },
               {
-                title: "법선 벡터 내적으로 뒷면 이름표 숨기기와 수도 사건 나선 배치",
-                desc: "카메라 방향과 지표면 법선 벡터의 내적(<code>dot</code>)으로 지구 반대편 글자는 렌더링에서 빼서 버벅임을 막았고, 같은 수도 좌표에 몰린 사건 기둥들은 새로고침해도 위치가 유지되도록 황금각 나선 오프셋으로 펼쳐 배치했습니다.",
+                title: "지구 뒷면 이름표 숨기기와 같은 수도 사건 펼쳐 놓기",
+                desc: "지구본을 돌릴 때 반대편 글자까지 비치거나 버벅이지 않도록 카메라 각도 기준 앞쪽 반구에 있는 사건만 골라 띄웠고, 같은 수도 좌표에 몰린 사건 기둥들은 겹치지 않게 일정한 각도 간격으로 둘러 펼쳐 배치했습니다.",
               },
             ],
           },
@@ -448,7 +448,7 @@ const CASE_STUDIES = {
             videoMp4: "/shots/papyrus-spacetime-loop.mp4",
             poster: "/shots/papyrus-spacetime-cube.webp",
             caption: "<strong>지도·시간축 3D 전투 흐름도 (실제 동작)</strong> — 바닥 지도 위에 발생 순서 높이로 전투를 쌓고 입체·지도·연표로 시점을 바꿉니다.",
-            meta: "Three.js · 카메라 시점 전환 · 시공간 큐브(Space-Time Cube)",
+            meta: "Three.js · 위경도 바닥 + 시간 높이 배치 · 원근/직교 카메라 전환",
             title: "같은 지역에서 반복된 교전을 시간 높이로 구분한 3D 전투 흐름도",
             intro: "평면 지도에서는 같은 도시나 해협에서 여러 달 동안 주고받은 전투 마커가 한 자리에 겹쳐 순서를 알기 어렵습니다. 바닥 지도 위에 시간 높이(Y축)로 전투를 쌓아 전선 이동이 보이게 만든 화면입니다.",
             points: [
@@ -533,8 +533,8 @@ const CASE_STUDIES = {
                 desc: "처음에 물리 Force 그래프로 띄웠더니 아직 인과선이 없는 사건들이 섬처럼 흩어졌고, 100여 개 마디를 평면에 다 펼치니 글자가 점처럼 작아졌습니다. 소속 트리를 뼈대로 고정한 뒤 큰 시기 단계별 접기와 원인·결과 선이 이어진 사건만 추려 보는 필터로 먼저 정리했습니다.",
               },
               {
-                title: "<code>Three.js</code> Y축 3층 높이 배치와 BFS 최단 인과 경로 탐색",
-                desc: "평면(<code>@xyflow/react</code>)에서는 소속 가지와 인과선이 겹쳐서, <code>Three.js</code>로 같은 그래프를 Y축 3개 높이(바닥 소속 · 중간 인과 아치선 · 상단 공통 인물)로 배치하고 너비 우선 탐색(BFS)으로 두 사건 사이 연결 경로만 강조되게 구현했습니다.",
+                title: "<code>Three.js</code> Y축 3층 높이 배치와 사건 간 최단 연결 경로 찾기",
+                desc: "평면(<code>@xyflow/react</code>)에서는 소속 가지와 인과선이 겹쳐서, <code>Three.js</code>로 같은 그래프를 Y축 3개 높이(바닥 소속 · 중간 인과 곡선 · 상단 공통 인물)로 배치하고 선택한 두 사건 사이의 최단 연결 경로만 강조되게 구현했습니다.",
               },
             ],
           },
@@ -565,7 +565,7 @@ const CASE_STUDIES = {
             ],
           },
           {
-            tabLabel: "가계도 구현(React·SVG) · 촌수",
+            tabLabel: "가계도 구현 · 촌수 계산",
             img: "/shots/papyrus-genealogy-multi.webp",
             alt: "다중 배우자 및 입양 가계도 화면",
             caption: "<strong>다중 배우자·입양 가계도 구현 (클릭 시 확대)</strong> — React 카드 레이아웃과 동일 픽셀 폭을 공유하는 SVG <code>&lt;path&gt;</code> 분기선으로 그렸습니다.",
@@ -575,7 +575,7 @@ const CASE_STUDIES = {
             points: [
               {
                 title: "단일 픽셀 폭 공유, 다중 배우자 묶음선과 이복형제 점선 오버레이",
-                desc: "자손 수로 계산한 동일 픽셀 폭을 HTML 칸 넓이와 SVG <code>&lt;path&gt;</code> 좌표에 함께 넣어 맞추고, 다중 배우자는 각 카드 중앙에서 모으는 <code>]</code> 묶음선으로, <code>[자녀+배우자]</code> 칸은 친자녀 중심까지만 선을 끊고 <code>translateX</code>로 정렬했습니다. 형제는 실측 좌표(<code>useLayoutEffect</code>) 오버레이로 친형제 실선과 이복형제 점선 높이를 나눴습니다.",
+                desc: "자손 수로 계산한 동일 픽셀 폭을 HTML 칸 넓이와 SVG <code>&lt;path&gt;</code> 좌표에 함께 넣어 맞추고, 다중 배우자는 각 카드 중앙에서 가지를 모으는 ‘ㄷ’자 형태 선으로, 기혼 자녀 칸은 친자녀 중심까지만 선을 끊고 <code>translateX</code>로 정렬했습니다. 형제는 실측 좌표(<code>useLayoutEffect</code>) 오버레이로 친형제 실선과 이복형제 점선 높이를 나눴습니다.",
               },
               {
                 title: "중복 조상 접기, 혈연·입양 촌수 계산과 한 세대씩 묶어 조회",
@@ -787,8 +787,8 @@ const CASE_STUDIES = {
           {
             tabLabel: "외주 코드 보호용 사내 Verdaccio",
             img: "/shots/bodum-monorepo-tree.webp",
-            alt: "Nx 단일 모노레포 apps 및 packages/verdaccio 디렉터리 구조",
-            caption: "<strong>Nx 모노레포 및 <code>packages/verdaccio/</code> 분리 구조 (클릭 시 확대)</strong> — 핵심 소스는 닫아 두고 외주 협업에 필요한 패키지만 골라 발행합니다.",
+            alt: "Nx 단일 모노레포 및 외주 배포용 패키지 분리 구조",
+            caption: "<strong>Nx 모노레포 및 외주 배포용 패키지 분리 구조 (클릭 시 확대)</strong> — 핵심 소스는 닫아 두고 외주 협업에 필요한 패키지만 골라 발행합니다.",
             meta: "사내 Verdaccio 레지스트리 · 스코프별 ACL (readonly) · 공용 ESLint · API 요청서",
             title: "모노레포 원본은 비공개로 지키면서 외주사에도 똑같은 SDK를 배포",
             intro: "외주 개발사와 모바일·화면 작업을 함께할 때 핵심 정산 로직과 3개 DB 스키마가 들어 있는 모노레포 전체 소스를 열어 줄 수 없어 구축한 패키지 분리 구조입니다.",
@@ -815,7 +815,7 @@ const CASE_STUDIES = {
             img: "/shots/bodum-mobile-suite.webp",
             alt: "보듬케어 현장 직원 및 보호자 모바일 앱 3종 화면",
             caption: "<strong>현장 직원 · 보호자 · 보행 재활 모바일 앱 (클릭 시 확대)</strong> — 앱별 독립 JWT와 단일 SDK로 센터 웹 ERP 및 재활 기기 DB와 연동됩니다.",
-            meta: "NestJS · Passport 멀티 JWT · Reflector 메뉴 권한 가드 · 멀티 물리 DB",
+            meta: "NestJS · 서비스별 독립 JWT · 계정별 메뉴 권한 검증 · 멀티 물리 DB",
             title: "웹 도메인에 묶여 있던 파일 세션을 걷어내고 모바일·스마트 재활 기기로 확장",
             intro: "기존 PHP 파일 세션은 센터 PC 웹 도메인 하나에서만 동작해 모바일 앱과 외부 기기 확장이 막혀 있었습니다. 서비스별 독립 로그인과 외부 기기 DB 연동을 새로 짰습니다.",
             points: [
