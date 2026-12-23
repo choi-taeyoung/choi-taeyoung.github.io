@@ -565,17 +565,17 @@ const CASE_STUDIES = {
             ],
           },
           {
-            tabLabel: "가계도 구현(카드·♥·SVG)",
+            tabLabel: "가계도 구현(React·SVG) · 촌수",
             img: "/shots/papyrus-genealogy-multi.webp",
-            alt: "다중 배우자 하트 결합 및 입양 가계도 화면",
-            caption: "<strong>다중 배우자(<code>♥</code>)·입양 가계도 구현 (클릭 시 확대)</strong> — React 카드·하트 배지와 픽셀 폭을 공유하는 SVG <code>&lt;path&gt;</code> 분기선으로 그렸습니다.",
-            meta: "React Flexbox 카드/하트(♥) + 픽셀 공유 SVG <path> · MySQL 세대 묶음 조회",
-            title: "React 카드·부부 하트(♥)와 픽셀 공유 SVG 선으로 직접 구현한 가계도와 촌수",
-            intro: "기성 트리 라이브러리는 부부 하트(♥) 결합·재혼 배우자·이복형제를 지원하지 않아, 인물 카드와 하트 배지는 React(Flexbox)로 놓고 세대 분기선·형제 선은 픽셀 단위 SVG <path>로 직접 그려 맞췄습니다.",
+            alt: "다중 배우자 및 입양 가계도 화면",
+            caption: "<strong>다중 배우자·입양 가계도 구현 (클릭 시 확대)</strong> — React 카드 레이아웃과 동일 픽셀 폭을 공유하는 SVG <code>&lt;path&gt;</code> 분기선으로 그렸습니다.",
+            meta: "React Flexbox 카드 + 픽셀 공유 SVG <path> · MySQL 세대 묶음 조회",
+            title: "React 카드와 픽셀 단위 SVG 분기선으로 직접 구현한 가계도와 촌수",
+            intro: "기성 트리 라이브러리는 다중 배우자 결합·기혼 자녀·이복형제를 지원하지 않아, 인물 카드와 부부 결합 배지는 React(Flexbox)로 놓고 세대 분기선·형제 선은 픽셀 단위 SVG <path>로 직접 그려 맞췄습니다.",
             points: [
               {
-                title: "단일 픽셀 폭 공유, 다중 배우자 <code>♥</code> 묶음선과 이복형제 점선 오버레이",
-                desc: "자손 수로 계산한 동일 픽셀 폭을 HTML 칸 넓이와 SVG <code>&lt;path&gt;</code> 좌표에 함께 넣어 맞추고, 다중 배우자는 각 카드 중앙에서 모으는 <code>]</code> 선과 <code>♥</code>로, <code>[자녀 ♥ 배우자]</code> 칸은 친자녀 중심까지만 선을 끊고 <code>translateX</code>로 정렬했습니다. 형제는 실측 좌표(<code>useLayoutEffect</code>) 오버레이로 친형제 실선과 이복형제 점선의 높이를 나눴습니다.",
+                title: "단일 픽셀 폭 공유, 다중 배우자 묶음선과 이복형제 점선 오버레이",
+                desc: "자손 수로 계산한 동일 픽셀 폭을 HTML 칸 넓이와 SVG <code>&lt;path&gt;</code> 좌표에 함께 넣어 맞추고, 다중 배우자는 각 카드 중앙에서 모으는 <code>]</code> 묶음선으로, <code>[자녀+배우자]</code> 칸은 친자녀 중심까지만 선을 끊고 <code>translateX</code>로 정렬했습니다. 형제는 실측 좌표(<code>useLayoutEffect</code>) 오버레이로 친형제 실선과 이복형제 점선 높이를 나눴습니다.",
               },
               {
                 title: "중복 조상 접기, 혈연·입양 촌수 계산과 한 세대씩 묶어 조회",
