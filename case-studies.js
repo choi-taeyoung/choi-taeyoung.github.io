@@ -120,8 +120,8 @@ const BODUMCARE_ARCH_SVG = `
 const BODUMCARE_PROC_SVG = `
 <div class="cs-svg-box">
   <div class="cs-svg-head">
-    <strong>데이터 접근 · 프로시저 통제의 3단계 진화 — 블랙박스 DB 루틴 → 단일 파일 형상관리 → Prisma · Kysely</strong>
-    <span>5자리 호출 코드(APCODE) + 583개 루틴의 무이력·롤백/추적 불가 문제를 단계적으로 해결</span>
+    <strong>DB 프로시저 버전 관리 구축부터 서버 코드 전환까지의 3단계 과정 — 무이력 DB 프로시저 → Git 코드 관리 → Prisma · Kysely</strong>
+    <span>DB 안에만 있어 변경 이력과 영향 범위를 알 수 없던 580여 개 프로시저를 코드로 관리한 뒤 도메인별 서버 코드로 전환</span>
   </div>
   <svg viewBox="0 0 1040 198" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="보듬케어 프로시저 3단계 전환 구조도">
     <defs>
@@ -551,7 +551,7 @@ const CASE_STUDIES = {
     kicker: "실무 프로젝트 · ㈜엠게임 개발팀 대리 (2023.04 ~ 2025.11 · 2년 8개월)",
     title: "보듬케어 — 웹·모바일 장기요양 통합 SaaS 개편과 청구·인프라 설계",
     summary:
-      "블랙박스 프로시저로 묶여 있던 PHP + React 단일 웹을 운영 중단 없이 NestJS · 통합 통신 SDK · Nx 모노레포 · K8s 구조로 전환한 요약입니다.",
+      "변경 이력 없이 DB 프로시저에 묶여 있던 PHP + React 단일 웹을 운영 중단 없이 NestJS · 통합 통신 SDK · Nx 모노레포 · K8s 구조로 전환한 요약입니다.",
     links: [
       { label: "보듬케어 8p 포트폴리오 PDF", href: "/docs/taeyoung-bodumcare-portfolio.pdf" },
       { label: "서비스 사이트 (bodumcare.com)", href: "https://www.bodumcare.com" },
@@ -560,8 +560,8 @@ const CASE_STUDIES = {
       {
         id: "roadmap",
         badge: "01",
-        label: "블랙박스 프로시저 통제 → NestJS·Kysely",
-        title: "누가 바꿨는지조차 알 수 없던 580여 개 프로시저를 단일 파일로 통제한 뒤 NestJS · Prisma · Kysely로 전환",
+        label: "DB 프로시저 버전 관리 → NestJS·Kysely",
+        title: "변경 이력이 남지 않던 580여 개 DB 프로시저를 Git 코드로 관리한 뒤 NestJS · Prisma · Kysely로 전환",
         meta: "단일 루틴 파일(2.8만 줄) · mysqldump Diff · /api/v2 무중단 경로 분기 · NestJS · Prisma · Kysely<DB>",
         html: `
           <div class="cs-showcase">
@@ -607,8 +607,8 @@ const CASE_STUDIES = {
       {
         id: "nx-docker-pki",
         badge: "02",
-        label: "통신 통일 SDK · Nx 통합 · 사내 Verdaccio",
-        title: "앱별 통신 구현을 없앤 API SDK와 Nx 모노레포 연쇄 검증, 원클릭 로컬 GUI 및 사내 Verdaccio",
+        label: "통합 통신 SDK · Nx 모노레포 · 외주 배포",
+        title: "앱별 통신 코드를 통일한 API SDK와 Nx 모노레포, 원클릭 로컬 세팅 및 외주 패키지 배포(Verdaccio)",
         meta: "@bodumcare/api-sdk (Nestia) · Nx 20 (^build · affected) · 사내 Verdaccio readonly · Windows 원클릭 관리 GUI",
         html: `
           <div class="cs-showcase">
@@ -646,8 +646,8 @@ const CASE_STUDIES = {
       {
         id: "backend-nhis",
         badge: "03",
-        label: "독립 인증 · 이종 물리 DB · 청구 검증",
-        title: "4개 앱 독립 JWT·메뉴 권한 가드, 재활 기기 물리 DB 통합, 실센터 청구 스냅샷 검증",
+        label: "독립 인증 · 재활 기기 DB · 청구 금액 검증",
+        title: "4개 앱 독립 인증·메뉴 권한 분리, 외부 재활 기기 DB 연동 및 공단 청구 금액 자동 검증",
         meta: "Passport 멀티 JWT · Reflector 메뉴 가드 · 이종 물리 DB 매핑 · 건보공단 4종 동기화 · bills.spec.ts",
         html: `
           <div class="cs-showcase">
@@ -681,8 +681,8 @@ const CASE_STUDIES = {
       {
         id: "cicd-k8s",
         badge: "04",
-        label: "K8s 무중단 배포 · 벡터 PDF · 보안",
-        title: "주간 90분 점검을 없앤 Jenkins·K8s 무중단 배포, 웹 빌드·벡터 PDF 개선 및 개인정보 보호",
+        label: "K8s 무중단 배포 · 법정 PDF · 개인정보 보호",
+        title: "주간 90분 점검을 없앤 Jenkins·K8s 무중단 배포, 웹 빌드·법정 서식 PDF 개선 및 개인정보 보호",
         meta: "Jenkins 동적 파드 · BuildKit --secret · K8s RollingUpdate/CronJob · @react-pdf/renderer · AES-256-GCM",
         html: `
           <div class="cs-showcase">
@@ -745,8 +745,8 @@ const CASE_STUDIES = {
       {
         id: "biz-platform",
         badge: "01",
-        label: "센터·세무대행 플랫폼 & 바로빌 연동",
-        title: "센터·세무대행 투트랙 플랫폼(biz-api · partner) 단독 구축과 바로빌 3종 회계장부 자동화",
+        label: "기관·세무대행 플랫폼 & 바로빌 연동",
+        title: "요양기관·세무대행 통합 플랫폼(biz-api · partner) 단독 구축과 바로빌 3종 회계장부 자동화",
         meta: "NestJS · Prisma · React 19 (FSD) · @biz/api-sdk · 바로빌 SOAP 3종 연동",
         html: `
           <div class="cs-showcase">
