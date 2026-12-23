@@ -22,7 +22,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/style.css" />
 
-    <noscript>
+      <noscript>
       <style>
         .preloader,
         .experience,
@@ -37,7 +37,8 @@
         .section-margin{
           height: 0;
         }
-        .arrow-svg-wrapper{
+        .arrow-svg-wrapper,
+        .hero-actions{
           opacity: 1;
         }
       </style>
@@ -116,8 +117,6 @@
         </div>
       </div>
 
-      <p class="bgm-hint" aria-hidden="true">화면을 누르면 음악이 시작됩니다</p>
-
       <main class="page-wrapper" asscroll>
         <section class="hero">
           <div class="hero-wrapper">
@@ -129,6 +128,11 @@
             <div class="hero-main">
               <h1 class="hero-main-title" aria-label="최태영">최태영</h1>
               <p class="hero-main-description" aria-label="6년차 백엔드·풀스택 엔지니어. 정산·회계·공공 연동 등 업무 시스템과 데이터 시각화를 개발합니다">6년차 백엔드 · 풀스택 엔지니어 — 정산·회계·공공 연동 등 업무 시스템과 데이터 시각화를 개발합니다</p>
+              <div class="hero-actions">
+                <button type="button" class="hero-cta-primary" data-jump-target="#section-work">프로젝트 바로 보기 ↓</button>
+                <a class="hero-cta-ghost" href="/docs/taeyoung-bodumcare-portfolio.pdf" target="_blank" rel="noopener">보듬케어 PDF (8p) ↗</a>
+                <a class="hero-cta-ghost" href="/docs/taeyoung-papyrus-portfolio.pdf" target="_blank" rel="noopener">파피루스 PDF (7p) ↗</a>
+              </div>
             </div>
 
             <div class="hero-second">
@@ -324,9 +328,12 @@
               <div class="project-deepdive">
                 <div class="project-deepdive-head">
                   <span class="project-deepdive-label">화면과 핵심 문제 해결 요약 (4개 주제)</span>
-                  <button type="button" class="project-deepdive-cta" data-open-case="papyrus">
-                    설계 요약 보기 →
-                  </button>
+                  <div class="project-deepdive-actions">
+                    <a class="project-pdf-link" href="/docs/taeyoung-papyrus-portfolio.pdf" target="_blank" rel="noopener">상세 PDF (7p) ↗</a>
+                    <button type="button" class="project-deepdive-cta" data-open-case="papyrus">
+                      설계 요약 보기 →
+                    </button>
+                  </div>
                 </div>
                 <div class="project-topic-grid">
                   <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="country-globe"><span class="project-topic-num">01</span>세계 지도 · 국가 통합 아카이브</button>
@@ -398,9 +405,12 @@
               <div class="project-deepdive">
                 <div class="project-deepdive-head">
                   <span class="project-deepdive-label">프로시저 버전 관리·전환 · 통합 SDK와 Nx · 독립 인증 · K8s 요약 (4개 주제)</span>
-                  <button type="button" class="project-deepdive-cta" data-open-case="bodumcare">
-                    설계 요약 보기 →
-                  </button>
+                  <div class="project-deepdive-actions">
+                    <a class="project-pdf-link" href="/docs/taeyoung-bodumcare-portfolio.pdf" target="_blank" rel="noopener">상세 PDF (8p) ↗</a>
+                    <button type="button" class="project-deepdive-cta" data-open-case="bodumcare">
+                      설계 요약 보기 →
+                    </button>
+                  </div>
                 </div>
                 <div class="project-topic-grid">
                   <button type="button" class="project-topic-chip" data-open-case="bodumcare" data-case-tab="roadmap"><span class="project-topic-num">01</span>DB 프로시저 버전 관리 → NestJS·Kysely</button>
@@ -437,7 +447,7 @@
                 <div class="showcase-tabs" role="tablist" aria-label="보듬케어 비즈 대표 화면 전환">
                   <button type="button" class="showcase-tab is-active" role="tab" aria-selected="true">비즈 통합 대시보드</button>
                   <button type="button" class="showcase-tab" role="tab" aria-selected="false">관·항·목·세목 계정 트리</button>
-                  <button type="button" class="showcase-tab" role="tab" aria-selected="false">결의서·현금출납장·원장</button>
+                  <button type="button" class="showcase-tab" role="tab" aria-selected="false">보건복지부 W4C 공식 인증</button>
                 </div>
 
                 <figure class="showcase-slide is-active">
@@ -455,10 +465,10 @@
                 </figure>
 
                 <figure class="showcase-slide" hidden>
-                  <a class="project-figure-link" href="/shots/bodum-biz-ledger.webp" aria-label="보듬케어 비즈 회계장부 결의서 및 현금출납장 화면 크게 보기">
-                    <img src="/shots/bodum-biz-ledger.webp" width="840" height="350" loading="lazy" decoding="async" alt="보듬케어 비즈 회계장부 조회 화면. 좌측에서 결의서, 현금출납장, 총계정원장을 선택하고 개별 및 일괄 출력이 가능하다." />
+                  <a class="project-figure-link" href="/shots/bodum-w4c-cert.webp" aria-label="보건복지부 W4C 표준연계 공식 검증 결과서 크게 보기">
+                    <img src="/shots/bodum-w4c-cert.webp" width="1240" height="1754" loading="lazy" decoding="async" alt="보건복지부 차세대 사회서비스정보시스템 W4C 표준연계 27개 전 항목 공식 적합 검증 결과서 공문." />
                   </a>
-                  <figcaption><strong>결의서 · 현금출납장 · 총계정원장 조회 및 출력</strong> — 바로빌에서 수집한 입출금 내역이 전표 승인 후 회계장부와 일괄 벡터 PDF 출력으로 이어집니다.</figcaption>
+                  <figcaption><strong>보건복지부 W4C 표준연계 공식 검증 결과서</strong> — 예결산·결의서·원장·종사자·급여 등 27개 정부 연계 테스트 전 항목에서 공식 ‘적합’ 인증을 받았습니다.</figcaption>
                 </figure>
               </div>
 
@@ -471,9 +481,12 @@
               <div class="project-deepdive">
                 <div class="project-deepdive-head">
                   <span class="project-deepdive-label">회계·세무 플랫폼 · Java/Tomcat 인증 서버 · W4C 표준연계 요약 (3개 주제)</span>
-                  <button type="button" class="project-deepdive-cta" data-open-case="bodumcare-biz">
-                    설계 요약 보기 →
-                  </button>
+                  <div class="project-deepdive-actions">
+                    <a class="project-pdf-link" href="/docs/taeyoung-bodumcare-portfolio.pdf" target="_blank" rel="noopener">상세 PDF (8p) ↗</a>
+                    <button type="button" class="project-deepdive-cta" data-open-case="bodumcare-biz">
+                      설계 요약 보기 →
+                    </button>
+                  </div>
                 </div>
                 <div class="project-topic-grid">
                   <button type="button" class="project-topic-chip" data-open-case="bodumcare-biz" data-case-tab="biz-platform"><span class="project-topic-num">01</span>기관·세무대행 플랫폼 &amp; 바로빌 연동</button>
@@ -592,9 +605,12 @@
               <div class="project-deepdive">
                 <div class="project-deepdive-head">
                   <span class="project-deepdive-label">대학 예약·SSO/워크넷 · 다단계 직급/수당 정산 · 바우처 노무 시뮬레이션 상세 (3개 주제)</span>
-                  <button type="button" class="project-deepdive-cta" data-open-case="baraem">
-                    설계 요약 보기 →
-                  </button>
+                  <div class="project-deepdive-actions">
+                    <a class="project-pdf-link" href="/docs/taeyoung-project-history.pdf" target="_blank" rel="noopener">참여 이력 PDF (1p) ↗</a>
+                    <button type="button" class="project-deepdive-cta" data-open-case="baraem">
+                      설계 요약 보기 →
+                    </button>
+                  </div>
                 </div>
                 <div class="project-topic-grid">
                   <button type="button" class="project-topic-chip" data-open-case="baraem" data-case-tab="donga-university"><span class="project-topic-num">01</span>동아대 포털 (스터디룸 예약 · SSO · 워크넷)</button>

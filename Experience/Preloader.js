@@ -160,6 +160,16 @@ export default class Preloader extends EventEmitter {
                     "reveal+=0.08"
                 )
                 .to(
+                    ".hero-actions",
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.38,
+                        ease: "power2.out",
+                    },
+                    "reveal+=0.14"
+                )
+                .to(
                     ".first-sub .animatedis",
                     {
                         yPercent: 0,
@@ -337,7 +347,7 @@ export default class Preloader extends EventEmitter {
         }
         document.body.classList.remove("experience-failed");
 
-        GSAP.set(".toggle-bar, .quick-nav, .arrow-svg-wrapper", { opacity: 1 });
+        GSAP.set(".toggle-bar, .quick-nav, .arrow-svg-wrapper, .hero-actions", { opacity: 1, y: 0 });
         GSAP.set(
             ".hero-main-title .animatedis, .hero-main-description .animatedis, .first-sub .animatedis, .second-sub .animatedis",
             { y: 0, yPercent: 0 }
