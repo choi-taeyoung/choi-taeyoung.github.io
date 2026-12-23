@@ -1,6 +1,13 @@
 import Experience from "./Experience/Experience.js";
+import setupAnalytics from "./analytics.js";
 import setupBgm from "./bgm.js";
 import setupUiEnhancements from "./ui-enhancements.js";
+
+try {
+    setupAnalytics();
+} catch {
+    // 분석 모듈 오류는 무시
+}
 
 try {
     setupBgm();
