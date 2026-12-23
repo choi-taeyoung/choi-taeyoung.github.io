@@ -171,9 +171,9 @@
             <h3 class="section-heading">개발하고 협업하는 기준</h3>
             <ul class="section-list">
               <li><strong>기획서 요약에만 기대지 않고 원문 문서를 끝까지 파고듭니다</strong> — 법령·고시, 정부 표준연계 가이드, 외부 OpenAPI 명세, 심사 요건을 원문과 실제 패킷 단위까지 꼼꼼히 대조하는 습관이 있습니다. 덕분에 가이드에 누락된 스펙이나 일정·규제 리스크를 개발 초기에 찾아내 대안을 역제안해 왔고, DB를 설계할 때도 당장 컬럼을 덧붙이기보다 이력 변화와 도메인 간 외래키 관계를 먼저 나누어 정책 변경에 흔들리지 않는 구조를 잡습니다.</li>
-              <li><strong>운영 중인 레거시도 멈추지 않고 단계적으로 바꿉니다</strong> — 오래된 프레임워크 부재 코드나 수백 개의 DB 프로시저, 주간 정기점검 수동 배포 환경을 만났을 때 전면 중단 재작성을 고집하지 않습니다. 먼저 관리 문서와 스냅샷 테스트로 영향 범위를 통제한 뒤, 기존 서버와 신규 서버가 공존하는 경로를 열어 변경이 잦고 위험한 도메인부터 무중단으로 이관해 왔습니다.</li>
+              <li><strong>운영 중인 레거시도 멈추지 않고 단계적으로 바꿉니다</strong> — 오래된 프레임워크 부재 코드나 수백 개의 DB 프로시저, 주간 정기점검 수동 배포 환경을 만났을 때 전면 중단 재작성을 고집하지 않습니다. 먼저 관리 문서와 기존 결과 자동 비교 테스트로 영향 범위를 확인한 뒤, 기존 서버와 신규 서버가 공존하는 경로를 열어 변경이 잦고 위험한 도메인부터 무중단으로 옮겨 왔습니다.</li>
               <li><strong>팀원 · 외주사 · 비개발 직군과의 협업 비용을 도구와 규칙으로 줄입니다</strong> — 메신저 구두 요청으로 스펙이 어긋나지 않도록 요청 양식과 기획자 합류 짧은 회의로 기준을 먼저 확정합니다. 코드 리뷰에서 반복되는 지적은 공용 린트 패키지로 자동화하고, 외주 협업 시에는 원본 소스를 노출하지 않는 패키지 배포 환경을, 복잡한 로컬·DB 세팅에는 버튼 하나로 끝내는 관리 프로그램을 직접 만들어 팀 전체의 속도를 높였습니다.</li>
-              <li><strong>보안과 데이터 정합성 안에서 AI를 실용적으로 통제합니다</strong> — 코딩 보조 AI든 서비스 내 입력 보조 AI든 무분별하게 기존 코드나 데이터를 고치지 못하도록 스키마·작업 규칙과 서버 대조 검증 코드를 먼저 세웁니다. 실제 고객 개인정보·운영 DB·사내 인증키가 외부 모델에 노출되지 않도록 격리하고, 인증·권한·암호화 코드는 반드시 직접 명세를 대조해 반영합니다.</li>
+              <li><strong>기존 코드와 데이터를 망가뜨리지 않는 기준 안에서 AI를 활용합니다</strong> — 코딩 보조 AI든 서비스 내 입력 보조 AI든 멋대로 기존 코드나 데이터를 덮어쓰지 못하도록 스키마·작업 규칙과 서버 대조 검증 코드를 먼저 세웁니다. 실제 고객 개인정보·운영 DB·사내 인증키가 외부 모델에 노출되지 않도록 분리하고, 인증·권한·암호화 코드는 반드시 직접 명세를 대조해 반영합니다.</li>
             </ul>
 
             <h3 class="section-heading">Career</h3>
@@ -431,7 +431,7 @@
                 <span class="project-tagline">사회복지 회계·원천세·4대보험 플랫폼 단독 구축 및 W4C 인증</span>
               </div>
               <p class="section-meta">㈜엠게임 · 2025.02 ~ 2025.11 · 백엔드(<code>biz-api</code>) + 세무 파트너·가이드 웹(<code>partner · bas</code>) 단독 전담</p>
-              <p class="section-text">외주 초기 프로토타입만 있던 상태에서 인수해 세법·사회복지 재무회계 규칙 역검수부터 서버·클라이언트 구축, 금융·홈택스 연동, <em>보건복지부 차세대 사회서비스정보시스템(W4C) 27개 항목 공식 적합 인증</em>까지 전 과정을 단독으로 구축했습니다.</p>
+              <p class="section-text">외주 초기 시안만 있던 상태에서 사내 개발을 단독으로 맡아, 세법·사회복지 재무회계 규칙 검토부터 서버·클라이언트 구축, 금융·홈택스 연동, <em>보건복지부 차세대 사회서비스정보시스템(W4C) 27개 항목 공식 적합 인증</em>까지 전 과정을 직접 구축했습니다.</p>
 
               <div class="project-showcase">
                 <div class="showcase-tabs" role="tablist" aria-label="보듬케어 비즈 대표 화면 전환">
@@ -463,20 +463,20 @@
               </div>
 
               <ul class="section-list">
-                <li><strong>센터·세무대행 투트랙 플랫폼 단독 구축 및 바로빌 회계장부 연동</strong> — 외주 초기 프로토타입 이후 내재화를 전담해 예결산·통장·결의서·원천세·연말정산·4대보험 백엔드(<code>biz-api</code>)와 다수 기관을 일괄 기장하는 세무 파트너 웹(<code>partner</code>, React FSD + <code>@biz/api-sdk</code>)을 구축했습니다. 오픈뱅킹 직연동의 전자금융 인허가·장기 심사 절차 대신 바로빌 SOAP 3종(계좌·세금계산서·현금영수증) 중계로 선회해 중복 전표 없이 사회복지 계정과목(<code>관·항·목·세목</code>) 결의서·원장으로 이어지게 연결했습니다.</li>
-                <li><strong>Node.js 런타임 한계를 해결한 <code>Java 21 · Tomcat 11</code> 공동인증서 검증·수집 서버 구축</strong> — 기관별 공동인증서(<code>.pfx</code>) 전자서명 검증과 수집에 필요한 보안툴킷(<code>JUSToolkit.jar</code> + 리눅스 네이티브 <code>.so</code>)이 Java/JNI 전용이라 <code>NestJS</code>에서 직접 구동할 수 없었습니다. <code>Java 21 + Maven + Tomcat 11</code> 기반 서블릿 서버(<code>cert-manager.war</code>)를 별도 Docker 컨테이너로 직접 개발해 전자서명 검증(<code>CMS_VerifySignedData</code>)과 파일 보관을 처리하고 <code>biz-api</code>의 암호화·만료 관리와 연동했습니다.</li>
-                <li><strong>가이드 누락 항목과 암호화 규격을 잡아낸 보건복지부 W4C 27개 표준연계 인증</strong> — 회계·인사 27개 정부 연계 SOAP 모듈과 사전 검증 API(<code>/w4c/verify</code>)를 구축하면서, 오류 시 삼켜지던 원시 <code>Fault XML</code> 복원 파서와 정부 수신 규격에 맞는 <code>ARIA-256</code> 공백 패딩 암호화를 직접 구현해 27개 테스트 전 항목 공식 적합 판정을 받았습니다.</li>
+                <li><strong>요양기관·세무대행 통합 플랫폼 단독 구축 및 바로빌 회계장부 연동</strong> — 초기 시안 이후 개발을 전담해 예결산·통장·결의서·원천세·연말정산·4대보험 백엔드(<code>biz-api</code>)와 여러 기관을 일괄 기장하는 세무 파트너 웹(<code>partner</code>, React FSD + <code>@biz/api-sdk</code>)을 구축했습니다. 오픈뱅킹 직연동의 전자금융 인허가·장기 심사 절차를 미리 확인해 바로빌 SOAP 3종(계좌·세금계산서·현금영수증) 중계로 방향을 바꿔 중복 전표 없이 사회복지 계정과목(<code>관·항·목·세목</code>) 결의서·원장으로 이어지게 연결했습니다.</li>
+                <li><strong>Node.js에서 구동할 수 없는 보안 모듈을 위해 분리한 <code>Java 21 · Tomcat 11</code> 공동인증서 서버</strong> — 기관별 공동인증서(<code>.pfx</code>) 전자서명 검증과 수집에 필요한 보안툴킷(<code>JUSToolkit.jar</code> + 리눅스 네이티브 <code>.so</code>)이 Java/JNI 전용이라 <code>NestJS</code> 안에서는 실행할 수 없었습니다. <code>Java 21 + Maven + Tomcat 11</code> 기반 서블릿 서버(<code>cert-manager.war</code>)를 별도 Docker 컨테이너로 직접 개발해 전자서명 검증(<code>CMS_VerifySignedData</code>)과 파일 보관을 처리하고 <code>biz-api</code>의 암호화·만료 관리와 연동했습니다.</li>
+                <li><strong>가이드 누락 항목과 암호화 규격을 잡아낸 보건복지부 W4C 27개 표준연계 인증</strong> — 회계·인사 27개 정부 연계 SOAP 모듈과 사전 검증 API(<code>/w4c/verify</code>)를 구축하면서, 오류 시 라이브러리가 버리던 원시 <code>Fault XML</code> 복원 파서와 정부 수신 규격에 맞는 <code>ARIA-256</code> 공백 패딩 암호화를 직접 구현해 27개 테스트 전 항목 공식 적합 판정을 받았습니다.</li>
               </ul>
 
               <div class="project-deepdive">
                 <div class="project-deepdive-head">
-                  <span class="project-deepdive-label">투트랙 회계 플랫폼 · Java/Tomcat 인증 서버 · W4C 표준연계 상세 (3개 주제)</span>
+                  <span class="project-deepdive-label">회계·세무 플랫폼 · Java/Tomcat 인증 서버 · W4C 표준연계 요약 (3개 주제)</span>
                   <button type="button" class="project-deepdive-cta" data-open-case="bodumcare-biz">
-                    전체 구축 기록 열기 →
+                    설계 요약 보기 →
                   </button>
                 </div>
                 <div class="project-topic-grid">
-                  <button type="button" class="project-topic-chip" data-open-case="bodumcare-biz" data-case-tab="biz-platform"><span class="project-topic-num">01</span>센터·세무대행 플랫폼 &amp; 바로빌 연동</button>
+                  <button type="button" class="project-topic-chip" data-open-case="bodumcare-biz" data-case-tab="biz-platform"><span class="project-topic-num">01</span>기관·세무대행 플랫폼 &amp; 바로빌 연동</button>
                   <button type="button" class="project-topic-chip" data-open-case="bodumcare-biz" data-case-tab="tomcat-cert"><span class="project-topic-num">02</span>Java 21 · Tomcat 11 공동인증 서버</button>
                   <button type="button" class="project-topic-chip" data-open-case="bodumcare-biz" data-case-tab="w4c"><span class="project-topic-num">03</span>보건복지부 W4C 27개 표준연계 인증</button>
                 </div>
@@ -593,7 +593,7 @@
                 <div class="project-deepdive-head">
                   <span class="project-deepdive-label">대학 예약·SSO/워크넷 · 다단계 직급/수당 정산 · 바우처 노무 시뮬레이션 상세 (3개 주제)</span>
                   <button type="button" class="project-deepdive-cta" data-open-case="baraem">
-                    바램 실무 기록 열기 →
+                    설계 요약 보기 →
                   </button>
                 </div>
                 <div class="project-topic-grid">
