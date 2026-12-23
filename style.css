@@ -1235,8 +1235,8 @@ body.case-modal-open{
 /* 컴팩트 2단 분할 모달 (.case-dialog.is-compact-split) ----------------------- */
 .case-dialog.is-compact-split{
   max-width: 1140px;
-  height: min(655px, 78vh);
-  height: min(655px, 78dvh);
+  height: min(675px, 80vh);
+  height: min(675px, 80dvh);
 }
 
 .case-dialog.is-compact-split .case-header{
