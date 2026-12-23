@@ -308,10 +308,10 @@ const BARAEM_ILGADA_SVG = `
 
 const CASE_STUDIES = {
   papyrus: {
-    kicker: "자체 서비스 개발 · 1인 기획 · 데이터 모델링 · 풀스택 구축 및 예비창업패키지 발표 심사 (2025.12 ~ 진행 중)",
+    kicker: "개인 프로젝트 · 1인 기획 · 데이터 모델링 · 풀스택 구축 (2025.12 ~ 진행 중)",
     title: "Papyrus — 사건·국가·인물·조직을 시간과 관계로 엮은 아카이브",
     summary:
-      "실제 동작 화면을 크게 확인하고 핵심 문제 해결만 빠르게 볼 수 있도록 4개 주제로 추렸습니다. 세부 코드와 설계 전문은 7p 포트폴리오 PDF에서 확인하실 수 있습니다.",
+      "실제 동작 화면을 크게 확인하고 각 화면별 문제 해결 과정을 바로 볼 수 있도록 4개 주제로 정리했습니다.",
     links: [
       { label: "파피루스 7p 포트폴리오 PDF", href: "/docs/taeyoung-papyrus-portfolio.pdf" },
     ],
@@ -320,229 +320,372 @@ const CASE_STUDIES = {
         id: "country-globe",
         badge: "01",
         label: "세계 지도 · 국가 통합 아카이브",
-        title: "연도별 정세 지도·3D 지구본과 통치·내각·정당·영토·조약 국가 아카이브",
-        meta: "Java 21 · Spring Boot · JPA · MySQL 기간 인덱스 · React Router Layout Route · Three.js · Leaflet",
-        html: `
-          <div class="cs-showcase">
-            <div class="cs-shot-tabs" role="tablist" aria-label="국가 및 정세 화면 전환">
-              <button type="button" class="cs-shot-tab is-active">▶ 시대별 3D 지구본</button>
-              <button type="button" class="cs-shot-tab">수장 지도 · 동시 통치 비교표</button>
-              <button type="button" class="cs-shot-tab">정부 · 내각 · 중앙부처</button>
-              <button type="button" class="cs-shot-tab">정당 계보</button>
-              <button type="button" class="cs-shot-tab">조약 · 국제협약 원장</button>
-              <button type="button" class="cs-shot-tab">핵심 테이블 구조도</button>
-            </div>
-
-            <figure class="cs-shot-slide">
-              <video autoplay loop muted playsinline preload="metadata" poster="/shots/papyrus-globe.webp">
-                <source src="/shots/papyrus-globe-loop.webm" type="video/webm" />
-                <source src="/shots/papyrus-globe-loop.mp4" type="video/mp4" />
-              </video>
-              <figcaption><strong>시대별 3D 지구본 (실제 동작)</strong> — 연도 슬라이더 구간에 맞춰 당시 국가별 사건 기둥과 지역 간 연결선이 입체로 표시됩니다.</figcaption>
-            </figure>
-
-            <figure class="cs-shot-slide cs-fig" hidden>
-              <a href="/shots/papyrus-reign-compare.webp">
-                <img src="/shots/papyrus-reign-compare.webp" alt="1918년 수장 지도 및 하단 16개국 동시 통치·교전·동맹 비교표 화면" decoding="async" />
-              </a>
-              <figcaption><strong>수장 지도와 동시 통치 비교표 (클릭 시 확대)</strong> — 선택한 해 각국의 원수·정부수반, 재위 연차, 교전(적색)·동맹(청색) 관계를 한 표에서 대조합니다.</figcaption>
-            </figure>
-
-            <figure class="cs-shot-slide cs-fig" hidden>
-              <a href="/shots/papyrus-government-era.webp">
-                <img src="/shots/papyrus-government-era.webp" alt="트럼프 2기 행정부부터 20세기 내각까지 이어지는 정부·내각·부처 화면" decoding="async" />
-              </a>
-              <figcaption><strong>정부 · 내각 · 중앙부처 아카이브 (클릭 시 확대)</strong> — 현대 행정부부터 과거 내각까지 재임 막대, 각료 구성, 여당, 귀속 사건이 이어집니다.</figcaption>
-            </figure>
-
-            <figure class="cs-shot-slide cs-fig" hidden>
-              <a href="/shots/papyrus-party-detail.webp">
-                <img src="/shots/papyrus-party-detail.webp" alt="정당 이념 스펙트럼 및 존속기간·선거·내각·계보 연결 화면" decoding="async" />
-              </a>
-              <figcaption><strong>정당 · 정치 세력 계보 (클릭 시 확대)</strong> — 이념 스펙트럼과 참여 선거·내각, 단순 개명과 합당·분당 계보를 분리해 추적합니다.</figcaption>
-            </figure>
-
-            <figure class="cs-shot-slide cs-fig" hidden>
-              <a href="/shots/papyrus-treaties.webp">
-                <img src="/shots/papyrus-treaties.webp" alt="조약 및 국제협약 원장 표 화면" decoding="async" />
-              </a>
-              <figcaption><strong>조약 · 국제협약 원장 (클릭 시 확대)</strong> — 체결 당사국, 발효·파기 상태, 세부 조항과 선행·후속 사건이 양방향으로 연결됩니다.</figcaption>
-            </figure>
-
-            <figure class="cs-shot-slide" hidden>
-              ${PAPYRUS_ERD_SVG}
-              <figcaption><strong>핵심 도메인 외래키 연결 구조</strong> — 국가·사건·인물·조직을 기간과 역할이 있는 관계형 테이블로 묶었습니다.</figcaption>
-            </figure>
-          </div>
-
-          <ul class="cs-takeaways">
-            <li><span class="cs-takeaway-num">01</span><div><strong>시대별 동명 국가 · 영토 이동 · 정당 계보 분리</strong> — 1950년 ‘러시아(소련)’와 현대 러시아를 존속 연도로 구분하고, 영토가 대륙→대만으로 이동한 중화민국의 헌정 연속성과 정당의 단순 당명 변경(<code>Alias</code>) vs 합당·분당(<code>Transition</code>)을 분리해 모델링했습니다.</div></li>
-            <li><span class="cs-takeaway-num">02</span><div><strong>미입력 좌표 3단계 보완과 수도 마커 고정 나선(<code>137.5°</code>) 배치</strong> — 세부 도시 위경도가 없는 사건은 <code>당시 수도 → 현대국가 중심 → 상위 사건</code> 순으로 보완하되, 수도 한 점에 사건 기둥 수십 개가 포개지는 문제는 새로고침해도 위치가 유지되는 고정 각도 나선으로 풀었습니다.</div></li>
-            <li><span class="cs-takeaway-num">03</span><div><strong><code>Layout Route</code> 고정 탭바 &amp; 역방향 조회 <code>60건</code> 상한 분리</strong> — 현대·과거 국가 13개 하위 탭 전환 시 상단 깜빡임을 라우트 분리로 없애고, 참조가 수백 건씩 몰리는 국가 상세는 기본 <code>60건</code> 상한과 전체 건수(<code>totals</code>) 병렬 조회로 지연을 막았습니다.</div></li>
-          </ul>
-        `,
+        items: [
+          {
+            tabLabel: "▶ 시대별 3D 지구본",
+            videoWebm: "/shots/papyrus-globe-loop.webm",
+            videoMp4: "/shots/papyrus-globe-loop.mp4",
+            poster: "/shots/papyrus-globe.webp",
+            caption: "<strong>시대별 3D 지구본 (실제 동작)</strong> — 연도 슬라이더 구간에 맞춰 각국 사건 기둥과 지역 간 연결선이 입체로 표시됩니다.",
+            meta: "Three.js · d3-geo (world-atlas) · chrono-globe.lib.ts",
+            title: "연도 구간별 세계 사건을 입체로 펼치는 3D 지구본과 마커 겹침 해결",
+            intro: "연도 슬라이더로 시점을 고르면 그 시기 각 나라에서 일어난 사건 기둥과 지역 간 연결선이 지구본 위에 한꺼번에 펼쳐지는 탐색 화면입니다.",
+            points: [
+              {
+                title: "미입력 사건 좌표 3단계 자동 보완",
+                desc: "세부 도시 위경도가 아직 없는 사건이 지구본에서 빠지지 않도록 <code>당시 국가 수도 → 현대국가 중심 → 소속 상위 사건 좌표</code> 순으로 좌표를 찾아 매핑했습니다.",
+              },
+              {
+                title: "수도 한 점 겹침을 푼 고정 각도(<code>137.5°</code>) 나선 분산",
+                desc: "수도로 좌표를 메우자 서울·워싱턴 한 점에 사건 기둥 수십 개가 포개져 클릭할 수 없던 문제를, 난수 대신 고정 각도 나선 간격으로 펼쳐 새로고침해도 항상 같은 자리를 유지하게 풀었습니다.",
+              },
+            ],
+          },
+          {
+            tabLabel: "수장 지도 · 통치 비교",
+            img: "/shots/papyrus-reign-compare.webp",
+            alt: "1918년 수장 지도 및 하단 16개국 동시 통치·교전·동맹 비교표 화면",
+            caption: "<strong>수장 지도와 동시 통치 비교표 (클릭 시 확대)</strong> — 선택한 해 각국 정상·재임 연차와 교전(적색)·동맹(청색) 관계를 한 표에서 대조합니다.",
+            meta: "Leaflet · Polity · SovereignReign · MySQL (start_year, end_year) 인덱스",
+            title: "선택한 해의 각국 정상·전쟁·동맹 대조와 시대별 동명 국가 분리",
+            intro: "국가별 문서를 따로 열지 않아도 선택한 연도에 누가 각국을 이끌었고 어느 나라끼리 전쟁·동맹 중이었는지 지도와 비교표로 한눈에 대조하는 기능입니다.",
+            points: [
+              {
+                title: "이름이 같아도 시대가 다른 국가 분리",
+                desc: "1950년 ‘러시아(소련)’와 현대 ‘러시아 연방’이 섞이지 않도록 국가를 존속 기간(<code>startYear~endYear</code>)이 있는 엔티티로 분리해 그해 실존했던 국가와 재임 정상만 표시되게 설계했습니다.",
+              },
+              {
+                title: "영토 이동 국가의 연속성 유지와 기간 복합 인덱스",
+                desc: "관할 영토가 대륙→대만으로 이동한 중화민국은 국가 본체를 쪼개지 않고 ‘영토 연결 테이블’ 쪽에 기간을 달아 총통 대수를 이었으며, <code>(start_year, end_year)</code> 인덱스로 연도 이동 응답 지연을 막았습니다.",
+              },
+            ],
+          },
+          {
+            tabLabel: "정부 · 내각 · 부처",
+            img: "/shots/papyrus-government-era.webp",
+            alt: "트럼프 2기 행정부부터 20세기 내각까지 이어지는 정부·내각·부처 화면",
+            caption: "<strong>정부 · 내각 · 중앙부처 아카이브 (클릭 시 확대)</strong> — 현대 행정부부터 과거 내각까지 재임 막대, 각료 구성, 귀속 사건이 이어집니다.",
+            meta: "Spring Data JPA · React Router Layout Route · 역방향 조회 60건 상한",
+            title: "역대 행정부·내각·부처를 묶은 국가 상세와 탭 전환·조회 최적화",
+            intro: "트럼프 2기 행정부 같은 현대 내각부터 과거 내각까지 역대 수반의 재임 막대, 각료 구성, 중앙부처 변천, 재임 중 사건을 한 국가 화면 안에서 이어 보는 아카이브입니다.",
+            points: [
+              {
+                title: "국가 교체 vs 정권·헌정 교체 구분",
+                desc: "나라 자체가 바뀐 교체와 같은 국가 안의 정권 교체를 테이블에서 구분해, 연표에서 ‘제몇 대 대통령·총리’를 이어 셀지 새로 시작할지 기준을 맞췄습니다.",
+              },
+              {
+                title: "<code>Layout Route</code> 고정 탭바와 역방향 조회 <code>60건</code> 상한 분리",
+                desc: "현대·과거 국가 13개 하위 탭 전환 시 상단 요약·탭바가 깜빡이던 문제를 라우트 분리로 없애고, 참조 사건·인물이 수백 건씩 몰리는 국가는 기본 <code>60건</code> 상한과 전체 건수(<code>totals</code>) 조회를 분리했습니다.",
+              },
+            ],
+          },
+          {
+            tabLabel: "정당 이념 · 계보",
+            img: "/shots/papyrus-party-detail.webp",
+            alt: "정당 이념 스펙트럼 및 존속기간·선거·내각·계보 연결 화면",
+            caption: "<strong>정당 · 정치 세력 계보 (클릭 시 확대)</strong> — 이념 스펙트럼과 참여 선거·내각, 개명·합당·분당 계보를 함께 추적합니다.",
+            meta: "PoliticalParty · PartyAlias · PartyTransition",
+            title: "단순 당명 변경과 합당·분당을 구분해 추적하는 정당 계보 모델",
+            intro: "정당의 이념 스펙트럼과 참여 선거·배출 내각은 물론, 잦은 개명과 이합집산 계보를 끊김 없이 따라가는 정당 상세 화면입니다.",
+            points: [
+              {
+                title: "단순 개명(<code>Alias</code>) vs 합당·분당(<code>Transition</code>) 테이블 분리",
+                desc: "당명만 바꾼 경우까지 새 정당으로 쪼개면 역대 선거·내각 이력이 끊기므로, 동일 정당의 공식명 기간 이력과 실체가 갈라진 다대다 합당·분당 계보 테이블을 분리해 모델링했습니다.",
+              },
+              {
+                title: "시점별 당적과 선거·내각 참여 교차 연결",
+                desc: "인물의 정당 소속에도 기간을 두어 특정 사건이나 내각 구성 시점에 어느 정당 소속으로 참여했는지 어긋남 없이 조회되게 연결했습니다.",
+              },
+            ],
+          },
+          {
+            tabLabel: "조약 · 협약 원장",
+            img: "/shots/papyrus-treaties.webp",
+            alt: "조약 및 국제협약 원장 표 화면",
+            caption: "<strong>조약 · 국제협약 원장 (클릭 시 확대)</strong> — 체결 당사국, 발효·파기 상태, 세부 조항과 선행·후속 사건이 양방향으로 연결됩니다.",
+            meta: "Treaty · TreatyParticipant · TerritoryTransfer",
+            title: "체결 당사국·발효 상태와 앞뒤 전쟁·영토 변화를 잇는 조약 원장",
+            intro: "동맹·강화·무역 협정의 당사국과 발효·파기 상태, 세부 조항을 정리하고, 그 조약을 낳은 앞선 전쟁부터 파기 후 벌어진 후속 사건까지 양방향으로 연결한 원장입니다.",
+            points: [
+              {
+                title: "줄글 메모에 묻히던 영토 할양·조약의 정규 테이블 분리",
+                desc: "전쟁 결과의 영토 이전과 조약 체결을 본문 줄글이 아닌 별도 테이블로 분리해, 국가 상세의 <code>조약 · 영토 변천</code> 탭과 사건 상세 양쪽에서 중복 입력 없이 함께 집계되게 묶었습니다.",
+              },
+              {
+                title: "발효·탈퇴 기간 기반의 세계 정세 지도 연동",
+                desc: "당사국별 서명·발효·파기 시점을 관리해 특정 연도의 세계 정세 지도를 열었을 때 그 시점에 유효했던 동맹·협약 관계선만 그려지도록 맞췄습니다.",
+              },
+            ],
+          },
+          {
+            tabLabel: "핵심 테이블 구조",
+            svg: PAPYRUS_ERD_SVG,
+            caption: "<strong>핵심 도메인 외래키 연결 구조</strong> — 국가·사건·인물·조직을 기간과 역할이 있는 관계형 테이블로 묶었습니다.",
+            meta: "MySQL 8 · Spring Data JPA · Flyway · docs/*-review.md",
+            title: "모든 시각화 화면이 함께 참조하는 기간·역할 중심 관계형 스키마",
+            intro: "화면마다 임시 JSON이나 별도 요약본을 두지 않고, 국가·사건·인물·조직을 기간과 역할이 달린 외래키(ID)로 연결한 중심 DB 구조입니다.",
+            points: [
+              {
+                title: "컬럼·JSON 추가 대신 시간 이력·외래키 성질부터 분리",
+                desc: "새 도메인을 붙일 때 바로 컬럼을 늘리지 않고 시간에 따라 변하는 이력인지, 다른 도메인과 외래키로 연결될 대상인지를 먼저 구분해 설계 검토 문서(<code>docs/*-review.md</code>)로 확정한 뒤 <code>Flyway</code>로 반영했습니다.",
+              },
+              {
+                title: "단일 정본 연결로 지도·가계도·인과도·비교표 동시 구동",
+                desc: "한 번 검증해 연결한 외래키 관계가 3D 지구본, 수장 비교표, 가계도, 인과 관계도, 전력 비교 차트에 그대로 재사용되어 데이터 불일치를 막았습니다.",
+              },
+            ],
+          },
+        ],
       },
       {
         id: "event-domain",
         badge: "02",
         label: "사건 상세 · 3D 전투/인과 흐름",
-        title: "참여국 역할·당시 정상·전력 비교와 3D 시공간 전투 흐름도 · 3층 인과 관계도",
-        meta: "Three.js 시공간 큐브 · 2D/3D 인과 마인드맵 · 사료 관측 수치 집계 · JPA IN 배치 조회",
-        html: `
-          <div class="cs-showcase">
-            <div class="cs-shot-tabs" role="tablist" aria-label="사건 상세 및 3D 흐름 화면 전환">
-              <button type="button" class="cs-shot-tab is-active">▶ 3D 시공간 전투 흐름도</button>
-              <button type="button" class="cs-shot-tab">참여국 역할 · 당시 정상 비교</button>
-              <button type="button" class="cs-shot-tab">상위 흐름 띠 · 개전 원장</button>
-              <button type="button" class="cs-shot-tab">양측 전력·손실률 그래프</button>
-              <button type="button" class="cs-shot-tab">3층 입체 인과 관계도</button>
-              <button type="button" class="cs-shot-tab">현대 외교·기술 사건 연표</button>
-            </div>
-
-            <figure class="cs-shot-slide">
-              <video autoplay loop muted playsinline preload="metadata" poster="/shots/papyrus-spacetime-cube.webp">
-                <source src="/shots/papyrus-spacetime-loop.webm" type="video/webm" />
-                <source src="/shots/papyrus-spacetime-loop.mp4" type="video/mp4" />
-              </video>
-              <figcaption><strong>지도·시간축 3D 전투 흐름도 (실제 동작)</strong> — 바닥 지도 위에 발생 시점 높이로 전투를 쌓고 <code>[입체 3D ↔ 위(지도) ↔ 옆(연표)]</code>로 시점을 전환합니다.</figcaption>
-            </figure>
-
-            <figure class="cs-shot-slide cs-fig" hidden>
-              <a href="/shots/papyrus-event-actors.webp">
-                <img src="/shots/papyrus-event-actors.webp" alt="2025 이란-이스라엘 12일 전쟁 참여국 역할 및 당시 수장 비교 화면" decoding="async" />
-              </a>
-              <figcaption><strong>참여국 역할 분리와 당시 수장 비교 (클릭 시 확대)</strong> — 당사국을 <code>주도·중재·관찰·피해</code> 역할로 나누고 참여국 5곳의 당시 정상을 나란히 비교합니다.</figcaption>
-            </figure>
-
-            <figure class="cs-shot-slide cs-fig" hidden>
-              <a href="/shots/papyrus-event-wardecl.webp">
-                <img src="/shots/papyrus-event-wardecl.webp" alt="동부전선 상위 흐름 띠 및 개전·참전 원장 화면" decoding="async" />
-              </a>
-              <figcaption><strong>상위 흐름 띠와 개전·참전 원장 (클릭 시 확대)</strong> — 상위 전쟁 내 현재 위치(<code>11건 중 5번째</code>) 표시와 기습·선전포고·동맹 참전을 국가 전쟁사와 양방향 연결합니다.</figcaption>
-            </figure>
-
-            <figure class="cs-shot-slide cs-fig" hidden>
-              <a href="/shots/papyrus-evidence.webp">
-                <img src="/shots/papyrus-evidence.webp" alt="양측 진영 동원 병력 및 손실률 나비형 비교 막대 그래프" decoding="async" />
-              </a>
-              <figcaption><strong>양측 전력·손실률 나비형 그래프 (클릭 시 확대)</strong> — 동원 병력·손실률 우세 배수 자동 계산과 사료의 추정 하한선 범위를 구분해 시각화합니다.</figcaption>
-            </figure>
-
-            <figure class="cs-shot-slide cs-fig" hidden>
-              <a href="/shots/papyrus-mindmap-3d.webp">
-                <img src="/shots/papyrus-mindmap-3d.webp" alt="3층 입체 사건 인과 관계도 화면" decoding="async" />
-              </a>
-              <figcaption><strong>3층 입체 인과 관계도 (클릭 시 확대)</strong> — 바닥(하위 소속) · 공중 곡선(원인→결과) · 상단 위성(공통 인물·국가)으로 선 겹침을 분리했습니다.</figcaption>
-            </figure>
-
-            <figure class="cs-shot-slide cs-fig" hidden>
-              <a href="/shots/papyrus-events-modern.webp">
-                <img src="/shots/papyrus-events-modern.webp" alt="21세기 현대 외교·경제·반도체 사건 목록 화면" decoding="async" />
-              </a>
-              <figcaption><strong>현대 외교·경제·반도체 사건 확장 (클릭 시 확대)</strong> — 정상회담·반도체 팹·국채 금리 이슈까지 기업·국가·인물 관계 구조로 탐색합니다.</figcaption>
-            </figure>
-          </div>
-
-          <ul class="cs-takeaways">
-            <li><span class="cs-takeaway-num">01</span><div><strong>참여 역할 · 당시 정상 동시 비교 &amp; 상위 조망 집계 버그 해결</strong> — 사건 시점과 각국 원수 재임 기간을 교차 조회해 당시 정상을 나란히 띄우고, 묶음 사건 하위 역순 정렬 버그와 상위 조망 API에서 빠지던 <code>진영·참여국 귀속</code> 전력 수치 누락을 찾아 바로잡았습니다.</div></li>
-            <li><span class="cs-takeaway-num">02</span><div><strong>시공간 3D 전투 큐브와 하위 100+건 인과도 3단계 개선</strong> — 같은 도시의 왕복 교전을 수직 시간축으로 분리해 카메라 각도만으로 지도·입체·연표를 오가게 했고, 대형 사건 인과도는 시기 묶음 접기·<code>‘연결만’</code> 필터·3층 높이 분리로 가독성을 잡았습니다.</div></li>
-            <li><span class="cs-takeaway-num">03</span><div><strong>영토 할양 테이블 분리 &amp; 다중 컬렉션 JPA <code>IN</code> 묶음 조회</strong> — 줄글 메모에 흩어지던 영토 할양·분할을 별도 테이블로 분리해 국가 <code>영토 변천·조약</code> 탭과 묶고, 다중 컬렉션 조회 시 <code>MultipleBagFetchException</code>과 <code>N+1</code>을 배치 조회로 막았습니다.</div></li>
-          </ul>
-        `,
+        items: [
+          {
+            tabLabel: "▶ 3D 전투 흐름도",
+            videoWebm: "/shots/papyrus-spacetime-loop.webm",
+            videoMp4: "/shots/papyrus-spacetime-loop.mp4",
+            poster: "/shots/papyrus-spacetime-cube.webp",
+            caption: "<strong>지도·시간축 3D 전투 흐름도 (실제 동작)</strong> — 바닥 지도 위에 발생 시점 높이로 전투를 쌓고 입체·지도·연표로 시점을 전환합니다.",
+            meta: "Three.js · 카메라 투영 전환 · 시공간 큐브(Space-Time Cube)",
+            title: "같은 지역의 반복 교전을 시간 높이(Y축)로 풀어낸 3D 전투 흐름도",
+            intro: "평면 지도에서는 같은 도시·해협에서 반복된 교전 마커가 한 자리에 포개지는 문제를 풀기 위해, 바닥 지도 위에 발생 순서 높이로 전투를 쌓아 흐름을 이은 화면입니다.",
+            points: [
+              {
+                title: "한 화면 안의 <code>입체 3D ↔ 위(지도) ↔ 옆(연표)</code> 시점 전환",
+                desc: "페이지를 옮기지 않고 카메라 각도·투영 전환만으로 입체 전선 흐름, 평면 지리 분포, 시간순 연표 보기를 즉시 오갈 수 있게 구현했습니다.",
+              },
+              {
+                title: "단기 집중 교전과 다년 장기전의 높이 정규화",
+                desc: "며칠간의 국지전부터 수년짜리 전쟁까지 기둥 높이가 화면 밖으로 튀거나 바닥에 붙지 않도록 사건 전체 기간 대비 상대 높이 스케일링을 직접 계산했습니다.",
+              },
+            ],
+          },
+          {
+            tabLabel: "참여국 역할 · 정상 비교",
+            img: "/shots/papyrus-event-actors.webp",
+            alt: "2025 이란-이스라엘 12일 전쟁 참여국 역할 및 당시 수장 비교 화면",
+            caption: "<strong>참여국 역할 분리와 당시 수장 비교 (클릭 시 확대)</strong> — 당사국을 <code>주도·중재·관찰·피해</code>로 나누고 당시 각국 정상을 나란히 비교합니다.",
+            meta: "EventCountryRole · SovereignReign 기간 교차 조회",
+            title: "참여국별 역할 분리와 그 시점 각국 정상의 자동 교차 비교",
+            intro: "현대 국제 분쟁이나 과거 전쟁을 열면 참여국을 ‘주도 · 중재 · 관찰 · 피해’ 역할과 소속 인물로 나누어 보여주고, 사건 당시 각국 정상을 나란히 비교해 주는 화면입니다.",
+            points: [
+              {
+                title: "사건 발생 시점 × 각국 재임 이력 교차 조회",
+                desc: "사건마다 당시 대통령·총리를 수기로 중복 적어 넣지 않고, 참여국 외래키와 사건 일자를 각국 수반 재임 이력과 교차 조회해 그 시점의 정상을 자동 매칭했습니다.",
+              },
+              {
+                title: "단순 ‘참전국’ 나열을 넘어선 역할·소속 맥락 구분",
+                desc: "중재국·피해국까지 교전국처럼 섞여 보이지 않도록 국가별 참여 역할을 분리하고, 등장인물도 소속 국가·조직별로 묶어 입장을 바로 파악하게 구성했습니다.",
+              },
+            ],
+          },
+          {
+            tabLabel: "상위 흐름 띠 · 개전 원장",
+            img: "/shots/papyrus-event-wardecl.webp",
+            alt: "동부전선 상위 흐름 띠 및 개전·참전 원장 화면",
+            caption: "<strong>상위 흐름 띠와 개전·참전 원장 (클릭 시 확대)</strong> — 상위 전쟁 내 현재 위치(<code>11건 중 5번째</code>)와 기습·선전포고·동맹 참전을 기록합니다.",
+            meta: "parentEventId · WarDeclaration · JPA default_batch_fetch_size (IN)",
+            title: "큰 전쟁 속 현재 위치 흐름 띠와 다중 컬렉션 JPA 조회 최적화",
+            intro: "개별 전투·작전을 읽을 때 상위 전쟁 전체에서 몇 번째 국면인지 상단 흐름 띠로 보여주고, 앞뒤 사건 이동과 선전포고·기습·동맹 참전 경위를 한눈에 확인하는 화면입니다.",
+            points: [
+              {
+                title: "다중 컬렉션 <code>IN</code> 묶음 조회와 하위 정렬 버그 해결",
+                desc: "하위 사건·참여국·인물·진영 등 여러 <code>@OneToMany</code> 컬렉션을 한 번에 <code>Fetch Join</code>할 때 발생하는 <code>MultipleBagFetchException</code>과 <code>N+1</code>을 배치 조회로 분리하고, 묶음 사건 하위 역순 정렬 버그를 바로잡았습니다.",
+              },
+              {
+                title: "개전·참전 원장과 국가 전쟁사의 양방향 연동",
+                desc: "선전포고·기습·조약 이행 등 참전 방식을 정규 원장으로 저장해 개별 국가 상세의 전쟁사 탭에서도 동일 데이터가 집계되도록 연결했습니다.",
+              },
+            ],
+          },
+          {
+            tabLabel: "양측 전력 · 손실률",
+            img: "/shots/papyrus-evidence.webp",
+            alt: "양측 진영 동원 병력 및 손실률 나비형 비교 막대 그래프",
+            caption: "<strong>양측 전력·손실률 나비형 그래프 (클릭 시 확대)</strong> — 동원 병력·손실률 우세 배수 자동 계산과 사료의 추정 하한선 범위를 구분해 표시합니다.",
+            meta: "EventSide · ForceMetric · 사료 관측 수치 집계",
+            title: "양측 진영 전력·손실률 나비형 비교와 상위 합산 누락 해결",
+            intro: "대립한 두 진영의 동원 병력·장비·사상자 수와 손실률, 어느 쪽이 몇 배 우세했는지를 중앙 기준 나비형 막대그래프로 대조하는 화면입니다.",
+            points: [
+              {
+                title: "대형 전쟁 상위 조망 API의 전력 집계 누락 수정",
+                desc: "상위 전쟁 화면에서 하위 전투들의 전력을 합산할 때 특정 <code>진영·참여국 귀속</code> 수치가 빠지던 집계 버그를 추적해 바로잡았습니다.",
+              },
+              {
+                title: "사료 출처별 추산치와 추정 하한선(<code>이상</code>) 분리 표기",
+                desc: "기록마다 병력·피해 수치가 다른 역사·전쟁 데이터 특성을 반영해 단일 값 강제 대신 사료 근거별 관측 범위와 추정 하한선을 구분해 표현했습니다.",
+              },
+            ],
+          },
+          {
+            tabLabel: "3층 인과 관계도",
+            img: "/shots/papyrus-mindmap-3d.webp",
+            alt: "3층 입체 사건 인과 관계도 화면",
+            caption: "<strong>3층 입체 인과 관계도 (클릭 시 확대)</strong> — 바닥(하위 소속) · 공중 곡선(원인→결과) · 상단 위성(공통 인물·국가)으로 선 겹침을 분리했습니다.",
+            meta: "Three.js · @xyflow/react · mindmap-3d.lib.ts",
+            title: "하위 100여 건 사건의 선 겹침을 3단계로 고쳐 완성한 3층 인과도",
+            intro: "수십~수백 개 세부 사건이 맞물린 큰 이슈에서 하위 소속 계층과 원인→결과 사슬, 여러 사건에 걸친 공통 인물을 함께 따라가는 관계도입니다.",
+            points: [
+              {
+                title: "Force 그래프 폐기 → 시기 묶음 압축과 <code>‘연결만’</code> 기본 모드",
+                desc: "Force 그래프는 인과선 없는 사건이 섬처럼 흩어지고, 100여 건 전체 평면 트리는 글자가 점처럼 작아지며 선이 중심을 관통했습니다. 소속 트리를 뼈대로 고정한 뒤 시기 묶음 접기와 <code>‘연결만’</code> 모드로 1차 가독성을 잡았습니다.",
+              },
+              {
+                title: "바닥(소속) · 공중 곡선(인과) · 상단 위성(공통 인물) 3층 분리",
+                desc: "평면 한 장의 선 교차 한계를 넘기 위해 <code>Three.js</code>로 높이를 3층으로 나누고 두 사건 사이의 최단 인과 경로 추적을 구현했습니다.",
+              },
+            ],
+          },
+        ],
       },
       {
         id: "genealogy",
         badge: "03",
         label: "인물 가계도·촌수 · 인간관계 조정",
-        title: "다중 배우자·입양 가계도와 복합 촌수 계산, 4축(-2~+2)·시기별 인간관계 조정",
-        meta: "세대 너비 재귀 계산(geometry.ts) · 복합 촌수 합성(kinship.ts) · 4축/시기별 인간관계 · 단일 MySQL IN 조회",
-        html: `
-          <div class="cs-showcase">
-            <div class="cs-shot-tabs" role="tablist" aria-label="인물 가계도 및 인간관계 화면 전환">
-              <button type="button" class="cs-shot-tab is-active">현대 인물 &amp; 인간관계 4축 조정 UI</button>
-              <button type="button" class="cs-shot-tab">다중 배우자·입양 가계도와 복합 촌수</button>
-            </div>
-
-            <figure class="cs-shot-slide cs-fig">
-              <a href="/shots/papyrus-human-relations.webp">
-                <img src="/shots/papyrus-human-relations.webp" alt="현대 인물 상세 및 인간관계 등록(일반/스승-제자, 친밀도 -2~+2, 신뢰·권력 비대칭 분리, 태그·근거 사건) 화면" decoding="async" />
-              </a>
-              <figcaption><strong>현대 인물 상세 &amp; 인간관계 다축 조정 UI (클릭 시 확대)</strong> — 일반/스승–제자 구분, 쌍방·단방향 시점, 친밀도(<code>-2~+2</code>)와 신뢰도·권력 비대칭 분리 조정 및 근거 연보 연결을 지원합니다.</figcaption>
-            </figure>
-
-            <figure class="cs-shot-slide cs-fig" hidden>
-              <a href="/shots/papyrus-genealogy-multi.webp">
-                <img src="/shots/papyrus-genealogy-multi.webp" alt="다중 배우자 및 입양 가계도 화면" decoding="async" />
-              </a>
-              <figcaption><strong>다중 배우자·입양 가계도와 복합 촌수 (클릭 시 확대)</strong> — 배우자별 자녀 분기선(♥), 입양 점선, 카드 하단 ‘아들 · 1촌’, ‘손자 · 양손자 · 2촌’이 자동 계산됩니다.</figcaption>
-            </figure>
-          </div>
-
-          <ul class="cs-takeaways">
-            <li><span class="cs-takeaway-num">01</span><div><strong>기성 트리를 대체한 다중 혼인 폭 계산과 중복 조상 차단</strong> — <code>부모 1쌍</code>만 가정하는 범용 라이브러리 대신 손자녀 세대 가로 폭을 재귀 합산해 분기선·카드 중심축을 맞추고, 친족 혼인·입양으로 중복 등장하는 조상은 순환을 끊어 양쪽 위치 동시 강조로 풀었습니다.</div></li>
-            <li><span class="cs-takeaway-num">02</span><div><strong>혈연·입양 복합 촌수(<code>손자 · 양손자 · 2촌</code>)와 단일 MySQL 유지</strong> — 직계·방계·인척·입양 계보를 순서대로 합성하고, 별도 그래프 DB 추가 대신 세대 단위 <code>WHERE person_id IN (...)</code> 일괄 조회(최대 6회)와 메모리 <code>BFS</code>로 처리했습니다.</div></li>
-            <li><span class="cs-takeaway-num">03</span><div><strong>4축(<code>친밀·신뢰·권력·격식</code>)·시기별 인간관계 조정과 미등록 상대 중첩 등록</strong> — <em>“친밀하지만 신뢰하지 않는 동맹”</em>이나 동지→정적 시기 변화(<code>RelationshipPhase</code>)를 직접 조정하고, 미등록 상대는 화면 이탈 없이 중첩 모달로 생성과 동시에 연결하며 생애 이동 지도·동시대 인물 비교로 이어집니다.</div></li>
-          </ul>
-        `,
+        items: [
+          {
+            tabLabel: "인간관계 4축 · 시기별 조정",
+            img: "/shots/papyrus-human-relations.webp",
+            alt: "현대 인물 상세 및 인간관계 등록(일반/스승-제자, 친밀도 -2~+2, 신뢰·권력 비대칭 분리, 태그·근거 사건) 화면",
+            caption: "<strong>현대 인물 상세 &amp; 인간관계 4축 조정 UI (클릭 시 확대)</strong> — 친밀·신뢰·권력·격식(<code>-2~+2</code>) 분리 조정, 쌍방/단방향 시점 및 근거 사건 연결을 지원합니다.",
+            meta: "HumanRelation · RelationshipPhase · 중첩 인물 등록 모달",
+            title: "친밀·신뢰·권력·격식 4축(-2~+2)과 시기별 변화를 다루는 인간관계 모델",
+            intro: "혈연 밖 인맥을 단순 ‘동료·라이벌’ 한 단어로 묶지 않고, 관계의 온도·권력 비대칭·시간에 따른 변화까지 직접 조정하며 생애 연보와 연결하는 화면입니다.",
+            points: [
+              {
+                title: "4개 축(<code>-2~+2</code>) 분리와 쌍방·단방향 시점 구분",
+                desc: "스승–제자 계보(<code>MENTOR</code>)와 일반 관계를 나누고 <code>친밀도 · 신뢰도 · 권력 우위 · 격식</code>을 따로 조정해 <em>“친밀하지만 신뢰하지 않는 동맹”</em>이나 비대칭 견제 관계까지 표현했습니다.",
+              },
+              {
+                title: "동지 → 정적 시기별 변화(<code>RelationshipPhase</code>)와 중첩 등록",
+                desc: "관계가 바뀐 시기와 계기 사건을 기간별 스냅샷으로 남기고, 아직 DB에 없는 상대 인물은 화면 이탈 없이 중첩 모달로 즉시 생성·연결하며 생애 이동 지도·동시대 비교로 이어집니다.",
+              },
+            ],
+          },
+          {
+            tabLabel: "다중 배우자·입양 가계도와 촌수",
+            img: "/shots/papyrus-genealogy-multi.webp",
+            alt: "다중 배우자 및 입양 가계도 화면",
+            caption: "<strong>다중 배우자·입양 가계도와 복합 촌수 (클릭 시 확대)</strong> — 배우자별 자녀 분기선(♥), 입양 점선, ‘손자 · 양손자 · 2촌’이 자동 계산됩니다.",
+            meta: "geometry.ts · kinship.ts · 단일 MySQL 세대 단위 IN 조회",
+            title: "기성 트리를 걷어내고 직접 계산한 다중 혼인·입양 가계도와 복합 촌수",
+            intro: "기준 인물을 중심으로 부모·다중 배우자·자녀 세대의 분기선과 입양 점선, 기준 인물 대비 호칭·촌수(‘아들 · 1촌’, ‘손자 · 양손자 · 2촌’)를 자동 산출해 펼치는 가계도입니다.",
+            points: [
+              {
+                title: "하위 세대 폭 재귀 합산(<code>geometry.ts</code>)과 중복 조상 차단",
+                desc: "<code>부모 1쌍</code>만 가정해 재혼·입양에서 선이 겹치던 기성 트리 대신 손자녀 세대 가로 폭을 재귀 합산해 분기선과 카드 축을 맞추고, 친족 혼인 중복 조상은 순환을 끊어 양쪽 위치 동시 강조로 풀었습니다.",
+              },
+              {
+                title: "혈연·입양 복합 촌수 합성과 그래프 DB 없는 고정 쿼리",
+                desc: "직계·방계·인척·입양 계보를 순서대로 합성해 두 관계를 나란히 표기하고, 별도 그래프 DB 추가 대신 세대 단위 <code>WHERE person_id IN (...)</code> 일괄 조회(최대 6회)와 메모리 <code>BFS</code>로 처리했습니다.",
+              },
+            ],
+          },
+        ],
       },
       {
         id: "ai-system",
         badge: "04",
         label: "입력 보조 AI · 서버 검증 · 보안",
-        title: "원문 초안의 서버 외래키 검증·빈 칸 보호, DB 트랜잭션 분리·모델 우회 및 보안 기준",
-        meta: "Spring Boot 외래키 검증 · 동적 응답 스키마 · @Transactional 분리 · 모델 자동 우회 · Fail-Closed 보안",
-        html: `
-          <div class="cs-showcase">
-            <div class="cs-shot-tabs" role="tablist" aria-label="입력 보조 AI 및 보안 화면 전환">
-              <button type="button" class="cs-shot-tab is-active">서버 검증 &amp; 미등록·근거 보류 배너</button>
-              <button type="button" class="cs-shot-tab">비어 있는 칸만 요청 조립</button>
-              <button type="button" class="cs-shot-tab">실존 후보(E1~E60) 인과 제한</button>
-              <button type="button" class="cs-shot-tab">참전 군부대 분리 편성</button>
-              <button type="button" class="cs-shot-tab">개발 작업 게시판(/dev-worklog)</button>
-            </div>
-
-            <figure class="cs-shot-slide cs-fig">
-              <a href="/shots/papyrus-event-form.webp">
-                <img src="/shots/papyrus-event-form.webp" alt="AI 초안 반영 및 미등록 인물·조직·근거 확인 배너 화면" decoding="async" />
-              </a>
-              <figcaption><strong>AI 초안 반영 후 서버 검증 배너 (클릭 시 확대)</strong> — DB 정본과 일치하는 항목만 연결하고, 확신이 낮은 항목은 상단에 <code>미등록 인물 · 미등록 조직 · 근거 확인 필요</code>로 보류합니다.</figcaption>
-            </figure>
-
-            <figure class="cs-shot-slide cs-fig" hidden>
-              <a href="/shots/papyrus-gap-fill.webp">
-                <img src="/shots/papyrus-gap-fill.webp" alt="비어 있는 칸만 요청해 채우는 빈 칸 채우기 화면" decoding="async" />
-              </a>
-              <figcaption><strong>빈 칸 동적 스키마 보호 (클릭 시 확대)</strong> — 이미 작성된 제목·개요는 요청 출력 키에서 아예 제외해 기존 글 덮어쓰기를 원천 차단합니다.</figcaption>
-            </figure>
-
-            <figure class="cs-shot-slide cs-fig" hidden>
-              <a href="/shots/papyrus-causal-ai.webp">
-                <img src="/shots/papyrus-causal-ai.webp" alt="SQL 후보(E1~E60) 제한 원인 사건 추천 화면" decoding="async" />
-              </a>
-              <figcaption><strong>실존 후보 번호(<code>E1~E60</code>) 제한 인과 추천 (클릭 시 확대)</strong> — DB에 없는 사건명을 지어내지 못하도록 SQL로 추린 인접 실존 사건 번호만 선택하게 막았습니다.</figcaption>
-            </figure>
-
-            <figure class="cs-shot-slide cs-fig" hidden>
-              <a href="/shots/papyrus-military-orbat.webp">
-                <img src="/shots/papyrus-military-orbat.webp" alt="일반 조직과 분리된 참전 군부대 편성 화면" decoding="async" />
-              </a>
-              <figcaption><strong>정규 군부대(<code>MilitaryUnit</code>) 도메인 분리 (클릭 시 확대)</strong> — 일반 조직·기업 칸에 섞이던 함대·사단을 별도 테이블과 국가 접두어 정규화로 분리해 진영에 연결했습니다.</figcaption>
-            </figure>
-
-            <figure class="cs-shot-slide cs-fig" hidden>
-              <a href="/shots/papyrus-dev-worklog.webp">
-                <img src="/shots/papyrus-dev-worklog.webp" alt="개발 작업 게시판 dev-worklog 화면" decoding="async" />
-              </a>
-              <figcaption><strong>개발 작업 게시판(<code>/dev-worklog</code> · 클릭 시 확대)</strong> — 기능 수정마다 설계 검토 문서와 변경 파일을 기록해 작업 맥락 유실과 무분별한 AI 수정을 통제했습니다.</figcaption>
-            </figure>
-          </div>
-
-          <ul class="cs-takeaways">
-            <li><span class="cs-takeaway-num">01</span><div><strong>동명이인·동명 국가·창작 사건 서버 검증과 빈 칸 스키마 조립</strong> — 3글자 이하 자모 유사 제외(<code>김민수≠김민주</code>)·부자 분리(<code>트럼프≠트럼프 Jr.</code>), 국가 존속연도 대조, 실존 사건(<code>E1~E60</code>) 제한을 거치고, 비어 있는(<code>null</code>) 칸만 응답 스키마로 조립해 기존 글 덮어쓰기와 날짜 잘림(<code>YYYY-MM-DD</code> 고정)을 막았습니다.</div></li>
-            <li><span class="cs-takeaway-num">02</span><div><strong><code>@Transactional</code> 밖 호출 분리와 에러 원인별 대체 모델 자동 우회</strong> — <code>10~25초</code> 외부 호출을 트랜잭션 밖으로 빼 <code>HikariCP</code> 커넥션 고갈을 막고, 일일 한도 소진(<code>60분</code>)·분당 혼잡(<code>90초</code>)·절단 응답(<code>5분</code>)별로 제외 시간을 나눠 가용 모델로 자동 전환했습니다.</div></li>
-            <li><span class="cs-takeaway-num">03</span><div><strong>코딩 AI 통제 규칙과 기본 차단(<code>Fail-Closed</code>)·민감정보 보호</strong> — 사전 설계·<code>Flyway</code> 순서·공용 모달·<code>JUnit 5</code> 검증 원칙을 세우고, 토큰 단축(<code>30일→15분</code>), 외부 AI 전송 전 민감정보 마스킹 필터, 공개 조회와 편집·AI 호출 API 경로 분리를 적용하고 있습니다.</div></li>
-          </ul>
-        `,
+        items: [
+          {
+            tabLabel: "초안 외래키 검증 · 보류 배너",
+            img: "/shots/papyrus-event-form.webp",
+            alt: "AI 초안 반영 및 미등록 인물·조직·근거 확인 배너 화면",
+            caption: "<strong>AI 초안 반영 후 서버 검증 배너 (클릭 시 확대)</strong> — DB 정본과 일치하는 항목만 연결하고 애매한 항목은 상단 배너로 보류합니다.",
+            meta: "KoreanNameSimilarity · HistoricalTransitionMatcher · @Transactional 분리",
+            title: "원문 초안 추출 후 DB 실존 ID를 서버가 재검증하고 커넥션을 분리한 구조",
+            intro: "기사·위키 원문으로 20여 개 등록 칸의 초안을 채우되, LLM 반환값을 바로 믿지 않고 서버 코드가 DB 정본과 대조해 확실한 외래키(ID)만 연결하는 화면입니다.",
+            points: [
+              {
+                title: "동명이인(<code>김민수≠김민주</code>) · 부자(<code>Jr.</code>) · 동명 국가 서버 검증",
+                desc: "영문·약칭·한글 자모 유사도로 찾되 3글자 이하 자모 유사 제외(<code>minLen=4</code>), 세대 접미어(<code>트럼프≠트럼프 Jr.</code>) 분리, 사건 연도와 국가 존속 기간 대조를 거치고 확신이 낮으면 상단 검토 배너로 보류합니다.",
+              },
+              {
+                title: "<code>@Transactional</code> 밖 외부 호출 분리와 에러별 모델 자동 우회",
+                desc: "<code>10~25초</code> 외부 호출을 트랜잭션 밖으로 빼 <code>HikariCP</code> 커넥션 고갈을 막고, 일일 한도(<code>60분</code>)·분당 혼잡(<code>90초</code>)·절단 응답(<code>5분</code>)별로 제외 시간을 나눠 대체 모델로 자동 전환했습니다.",
+              },
+            ],
+          },
+          {
+            tabLabel: "빈 칸만 채우기 (덮어쓰기 차단)",
+            img: "/shots/papyrus-gap-fill.webp",
+            alt: "비어 있는 칸만 요청해 채우는 빈 칸 채우기 화면",
+            caption: "<strong>빈 칸 동적 스키마 보호 (클릭 시 확대)</strong> — 이미 작성된 제목·개요는 요청 출력 키에서 제외해 기존 글 덮어쓰기를 원천 차단합니다.",
+            meta: "AiEventGapFillService · 동적 responseSchema · YYYY-MM-DD 고정",
+            title: "프롬프트 부탁 대신 비어 있는 칸만 응답 스키마로 조립해 덮어쓰기 차단",
+            intro: "작성 중인 문서에서 빠진 항목만 보완할 때, 사람이 다듬어 둔 제목·개요를 AI가 재작성하지 못하도록 매 요청마다 응답 스키마를 동적으로 조립하는 기능입니다.",
+            points: [
+              {
+                title: "비어 있는(<code>null</code>) 필드만 출력 키로 허용 &amp; 1클릭 되돌리기",
+                desc: "<em>“기존 값은 유지하라”</em>는 지시만으로는 기존 글을 덮어쓰던 문제를 겪고, 이미 값이 있는 칸은 <code>responseSchema</code>에서 아예 뺀 뒤 반영 직후 1클릭 <code>되돌리기(Undo)</code>를 지원했습니다.",
+              },
+              {
+                title: "날짜 정수 폭주에 의한 JSON 절단과 불필요한 경량 모델 강등 해결",
+                desc: "연도를 <code>INTEGER</code>로 두자 긴 숫자 폭주로 JSON이 잘리고 모델 장애로 오인돼 경량 모델로 강등되던 문제를 <code>YYYY-MM-DD</code> 문자열 고정과 절단 응답(<code>422</code>) 분리로 해결했습니다.",
+              },
+            ],
+          },
+          {
+            tabLabel: "실존 후보(E1~E60) 인과 제한",
+            img: "/shots/papyrus-causal-ai.webp",
+            alt: "SQL 후보(E1~E60) 제한 원인 사건 추천 화면",
+            caption: "<strong>실존 후보 번호(<code>E1~E60</code>) 제한 인과 추천 (클릭 시 확대)</strong> — SQL로 추린 DB 실존 사건 번호 안에서만 원인·결과를 선택합니다.",
+            meta: "AiEventCausalLinksService · SQL 인접 사건 사전 필터링",
+            title: "없는 사건 창작을 막기 위해 DB 실존 후보(E1~E60) 번호만 고르는 인과 추천",
+            intro: "현재 사건의 앞선 원인과 파생 결과를 추천받을 때, DB에 실제 등록된 사건으로만 외래키 링크가 즉시 이어지도록 후보 범위를 제한한 화면입니다.",
+            points: [
+              {
+                title: "자유 텍스트 생성 차단 → SQL 실존 후보 번호(<code>E1~E60</code>) 선택",
+                desc: "자유 생성으로 두자 그럴듯하지만 DB에 없는 사건명을 지어내 링크를 걸 수 없던 문제를 겪고, 호출 전 SQL로 국가·분야·시기가 인접한 실존 사건 최대 60건을 추려 번호와 인과 사유만 반환하게 제한했습니다.",
+              },
+              {
+                title: "사유 검수 후 단건·일괄 인과 관계 즉시 연결",
+                desc: "추천된 후보별 인과 설명과 신뢰도를 화면에서 대조한 뒤 원하는 항목만 골라 양방향 사건 관계(<code>EventRelation</code>)로 바로 저장할 수 있습니다.",
+              },
+            ],
+          },
+          {
+            tabLabel: "참전 군부대 분리 편성",
+            img: "/shots/papyrus-military-orbat.webp",
+            alt: "일반 조직과 분리된 참전 군부대 편성 화면",
+            caption: "<strong>정규 군부대(<code>MilitaryUnit</code>) 도메인 분리 (클릭 시 확대)</strong> — 일반 기업·기구와 섞이던 함대·사단을 별도 테이블로 분리해 진영에 배치합니다.",
+            meta: "MilitaryUnit · MilitaryUnitMatcher · SideDeployedUnit",
+            title: "일반 기업·국제기구 칸에 섞이던 함대·사단을 정규 군부대 테이블로 분리",
+            intro: "전쟁·교전 기사에서 추출되는 함대·사단·군단을 일반 조직 목록과 분리해 소속 국가·군종·편제와 양측 교전 진영에 바로 배치하는 화면입니다.",
+            points: [
+              {
+                title: "프롬프트 수정 대신 <code>MilitaryUnit</code> 스키마·테이블 분리",
+                desc: "전쟁 기사를 넣을 때마다 <code>제7함대·제1보병사단</code>이 <code>UN·기업</code> 목록에 섞여 매번 수동 해제해야 했던 문제를 전용 테이블과 추출 필드 분리로 해결했습니다.",
+              },
+              {
+                title: "국가 접두어 정규화로 타국 동명 사단 오연결 차단",
+                desc: "여러 나라에 같은 번호가 존재하는 부대(<code>제1사단</code> 등)가 다른 나라 부대로 묶이지 않도록 소속 국가 접두어 정규화와 진영 매핑 규칙을 적용했습니다.",
+              },
+            ],
+          },
+          {
+            tabLabel: "작업 게시판 · AI 통제 · 보안",
+            img: "/shots/papyrus-dev-worklog.webp",
+            alt: "개발 작업 게시판 dev-worklog 화면",
+            caption: "<strong>개발 작업 게시판(<code>/dev-worklog</code> · 클릭 시 확대)</strong> — 기능 수정마다 설계 검토 문서와 변경 파일을 기록해 작업 맥락을 통제합니다.",
+            meta: "/dev-worklog · CLAUDE.md · JUnit 5 · Fail-Closed 인증 · 전송 전 마스킹",
+            title: "무분별한 코딩 AI 수정을 막는 작업 규칙과 외부 연동·공개 대비 보안 설계",
+            intro: "기능 변경마다 설계 검토 문서와 수정 파일을 게시판에 기록해 맥락 유실을 막고, 외부 AI 호출과 공개 운영에 대비한 보안 기준을 함께 적용한 구조입니다.",
+            points: [
+              {
+                title: "사전 설계 고정 · 공용 모달 규칙 통일 · 단위 회귀 검증",
+                desc: "초기에 큰 화면을 한 번에 맡겼다가 기존 기능 누락과 모달 배경색 10종 난립을 겪은 뒤, 사전 설계 검토(<code>docs/*-review.md</code>) → <code>Flyway</code> 신규 스크립트 → 공용 모달 훅 → 작은 단위 <code>tsc · JUnit 5</code> 검증 원칙을 못 박았습니다.",
+              },
+              {
+                title: "기본 차단(<code>Fail-Closed</code>) 인증과 외부 AI 민감정보 마스킹·경로 분리",
+                desc: "조건 누락 시 통과되던 권한 검사를 기본 차단으로 바꾸고 토큰 단축(<code>30일→15분</code>)·리프레시 회수, 외부 AI 전송 전 연락처·비공개 민감정보 마스킹 필터, 조회 화면과 편집·AI 호출 API 경로 분리를 적용하고 있습니다.",
+              },
+            ],
+          },
+        ],
       },
     ],
   },
@@ -1016,9 +1159,12 @@ export default function setupCaseStudies() {
           <p class="case-kicker" id="case-dialog-kicker"></p>
           <h2 class="case-title" id="case-dialog-title"></h2>
         </div>
-        <button type="button" class="case-close-btn" data-case-close aria-label="상세 창 닫기">
-          <span aria-hidden="true">✕</span> 닫기
-        </button>
+        <div class="case-header-actions">
+          <div class="case-header-links" id="case-header-links"></div>
+          <button type="button" class="case-close-btn" data-case-close aria-label="상세 창 닫기">
+            <span aria-hidden="true">✕</span> 닫기
+          </button>
+        </div>
       </header>
 
       <div class="case-body" id="case-dialog-scroller">
@@ -1052,7 +1198,9 @@ export default function setupCaseStudies() {
   const titleEl = overlay.querySelector("#case-dialog-title");
   const summaryEl = overlay.querySelector("#case-dialog-summary");
   const linksEl = overlay.querySelector("#case-dialog-links");
+  const headerLinksEl = overlay.querySelector("#case-header-links");
   const tabsEl = overlay.querySelector("#case-dialog-tabs");
+  const panelHeadEl = overlay.querySelector(".case-panel-head");
   const panelTitleEl = overlay.querySelector("#case-panel-title");
   const panelMetaEl = overlay.querySelector("#case-panel-meta");
   const panelContentEl = overlay.querySelector("#case-panel-content");
@@ -1100,6 +1248,114 @@ export default function setupCaseStudies() {
     });
   }
 
+  function renderSplitItems(root, items) {
+    const subTabsHtml =
+      items.length > 1
+        ? `<div class="cs-shot-tabs" role="tablist" aria-label="세부 화면 및 설계 전환">
+            ${items
+              .map(
+                (it, idx) =>
+                  `<button type="button" class="cs-shot-tab${idx === 0 ? " is-active" : ""}" role="tab" aria-selected="${idx === 0}" data-item-idx="${idx}">${it.tabLabel}</button>`
+              )
+              .join("")}
+          </div>`
+        : "";
+
+    const slidesHtml = items
+      .map((it, idx) => {
+        const hiddenAttr = idx === 0 ? "" : " hidden";
+        if (it.videoWebm || it.videoMp4) {
+          return `
+            <figure class="cs-split-figure"${hiddenAttr}>
+              <div class="cs-split-stage">
+                <video ${idx === 0 ? "autoplay " : ""}loop muted playsinline preload="metadata"${it.poster ? ` poster="${it.poster}"` : ""}>
+                  ${it.videoWebm ? `<source src="${it.videoWebm}" type="video/webm" />` : ""}
+                  ${it.videoMp4 ? `<source src="${it.videoMp4}" type="video/mp4" />` : ""}
+                </video>
+              </div>
+              <figcaption>${it.caption || ""}</figcaption>
+            </figure>
+          `;
+        }
+        if (it.svg) {
+          return `
+            <figure class="cs-split-figure"${hiddenAttr}>
+              <div class="cs-split-stage cs-split-svg-stage">${it.svg}</div>
+              <figcaption>${it.caption || ""}</figcaption>
+            </figure>
+          `;
+        }
+        return `
+          <figure class="cs-split-figure cs-fig"${hiddenAttr}>
+            <a class="cs-split-stage" href="${it.img}">
+              <img src="${it.img}" alt="${it.alt || ""}" decoding="async" />
+            </a>
+            <figcaption>${it.caption || ""}</figcaption>
+          </figure>
+        `;
+      })
+      .join("");
+
+    root.innerHTML = `
+      <div class="cs-split-wrap">
+        ${subTabsHtml}
+        <div class="cs-split-grid">
+          <div class="cs-split-media">${slidesHtml}</div>
+          <div class="cs-split-detail" aria-live="polite"></div>
+        </div>
+      </div>
+    `;
+
+    const detailEl = root.querySelector(".cs-split-detail");
+    const subBtns = root.querySelectorAll(".cs-shot-tab");
+    const figures = root.querySelectorAll(".cs-split-figure");
+
+    function activateItem(targetIdx) {
+      const item = items[targetIdx] || items[0];
+      subBtns.forEach((btn, i) => {
+        const active = i === targetIdx;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      figures.forEach((fig, i) => {
+        const active = i === targetIdx;
+        fig.hidden = !active;
+        const vid = fig.querySelector("video");
+        if (vid) {
+          if (active) vid.play().catch(() => {});
+          else vid.pause();
+        }
+      });
+
+      const pointsHtml = (item.points || [])
+        .map(
+          (pt, pIdx) => `
+            <li>
+              <span class="cs-takeaway-num">${String(pIdx + 1).padStart(2, "0")}</span>
+              <div><strong>${pt.title}</strong> — ${pt.desc}</div>
+            </li>
+          `
+        )
+        .join("");
+
+      detailEl.innerHTML = `
+        ${item.meta ? `<p class="cs-detail-meta">${item.meta}</p>` : ""}
+        <h3 class="cs-detail-title">${item.title || ""}</h3>
+        ${item.intro ? `<p class="cs-detail-intro">${item.intro}</p>` : ""}
+        <ul class="cs-detail-points">${pointsHtml}</ul>
+      `;
+      detailEl.scrollTop = 0;
+    }
+
+    subBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activateItem(Number(btn.dataset.itemIdx));
+      });
+    });
+
+    activateItem(0);
+  }
+
   function renderTab(index, scrollMode = "initial") {
     const study = CASE_STUDIES[activeProjectKey];
     if (!study) return;
@@ -1114,10 +1370,21 @@ export default function setupCaseStudies() {
       if (selected) activeBtn = btn;
     });
 
-    panelTitleEl.textContent = tab.title;
-    panelMetaEl.textContent = tab.meta || "";
-    panelContentEl.innerHTML = tab.html;
-    bindInnerShowcases(panelContentEl);
+    const isSplitMode = Array.isArray(tab.items) && tab.items.length > 0;
+    dialog.classList.toggle("is-compact-split", isSplitMode);
+
+    if (isSplitMode) {
+      panelHeadEl.hidden = true;
+      panelTitleEl.textContent = "";
+      panelMetaEl.textContent = "";
+      renderSplitItems(panelContentEl, tab.items);
+    } else {
+      panelHeadEl.hidden = false;
+      panelTitleEl.textContent = tab.title;
+      panelMetaEl.textContent = tab.meta || "";
+      panelContentEl.innerHTML = tab.html;
+      bindInnerShowcases(panelContentEl);
+    }
 
     const prevTab = study.tabs[safeIdx - 1];
     const nextTab = study.tabs[safeIdx + 1];
@@ -1164,6 +1431,10 @@ export default function setupCaseStudies() {
     preloadedProjects.add(projectKey);
     const urls = new Set();
     for (const tab of study.tabs || []) {
+      for (const it of tab.items || []) {
+        if (it.img) urls.add(it.img);
+        if (it.poster) urls.add(it.poster);
+      }
       const matches = (tab.html || "").matchAll(/src="(\/shots\/[^"]+\.(?:webp|png|jpg|jpeg))"/gi);
       for (const m of matches) {
         urls.add(m[1]);
@@ -1192,13 +1463,16 @@ export default function setupCaseStudies() {
     summaryEl.textContent = study.summary;
 
     const links = study.links || [];
-    linksEl.hidden = links.length === 0;
-    linksEl.innerHTML = links
+    const linksHtml = links
       .map(
         (link) =>
           `<a class="case-ext-link" href="${link.href}" target="_blank" rel="noopener">${link.label} ↗</a>`
       )
       .join("");
+    linksEl.hidden = links.length === 0;
+    linksEl.innerHTML = linksHtml;
+    headerLinksEl.hidden = links.length === 0;
+    headerLinksEl.innerHTML = linksHtml;
 
     tabsEl.hidden = study.tabs.length <= 1;
     tabsEl.dataset.tabCount = String(study.tabs.length);
