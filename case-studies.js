@@ -313,7 +313,7 @@ const CASE_STUDIES = {
     summary:
       "국가·사건·인물을 어떻게 테이블로 엮어 여러 화면으로 풀어냈는지, 입력 보조 AI와 보안은 어떻게 설계했는지 4개 주제로 정리했습니다.",
     links: [
-      { label: "파피루스 7p 포트폴리오 PDF", href: "/docs/taeyoung-papyrus-portfolio.pdf" },
+      { label: "파피루스 10p 포트폴리오 PDF", href: "/docs/taeyoung-papyrus-portfolio.pdf" },
     ],
     tabs: [
       {
@@ -696,7 +696,7 @@ const CASE_STUDIES = {
     summary:
       "변경 이력 없이 DB 프로시저에 묶여 있던 PHP + React 단일 웹을 운영 중단 없이 NestJS · 통합 SDK · Nx · K8s로 옮긴 기록입니다.",
     links: [
-      { label: "보듬케어 8p 포트폴리오 PDF", href: "/docs/taeyoung-bodumcare-portfolio.pdf" },
+      { label: "보듬케어 10p 포트폴리오 PDF", href: "/docs/taeyoung-bodumcare-portfolio.pdf" },
       { label: "서비스 사이트", href: "https://www.bodumcare.com" },
     ],
     tabs: [
@@ -961,7 +961,7 @@ const CASE_STUDIES = {
     summary:
       "회계·원천세·4대보험 서버와 세무대행 웹, Java·Tomcat 공동인증서 서버, 보건복지부 W4C 27개 공식 인증을 단독 구축한 요약입니다.",
     links: [
-      { label: "보듬케어 8p 포트폴리오 PDF", href: "/docs/taeyoung-bodumcare-portfolio.pdf" },
+      { label: "보듬케어 10p 포트폴리오 PDF", href: "/docs/taeyoung-bodumcare-portfolio.pdf" },
       { label: "서비스 사이트", href: "https://www.bodumcare.com" },
     ],
     tabs: [
@@ -1213,7 +1213,7 @@ const CASE_STUDIES = {
   },
 
   "mgame-platforms": {
-    kicker: "실무 프로젝트 · ㈜엠게임 병행 플랫폼 & ㈜핑고 커머스 백엔드 (2023.04 ~ 2026.07)",
+    kicker: "실무 프로젝트 · ㈜엠게임 병행 플랫폼 & ㈜핑고 커머스 백엔드 (2023.04 ~ 2026.12)",
     title: "누미네 마켓플레이스 · 쿠스 · 핑고",
     summary: "게임 아이템 마켓플레이스(누미네), LLM 웹소설·채팅(쿠스), 쇼핑 커머스(핑고) 백엔드 개발 요약입니다.",
     links: [{ label: "누미네 마켓플레이스 (market.numine.io)", href: "https://market.numine.io/games" }],
@@ -1237,8 +1237,8 @@ const CASE_STUDIES = {
                 desc: "게임별 아이템 매물 등록·시세 조회·거래 체결 API와 모바일 지갑 입출금 동기화 서버(<code>누미네</code>), 세계관·캐릭터 설정 기반 외부 LLM 연동 소설 이어쓰기·채팅 서버(<code>쿠스</code>)를 <code>NestJS · Prisma</code>로 개발했습니다.",
               },
               {
-                title: "핑고 쇼핑 커머스 백엔드 총괄 (개발팀 팀장 · 2026.05 ~ 2026.07)",
-                desc: "쇼핑 커머스 플랫폼의 회원·상품 카탈로그·주문 처리 백엔드 API 설계와 개발을 맡아 구축했습니다(경영상 사유로 회사 폐업).",
+                title: "핑고 쇼핑 커머스 백엔드 총괄 (개발팀 팀장 · 2026.05 ~ 2026.12)",
+                desc: "쇼핑 커머스 플랫폼의 회원·상품 카탈로그·주문 처리 백엔드 API 설계와 개발을 맡아 구축했습니다.",
               },
             ],
           },
