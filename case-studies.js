@@ -6,51 +6,98 @@
  * 세부 코드·테이블 전문은 상단 제출용 PDF(7p·8p·1p)로 바로 열람할 수 있게 연결한다.
  */
 
-const PAPYRUS_ERD_SVG = `
+const PAPYRUS_DESIGN_SPEC_SVG = `
 <div class="cs-svg-box">
   <div class="cs-svg-head">
-    <strong>파피루스 핵심 도메인 외래키(ID) 연결 구조 (MySQL)</strong>
-    <span>시대별 지도 · 국가 아카이브 · 가계도/인간관계 · 사건 인과도가 함께 참조하는 중심 테이블</span>
+    <strong>파피루스 사전 시스템 설계서 요약 (아키텍처 · 물리 ERD · REST API 분리)</strong>
+    <span>요구사항 ID · 물리 테이블 정의 · 공개/관리자 API 명세 · Flyway V1~V5 기준 확정 후 개발</span>
   </div>
-  <svg viewBox="0 0 1040 120" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="파피루스 핵심 도메인 외래키 구조도">
+  <svg viewBox="0 0 1040 198" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="파피루스 시스템 설계서 아키텍처 및 물리 ERD">
     <defs>
-      <marker id="csErdArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+      <marker id="csDesArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#334687" />
       </marker>
     </defs>
-    <rect x="2" y="6" width="232" height="106" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
-    <rect x="2" y="6" width="232" height="26" rx="6" fill="#1E293B" />
-    <text x="12" y="23" font-size="11.4" font-weight="700" fill="#FFFFFF">국가 · 통치 체제 (시대별 국가)</text>
-    <text x="12" y="48" font-size="10.4" fill="#334155">· 시작~종료 존속 연도 분리</text>
-    <text x="12" y="67" font-size="10.4" fill="#334155">· 국가 교체 vs 정권 교체 · 내각</text>
-    <text x="12" y="86" font-size="10.4" fill="#334155">· 영토 변천 · 지리 · 조약 · 경제</text>
+    <rect x="4" y="6" width="322" height="186" rx="7" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
+    <rect x="4" y="6" width="322" height="26" rx="7" fill="#1E293B" />
+    <text x="16" y="23" font-size="11" font-weight="700" fill="#FFFFFF">1. 서버 역할 분리 아키텍처</text>
+    <text x="16" y="49" font-size="10.1" font-weight="700" fill="#0F172A">React 19 · Three.js · Leaflet 웹 클라이언트</text>
+    <text x="16" y="70" font-size="9.7" fill="#334155">· 공개 열람(/public/*) vs 관리자 편집(/admin/*)</text>
+    <text x="16" y="94" font-size="10.1" font-weight="700" fill="#334687">Java 21 · Spring Boot 3 · JPA 메인 서버</text>
+    <text x="16" y="114" font-size="9.7" fill="#334155">· 도메인 검증 · 단건 + IN 묶음 조회 · 촌수 계산</text>
+    <text x="16" y="138" font-size="10.1" font-weight="700" fill="#0F172A">Python(FastAPI) AI 보조 서버 + MySQL 8</text>
+    <text x="16" y="158" font-size="9.7" fill="#334155">· 개인정보 마스킹 · 빈칸 스키마 · 429 모델 전환</text>
+    <text x="16" y="178" font-size="9.4" font-weight="700" fill="#475569">· Flyway(V1~V5) 스키마 버전 · JUnit 5 테스트</text>
 
-    <line x1="234" y1="59" x2="268" y2="59" stroke="#64748B" stroke-width="1.5" marker-end="url(#csErdArr)" />
+    <line x1="328" y1="99" x2="356" y2="99" stroke="#334687" stroke-width="2" marker-end="url(#csDesArr)" />
 
-    <rect x="272" y="6" width="254" height="106" rx="6" fill="#EEF2FF" stroke="#334687" stroke-width="1.5" />
-    <rect x="272" y="6" width="254" height="26" rx="6" fill="#334687" />
-    <text x="284" y="23" font-size="11.4" font-weight="700" fill="#FFFFFF">사건 (단일 · 대형 묶음 사건)</text>
-    <text x="284" y="48" font-size="10.4" fill="#1E293B">· 상위 전쟁 · 시기 단계별 하위 트리</text>
-    <text x="284" y="67" font-size="10.4" fill="#1E293B">· 앞선 원인 ↔ 이후 이어진 사건 연결</text>
-    <text x="284" y="86" font-size="10.4" fill="#1E293B">· 참여 역할 · 참전 기록 · 양측 전력</text>
+    <rect x="360" y="6" width="344" height="186" rx="7" fill="#EEF2FF" stroke="#334687" stroke-width="1.5" />
+    <rect x="360" y="6" width="344" height="26" rx="7" fill="#334687" />
+    <text x="372" y="23" font-size="11" font-weight="700" fill="#FFFFFF">2. 핵심 물리 ERD · 테이블 정의서 (PK / FK)</text>
+    <text x="372" y="49" font-size="9.8" font-family="monospace" font-weight="700" fill="#0F172A">polity (PK id, start_year, end_year INT)</text>
+    <text x="372" y="67" font-size="9.5" fill="#334155">└ polity_place_span (FK polity_id, place_id) 직접통치 중복 차단</text>
+    <text x="372" y="90" font-size="9.8" font-family="monospace" font-weight="700" fill="#0F172A">historical_event (PK id, FK parent_event_id)</text>
+    <text x="372" y="108" font-size="9.5" fill="#334155">└ event_polity_role · event_causal_link (실존 사건 FK 제한)</text>
+    <text x="372" y="131" font-size="9.8" font-family="monospace" font-weight="700" fill="#0F172A">person · polity_reign · person_family_edge</text>
+    <text x="372" y="149" font-size="9.5" fill="#334155">└ kin_type(BLOOD / ADOPTED / SPOUSE) · 재임 기간 인덱스</text>
+    <text x="372" y="175" font-size="9.4" font-weight="700" fill="#334687">→ 기원전(BC 음수) 부호 연도 복합 인덱스(start_year, end_year)</text>
 
-    <line x1="526" y1="59" x2="560" y2="59" stroke="#64748B" stroke-width="1.5" marker-end="url(#csErdArr)" />
+    <line x1="706" y1="99" x2="734" y2="99" stroke="#334687" stroke-width="2" marker-end="url(#csDesArr)" />
 
-    <rect x="564" y="6" width="228" height="106" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
-    <rect x="564" y="6" width="228" height="26" rx="6" fill="#1E293B" />
-    <text x="576" y="23" font-size="11.3" font-weight="700" fill="#FFFFFF">인물 · 가계 · 인간관계</text>
-    <text x="576" y="48" font-size="10.3" fill="#334155">· 혈연 · 양자 입양 · 다중 배우자</text>
-    <text x="576" y="67" font-size="10.3" fill="#334155">· 친밀·신뢰·권력 · 시기별 관계 변화</text>
-    <text x="576" y="86" font-size="10.3" fill="#334155">· 직책 계승 · 생애 이동 · 동시대 비교</text>
+    <rect x="738" y="6" width="298" height="186" rx="7" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
+    <rect x="738" y="6" width="298" height="26" rx="7" fill="#1E293B" />
+    <text x="750" y="23" font-size="11" font-weight="700" fill="#FFFFFF">3. 주요 REST API 명세 (경로 분리)</text>
+    <text x="750" y="50" font-size="9.5" font-family="monospace" font-weight="700" fill="#1E40AF">GET  /api/v1/public/atlas/snapshot</text>
+    <text x="750" y="67" font-size="9.2" fill="#475569">선택 연도 영토·재임 수장·전쟁/동맹선 반환</text>
+    <text x="750" y="88" font-size="9.5" font-family="monospace" font-weight="700" fill="#1E40AF">GET  /api/v1/public/persons/{id}/genealogy</text>
+    <text x="750" y="105" font-size="9.2" fill="#475569">세대별 IN 묶음 조회(6회 이내) 및 복합 촌수</text>
+    <text x="750" y="126" font-size="9.5" font-family="monospace" font-weight="700" fill="#166534">POST /api/v1/admin/ai/events/fill-empty</text>
+    <text x="750" y="143" font-size="9.2" fill="#475569">빈 필드 전용 스키마 호출 (기존 작성 글 보존)</text>
+    <text x="750" y="164" font-size="9.5" font-family="monospace" font-weight="700" fill="#166534">POST /api/v1/admin/ai/events/draft</text>
+    <text x="750" y="180" font-size="9.2" fill="#475569">트랜잭션 밖 LLM 호출 후 동명이인 POSSIBLE 격리</text>
+  </svg>
+</div>
+`;
 
-    <line x1="792" y1="59" x2="826" y2="59" stroke="#64748B" stroke-width="1.5" marker-end="url(#csErdArr)" />
+const PAPYRUS_TX_SEQ_SVG = `
+<div class="cs-svg-box">
+  <div class="cs-svg-head">
+    <strong>외부 AI 호출 DB 트랜잭션 분리 시퀀스 &amp; JUnit 5 테스트 검증</strong>
+    <span>10~25초 외부 LLM 대기 구간 HikariCP DB 커넥션 즉시 반납 및 429 예비 모델 자동 전환</span>
+  </div>
+  <svg viewBox="0 0 1040 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="외부 AI 호출 DB 트랜잭션 분리 시퀀스 다이어그램">
+    <defs>
+      <marker id="csTxArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#334687" />
+      </marker>
+    </defs>
+    <rect x="6" y="10" width="234" height="170" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+    <text x="18" y="32" font-size="10.6" font-weight="700" fill="#1E3A8A">1단계 · 사전 후보 조회 (짧은 읽기)</text>
+    <text x="18" y="54" font-size="9.7" fill="#334155">· readOnly 트랜잭션으로 인접 연도·</text>
+    <text x="18" y="71" font-size="9.7" fill="#334155">  참여국 후보 사건/인물만 빠르게 조회</text>
+    <text x="18" y="96" font-size="9.7" font-weight="700" fill="#0F172A">· 조회 직후 HikariCP 커넥션 즉시 반납</text>
+    <text x="18" y="116" font-size="9.5" fill="#475569">· 원문 내 이메일·전화번호 마스킹 처리</text>
 
-    <rect x="830" y="6" width="208" height="106" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
-    <rect x="830" y="6" width="208" height="26" rx="6" fill="#1E293B" />
-    <text x="839" y="23" font-size="10.9" font-weight="700" fill="#FFFFFF">조직 · 기업 · 군부대 · 정당 · 조약</text>
-    <text x="840" y="48" font-size="10.3" fill="#334155">· 기업·일반 조직 vs 군부대·무기 분리</text>
-    <text x="840" y="67" font-size="10.3" fill="#334155">· 정당 당명 변경 vs 합당·분당 계보</text>
-    <text x="840" y="86" font-size="10.3" fill="#334155">· 조약 당사국·조항 · 사료 출처 근거</text>
+    <line x1="242" y1="95" x2="270" y2="95" stroke="#334687" stroke-width="2" marker-end="url(#csTxArr)" />
+
+    <rect x="274" y="10" width="256" height="170" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4" />
+    <text x="286" y="32" font-size="10.6" font-weight="700" fill="#92400E">2단계 · 트랜잭션 밖 Python LLM 호출</text>
+    <text x="286" y="54" font-size="9.7" fill="#334155">· DB 커넥션을 점유하지 않은 상태에서</text>
+    <text x="286" y="71" font-size="9.7" fill="#334155">  10~25초 외부 LLM 응답 대기</text>
+    <text x="286" y="96" font-size="9.7" font-weight="700" fill="#0F172A">· 429 한도 초과: 60분 제외 후 예비 모델</text>
+    <text x="286" y="115" font-size="9.7" font-weight="700" fill="#0F172A">· 일시 지연: 90초 제외 후 즉시 우회</text>
+    <text x="286" y="136" font-size="9.5" fill="#475569">· 전체 실패 시 수동 입력 폼으로 폴백</text>
+
+    <line x1="532" y1="95" x2="560" y2="95" stroke="#334687" stroke-width="2" marker-end="url(#csTxArr)" />
+
+    <rect x="564" y="10" width="470" height="170" rx="6" fill="#EEF2FF" stroke="#334687" stroke-width="1.4" />
+    <text x="578" y="32" font-size="10.6" font-weight="700" fill="#334687">3단계 · 서버 정합성 검증 &amp; JUnit 5 테스트 케이스</text>
+    <text x="578" y="55" font-size="9.6" fill="#1E293B">· TC-DOM-01: 동일 지역 직접 통치(DIRECT) 기간 중복 시 409 차단</text>
+    <text x="578" y="75" font-size="9.6" fill="#1E293B">· TC-GEN-01: 다중 배우자·입양 5세대 가계도 선 오차 0px 및 복합 촌수 검증</text>
+    <text x="578" y="95" font-size="9.6" fill="#1E293B">· TC-AI-01: 이미 작성된 제목·개요 필드의 응답 스키마 제외 및 보존 확인</text>
+    <text x="578" y="115" font-size="9.6" fill="#1E293B">· TC-AI-02: 3글자 한국 이름 1자 차이 병합 차단 및 동명이인 POSSIBLE 격리</text>
+    <text x="578" y="135" font-size="9.6" fill="#1E293B">· TC-OPS-01: 공개 조회(/public)와 편집·AI(/admin) 경로 분리 및 과금 차단</text>
+    <text x="578" y="160" font-size="9.4" font-weight="700" fill="#334687">→ 상단 ‘시스템 설계서 (4p PDF)’에서 전체 테이블·API·테스트 명세 확인 가능</text>
   </svg>
 </div>
 `;
@@ -303,18 +350,37 @@ const BARAEM_ILGADA_SVG = `
 const CASE_STUDIES = {
   papyrus: {
     kicker: "개인 프로젝트 · Java 21 · Spring Boot · Python(FastAPI) · Three.js (2025.12 ~ 진행 중)",
-    title: "Papyrus — 핵심 구현 과제 요약",
+    title: "Papyrus — 시스템 설계서 및 핵심 구현 요약",
     summary:
-      "단순 화면 설명은 빼고, 직접 구현하며 까다로웠던 연도별 지도·3D 흐름도, 가계도 연결선 정렬, 입력 보조 AI 검증과 DB 연결 분리 4가지만 정리했습니다.",
+      "구현 전 확정한 시스템 설계 명세(요구사항·ERD·테이블/API 정의서)와 연도별 지도·3D 흐름도, 가계도 연결선 정렬, 입력 보조 AI 검증을 정리했습니다.",
     links: [
-      { label: "파피루스 5p 포트폴리오 PDF", href: "/docs/taeyoung-papyrus-portfolio.pdf" },
+      { label: "시스템 설계서 (4p PDF)", href: "/docs/taeyoung-papyrus-design-doc.pdf" },
+      { label: "파피루스 6p 포트폴리오 PDF", href: "/docs/taeyoung-papyrus-portfolio.pdf" },
     ],
     tabs: [
       {
         id: "country-globe",
         badge: "01",
-        label: "연도별 지도 · Three.js 3D 구현",
+        label: "시스템 설계서 · 지도 · 3D 구현",
         items: [
+          {
+            tabLabel: "시스템 설계서 (ERD · API 명세)",
+            svg: PAPYRUS_DESIGN_SPEC_SVG,
+            caption: "<strong>구현 착수 전 작성한 시스템 설계 명세서 요약</strong> — 상단 <code>시스템 설계서 (4p PDF)</code>에서 요구사항 정의서·테이블/컬럼 정의서·API 및 테스트 명세 전문을 확인할 수 있습니다.",
+            meta: "요구사항 정의 · 물리 ERD/테이블 정의서 · REST API 명세 · Flyway V1~V5",
+            title: "사전 시스템 설계서 작성 후 단계별 개발",
+            intro: "개인 프로젝트라도 바로 코드부터 작성하지 않고 요구사항 ID(REQ-*), 서버 역할 분리 구조, 물리 ERD·컬럼 제약조건, 공개/관리자 API 명세와 테스트 계획부터 문서로 먼저 확정한 뒤 구현했습니다.",
+            points: [
+              {
+                title: "<code>Spring Boot</code> 메인 서버와 <code>Python(FastAPI)</code> AI 서버 역할 분리",
+                desc: "관계형 데이터 무결성·트랜잭션·권한 검증은 <code>Java 21 · Spring Boot 3 · JPA</code>가 전담하고, 원문 정제·빈칸 스키마 조립·모델 전환은 <code>Python(FastAPI)</code> 보조 서버로 나누어 설계했습니다.",
+              },
+              {
+                title: "물리 테이블 정의서 · API 경계 · <code>Flyway</code> 형상관리",
+                desc: "기원전 음수 연도 인덱스, 직접 통치 기간 중복 차단 제약, 비로그인 조회(<code>/public/*</code>)와 관리자 편집·AI(<code>/admin/*</code>) 경로 분리 규격을 먼저 정의하고 <code>Flyway</code> 버전별로 반영했습니다.",
+              },
+            ],
+          },
           {
             tabLabel: "연도별 영토 · 전선 자동 표시",
             img: "/shots/papyrus-reign-compare.webp",
@@ -453,11 +519,10 @@ const CASE_STUDIES = {
         label: "AI 대기 중 DB 연결 분리 · 보안",
         items: [
           {
-            tabLabel: "DB 연결 분리 · 예비 모델 전환 · 보안",
-            img: "/shots/papyrus-dev-worklog.webp",
-            alt: "설계 영향 점검 및 외부 연동 보안 기록 화면",
-            caption: "<strong>외부 AI 호출 분리 및 작업 점검 기록 (클릭 시 확대)</strong> — 긴 AI 대기 중 DB 커넥션 반납, 한도 초과 시 예비 모델 전환, 과금·개인정보 보호를 적용했습니다.",
-            meta: "DB 트랜잭션 분리 · 429 예비 모델 전환 · 조회/편집 API 분리 · Flyway · JUnit 5",
+            tabLabel: "DB 연결 분리 시퀀스 · 테스트 검증",
+            svg: PAPYRUS_TX_SEQ_SVG,
+            caption: "<strong>외부 AI 호출 DB 트랜잭션 분리 시퀀스 및 JUnit 5 검증 항목</strong> — 긴 외부 응답 대기 중 DB 커넥션을 즉시 반납하고 예외 시나리오를 자동 테스트로 검증합니다.",
+            meta: "DB 트랜잭션 분리 · 429 예비 모델 전환 · 조회/편집 API 분리 · JUnit 5",
             title: "AI 대기 중 DB 연결 분리 · 예비 모델 전환과 보안",
             intro: "10~25초 걸리는 AI 호출을 @Transactional 안에 그대로 두면 응답을 기다리는 내내 DB 커넥션을 붙잡아 일반 화면 조회까지 멈출 수 있었습니다.",
             points: [
@@ -466,8 +531,8 @@ const CASE_STUDIES = {
                 desc: "사전 조회 → 트랜잭션 밖 외부 AI 호출 → 검증 후 반영으로 나누어 대기 중엔 DB 커넥션을 바로 반납하게 했고, 하루 한도 초과(<code>429</code>)나 지연 시 자동으로 다음 예비 모델로 넘어가며 모두 실패하면 수동 폼으로 이어지게 했습니다.",
               },
               {
-                title: "외부 요금 남용 차단과 전송 전 개인정보 가림",
-                desc: "비로그인 조회 경로와 관리자 편집·AI 호출 경로를 나누어 외부 임의 호출로 요금이 빠져나가지 않게 막았고, 원문 전송 전 이메일·전화번호 같은 개인정보를 먼저 가린 뒤 보내도록 처리했습니다.",
+                title: "외부 요금 남용 차단과 <code>JUnit 5</code> 시나리오 검증",
+                desc: "비로그인 조회 경로와 관리자 편집·AI 호출 경로를 나누어 외부 임의 호출로 요금이 빠져나가지 않게 막았고, 영토 중복 차단·기존 글 보존·동명이인 분리·<code>429</code> 전환을 <code>JUnit 5</code> 테스트 명세로 검증했습니다.",
               },
             ],
           },
