@@ -220,12 +220,12 @@ const BODUMCARE_SDK_NX_SVG = `
 const BODUMCARE_GUI_SVG = `
 <div class="cs-svg-box">
   <div class="cs-svg-head">
-    <strong>윈도우 로컬 개발 환경 · DB 관리 GUI</strong>
-    <span>Windows hosts 도메인 · Docker 3개 물리 MariaDB·프로시저 자동 시딩 · PID + TCP 포트 감지 · SDK 재생성</span>
+    <strong>윈도우용 로컬 개발 환경 · DB 실행 도구</strong>
+    <span>Windows hosts 도메인 · Docker 3개 물리 MariaDB·프로시저 자동 세팅 · 서버 일괄 실행 및 로그 확인 · SDK 재생성</span>
   </div>
-  <svg viewBox="0 0 1040 152" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="윈도우 로컬 개발 환경 및 DB 원클릭 관리 GUI 구성도">
+  <svg viewBox="0 0 1040 152" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="윈도우 로컬 개발 환경 및 DB 관리 도구 구성도">
     <rect x="2" y="4" width="1036" height="144" rx="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
-    <text x="18" y="27" font-size="11.5" font-weight="700" fill="#F8FAFC">BodumCare Local Manager (Windows GUI) — 초기 도메인·3개 DB/프로시저 세팅 및 멀티 앱 통합 제어</text>
+    <text x="18" y="27" font-size="11.5" font-weight="700" fill="#F8FAFC">BodumCare Local Manager (Windows GUI) — 초기 도메인·3개 DB/프로시저 세팅 및 멀티 앱 일괄 실행</text>
     <rect x="654" y="11" width="118" height="22" rx="4" fill="#1E293B" stroke="#334155" />
     <text x="713" y="26" text-anchor="middle" font-size="9.5" font-weight="700" fill="#93C5FD">⚙ hosts · DB 초기화</text>
     <rect x="780" y="11" width="116" height="22" rx="4" fill="#1D4ED8" />
@@ -239,16 +239,16 @@ const BODUMCARE_GUI_SVG = `
     <text x="30" y="95" font-size="9.6" fill="#CBD5E1">· 3개 MariaDB 스키마·로컬 권한·프로시저 자동 시딩</text>
 
     <rect x="350" y="42" width="424" height="68" rx="6" fill="#1E293B" />
-    <text x="364" y="60" font-size="10.2" font-weight="700" fill="#4ADE80">2. 멀티 컨테이너 · NestJS · 프론트 상태 이중 감시 (PID + TCP 포트)</text>
+    <text x="364" y="60" font-size="10.2" font-weight="700" fill="#4ADE80">2. 컨테이너 · API · 프론트 7개 서버 실행 상태 한눈에 확인</text>
     <text x="364" y="79" font-size="9.6" font-family="monospace" fill="#E2E8F0">● mariadb(3종) :53306  ● 구형 PHP :443    ● 법정PDF 서버 :3000</text>
     <text x="364" y="96" font-size="9.6" font-family="monospace" fill="#E2E8F0">● 요양 API :50001      ● 회계 API :50002  ● 센터웹 :8888 · 세무웹 :5173</text>
 
     <rect x="786" y="42" width="236" height="68" rx="6" fill="#1E293B" />
     <text x="798" y="60" font-size="10.2" font-weight="700" fill="#FDE047">3. 빌드 · 실시간 로그 · 브라우저</text>
-    <text x="798" y="78" font-size="9.6" fill="#CBD5E1">· prebuild 1회 후 의존성 생략 병렬 기동</text>
+    <text x="798" y="78" font-size="9.6" fill="#CBD5E1">· 선행 빌드 후 전체 서버 일괄 기동</text>
     <text x="798" y="95" font-size="9.6" fill="#CBD5E1">· 앱별 로그 탭 분리 &amp; 로컬 도메인 열기</text>
 
-    <text x="18" y="131" font-size="9.8" fill="#94A3B8">효과: 프로시저 권한·3개 DB 볼륨 수동 초기화 및 터미널 7개 명령어 제거 → 신규 인원 로컬 환경 구축 이틀 → 당일 착수</text>
+    <text x="18" y="131" font-size="9.8" fill="#94A3B8">효과: 프로시저 권한·3개 DB 수동 세팅과 터미널 7개 실행 번거로움 해소 → 신규 동료 로컬 세팅 이틀 → 첫날 바로 개발 시작</text>
   </svg>
 </div>
 `;
@@ -543,24 +543,24 @@ const CASE_STUDIES = {
       {
         id: "genealogy",
         badge: "03",
-        label: "인물 가계도·촌수 · 인간관계 기록",
+        label: "인물 가계도·촌수 · 인간관계 이력",
         items: [
           {
-            tabLabel: "인간관계 · 시기별 변화",
+            tabLabel: "인간관계 · 시기별 변화 이력",
             img: "/shots/papyrus-human-relations.webp",
-            alt: "현대 인물 상세 및 인간관계 등록(일반/스승-제자, 친밀도 -2~+2, 신뢰·권력 분리, 태그·근거 사건) 화면",
-            caption: "<strong>현대 인물 상세 &amp; 인간관계 기록 화면 (클릭 시 확대)</strong> — 친밀·신뢰·권력·격식(<code>-2~+2</code>) 구분과 시기별 변화, 계기 사건 연결을 지원합니다.",
-            meta: "Spring Data JPA · React · 중첩 인물 등록 모달",
-            title: "인간관계 수치와 시기별 변화 기록",
-            intro: "가족 밖 인물 관계를 ‘동료·라이벌’ 한 단어로만 적지 않고, 서로 얼마나 가까운지·신뢰하는지·누가 우위에 있는지와 시간에 따라 달라진 관계까지 기록하는 화면입니다.",
+            alt: "현대 인물 상세 및 인간관계 변화 이력·근거 사건 연결 화면",
+            caption: "<strong>인물 관계 및 시기별 변화 이력 화면 (클릭 시 확대)</strong> — 사건을 계기로 달라진 관계 변화 이력을 기간별로 남기고 사건 화면과 연결합니다.",
+            meta: "Spring Data JPA · 기간별 관계 변화 이력 테이블 · 즉시 추가 UI",
+            title: "시기별 인간관계 변화 이력 설계",
+            intro: "현실의 인물 관계는 평생 한 단어로 고정되지 않고 사건을 계기로 협력자에서 정적으로 바뀌기도 해서, 현재 값 하나만 덮어쓰지 않고 기간별 변화 이력으로 남기게 설계한 화면입니다.",
             points: [
               {
-                title: "친밀·신뢰·권력·격식 수치 분리",
-                desc: "스승–제자 계보와 일반 관계를 구분하고 네 가지 수치를 각각 <code>-2 ~ +2</code>로 조정해 <em>“겉으론 가깝지만 속으론 경계하는 관계”</em>나 한쪽만 견제하는 관계도 표현할 수 있게 했습니다.",
+                title: "변화 시점과 계기 사건 외래키 연결",
+                desc: "언제, 어떤 사건을 계기로 두 사람의 관계가 바뀌었는지 이력 테이블과 사건 ID로 함께 남겨, 특정 연도의 관계도를 열거나 사건 상세에서 인물 관계를 볼 때 그 시점의 관계가 일관되게 나오도록 구성했습니다.",
               },
               {
-                title: "시기별 관계 변화와 중첩 인물 등록",
-                desc: "관계가 달라진 시점과 계기가 된 사건을 기간별로 남길 수 있고, 아직 DB에 없는 상대 인물은 작성하던 창을 닫지 않고 그 위 작은 창에서 바로 만들어 연결할 수 있습니다.",
+                title: "친분·신뢰 구분과 입력 흐름을 끊지 않는 인물 추가",
+                desc: "겉으로 드러난 친분과 실제 신뢰·주도권을 나누어 기록할 수 있게 했고, 관계를 적다가 아직 DB에 없는 인물이 나오면 작성하던 창을 닫지 않고 그 자리에서 바로 새 인물을 등록해 연결할 수 있게 동선을 줄였습니다.",
               },
             ],
           },
@@ -670,17 +670,17 @@ const CASE_STUDIES = {
             tabLabel: "외부 AI 보안 · 개발 규칙",
             img: "/shots/papyrus-dev-worklog.webp",
             alt: "외부 AI 연동 보안 및 설계 검토 이력 화면",
-            caption: "<strong>설계 검토 및 보안 점검 기록 (클릭 시 확대)</strong> — 외부 AI 전송 전 개인정보 가림 처리, 조회·편집 API 분리, 설계·테스트 순서를 관리합니다.",
-            meta: "권한 기본 차단 · 개인정보 가림 처리 · API 경로 분리 · Flyway · JUnit 5",
+            caption: "<strong>설계 검토 및 보안 점검 기록 (클릭 시 확대)</strong> — 공개 조회와 편집·AI API 분리, 전송 전 개인정보 가림 처리, 설계·테스트 순서를 관리합니다.",
+            meta: "조회·편집 API 경로 분리 · 개인정보 가림 전처리 · Flyway · JUnit 5",
             title: "외부 AI 연동 보안과 개발 규칙",
-            intro: "외부 AI API를 붙이고 서비스를 공개 운영할 때 생길 수 있는 개인정보 유출·요금 남용·데이터 변조를 막고, AI 코딩 시 기존 구조가 깨지지 않게 세운 기준입니다.",
+            intro: "외부 유료 AI API를 붙이고 서비스를 공개할 때 생길 수 있는 요금 남용·개인정보 유출을 막고, AI 코딩 시 기존 구조가 깨지지 않게 세운 기준입니다.",
             points: [
               {
-                title: "권한 기본 차단 · 개인정보 가림 · API 분리",
-                desc: "권한 설정이 빠진 API는 기본적으로 접근을 막고 토큰 유효 시간을 짧게(<code>15분</code>) 두었으며, 외부 AI로 원문을 보내기 전 연락처·비공개 정보를 먼저 가리는 필터와 일반 조회 화면에서 편집·AI 호출 경로를 분리해 요금 유출과 데이터 변조를 막았습니다.",
+                title: "공개 조회와 편집·AI API 분리 및 개인정보 가림",
+                desc: "비로그인 조회 경로와 관리자 편집·AI 호출 경로를 분리해 외부 임의 호출로 API 요금이 빠져나가거나 데이터가 바뀌지 않게 막았고, 원문을 외부 AI로 보내기 전 연락처·이메일 같은 개인정보 패턴을 서버에서 먼저 가리도록 처리했습니다.",
               },
               {
-                title: "설계 문서 선행 · <code>Flyway</code> 보존 · 단위 테스트",
+                title: "설계 메모 선행 · <code>Flyway</code> 보존 · 단위 테스트",
                 desc: "코드부터 바로 생성하지 않고 기존 테이블 재사용 여부와 영향 범위를 문서로 먼저 정리한 뒤, 이미 적용된 DB 마이그레이션(<code>Flyway</code>) 파일 수정 금지와 작은 단위 타입 검사·<code>JUnit 5</code> 테스트 통과 후 반영하는 순서를 지켰습니다.",
               },
             ],
@@ -767,20 +767,20 @@ const CASE_STUDIES = {
             ],
           },
           {
-            tabLabel: "윈도우 원클릭 로컬 세팅 GUI",
+            tabLabel: "로컬 세팅 시간 줄인 실행 도구",
             svg: BODUMCARE_GUI_SVG,
-            caption: "<strong>직접 만든 윈도우용 로컬·DB 관리 프로그램</strong> — hosts 도메인, 3개 DB·프로시저 자동 시딩, 멀티 서버 기동과 포트 감시를 버튼으로 처리합니다.",
-            meta: "Docker Compose 3-DB 자동 시딩 · Windows hosts · PID + TCP 포트 이중 감지",
-            title: "윈도우 로컬 환경 · DB 관리 GUI",
-            intro: "신규 인원이나 다른 작업자가 로컬 PC에 개발 환경을 꾸릴 때 잔여 프로시저와 여러 DB·서버 세팅이 너무 복잡해 이틀씩 걸리던 병목을 푼 도구입니다.",
+            caption: "<strong>동료 초기 세팅을 돕기 위해 만든 윈도우용 실행 도구</strong> — hosts 도메인, 3개 DB·프로시저 자동 반영, 전체 서버 실행과 로그 확인을 한 창에 묶었습니다.",
+            meta: "Docker Compose 3개 DB·프로시저 자동 세팅 · Windows hosts · 멀티 서버 일괄 실행",
+            title: "윈도우 로컬 환경 · DB 실행 도구",
+            intro: "새로 합류한 동료가 로컬 PC에 개발 환경을 꾸릴 때 잔여 프로시저 권한과 DB 3개, 서버 7개 실행이 너무 복잡해 이틀씩 고생하던 문제를 줄이기 위해 만든 도구입니다.",
             points: [
               {
-                title: "3개 물리 DB와 프로시저 자동 시딩",
-                desc: "아직 남아 있던 프로시저들에 실서버 전용 계정명이 박혀 있어 로컬 DB에 그냥 넣으면 권한 오류가 났습니다. Docker 기동 시 3개 물리 DB 스키마와 로컬 계정 권한, 프로시저 본문을 순서대로 자동 주입하도록 시딩 스크립트를 표준화했습니다.",
+                title: "3개 물리 DB와 프로시저 자동 반영",
+                desc: "남아 있던 프로시저들에 실서버 전용 계정명이 들어 있어 로컬 DB에 그대로 넣으면 권한 오류가 났습니다. Docker를 띄울 때 물리 DB 3개 스키마와 로컬 계정 권한, 프로시저 본문이 순서대로 자동 반영되도록 초기화 스크립트를 정리했습니다.",
               },
               {
-                title: "도메인 등록 · 서버 기동 · 포트 감시 GUI",
-                desc: "Windows <code>hosts</code> 도메인 10여 개 등록과 터미널 7개 명령어를 일일이 치지 않도록 원클릭 관리 GUI를 만들어 신규 인원도 첫날 바로 개발에 들어갈 수 있게 줄였습니다.",
+                title: "도메인 설정 · 전체 서버 실행 · 로그 확인 통합",
+                desc: "Windows <code>hosts</code> 도메인 10여 개 등록과 터미널 7개 명령어를 매번 따로 치지 않도록 버튼 하나로 묶어, 신규 동료도 첫날 바로 개발을 시작할 수 있게 도왔습니다.",
               },
             ],
           },
@@ -884,8 +884,8 @@ const CASE_STUDIES = {
             intro: "합류 초기에는 매주 목요일 90분간 점검을 걸고 변경 파일을 눈으로 비교해 FTP로 올린 뒤 실서버를 멈추고 빌드하느라 배포에 하루가 걸렸습니다.",
             points: [
               {
-                title: "동적 빌드 파드 · 선행 DB 마이그레이션 · 시크릿 격리",
-                desc: "임시 K8s 파드에서 <code>Nx affected</code>와 청구 테스트를 통과한 앱만 빌드하고 <code>Verdaccio</code> 토큰은 BuildKit <code>--secret</code>으로만 주입했습니다. DB 스키마 변경은 단독 Job으로 먼저 실행하고 실패 시 자동 롤백되게 묶었습니다.",
+                title: "동적 빌드 파드 · 선행 DB 마이그레이션 · 토큰 보호",
+                desc: "빌드할 때만 띄우는 임시 K8s 파드에서 변경된 앱과 청구 금액 비교 테스트를 통과한 코드만 이미지를 만들고, 사내 <code>Verdaccio</code> 토큰은 완성된 이미지 안에 남지 않게 빌드 시점에만 일회성 비밀값(<code>--secret</code>)으로 주입했습니다. DB 스키마 변경은 단독 Job으로 먼저 실행하고 실패 시 자동 롤백되게 묶었습니다.",
               },
               {
                 title: "롤아웃 <code>502</code> 방지와 <code>CronJob</code> 배치 분리",
@@ -908,7 +908,7 @@ const CASE_STUDIES = {
               },
               {
                 title: "런타임 오류 사전 차단과 공용 린트 정착",
-                desc: "잘못된 필드 참조로 운영 중 화면이 멈추던 런타임 오류를 빌드 단계에서 미리 잡게 바꿨고, <code>info·data</code> 같은 모호한 변수명이나 배열·객체 원본을 직접 변이시키는 코드를 공용 린트 규칙으로 막아 재발을 차단했습니다.",
+                desc: "잘못된 값 참조로 운영 중 화면이 멈추던 오류를 빌드 단계에서 미리 잡게 바꿨고, <code>info·data</code> 같은 모호한 변수명이나 배열·객체 원본을 직접 수정하는 코드를 공용 린트 규칙으로 막아 재발을 줄였습니다.",
               },
             ],
           },
@@ -942,7 +942,7 @@ const CASE_STUDIES = {
             points: [
               {
                 title: "핵심 법정 서식 20종 벡터 PDF 전환",
-                desc: "무리하게 전체를 한 번에 바꾸지 않고 출력 빈도가 높고 양식 오차에 민감한 법정 별지·급여명세서·인건비 비율 증명서 20종부터 <code>@react-pdf/renderer</code> 벡터 PDF와 청크 분할 출력으로 옮겨 좀비 프로세스와 표 밀림을 없앴습니다.",
+                desc: "전체 문서를 한꺼번에 바꾸지 않고 출력 빈도가 높고 양식 규격에 민감한 법정 별지·급여명세서·인건비 비율 증명서 20종부터 <code>@react-pdf/renderer</code>로 표와 직인을 직접 그리는 방식으로 옮기고, 여러 명 치를 한 번에 뽑을 때도 메모리가 넘치지 않게 나누어 생성하도록 개선했습니다.",
               },
               {
                 title: "주민번호 암호화와 비로그인 명세서 보호",
@@ -1070,8 +1070,8 @@ const CASE_STUDIES = {
             intro: "요양기관이 회계·인사 데이터를 보건복지부 사회서비스정보시스템(W4C)에 따로 수기 업로드하지 않고 클릭만으로 바로 전송할 수 있게 만든 27개 정부 표준연계 모듈입니다.",
             points: [
               {
-                title: "원시 <code>Fault XML</code> 복원과 누락 항목 확인",
-                desc: "연계 테스트 중 정부 서버가 오류를 반환할 때 <code>nestjs-soap</code>이 원문 XML을 삼켜 버려 왜 거부됐는지 알 수 없었습니다. 원시 <code>Fault XML</code> 복원 파서를 직접 짜서 거부 사유를 확인하고, 공식 가이드 문서에 빠져 있던 필수 항목은 사회보장정보원 담당자와 요청 패킷을 대조해 확정했습니다.",
+                title: "가려지던 원본 에러 XML 확인과 누락 항목 조율",
+                desc: "연계 테스트 중 정부 서버가 오류를 돌려줄 때 <code>nestjs-soap</code> 라이브러리가 원본 XML을 버려 거부 사유를 알 수 없었습니다. 원본 <code>Fault XML</code>을 꺼내 확인하는 코드를 작성해 원인을 찾고, 공식 가이드에 빠져 있던 필수 항목은 사회보장정보원 담당자와 실제 패킷을 대조해 확정했습니다.",
               },
               {
                 title: "<code>ARIA-256</code> 공백 패딩 구현과 사전 검증",
