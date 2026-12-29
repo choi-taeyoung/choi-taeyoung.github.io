@@ -6,64 +6,11 @@
  * 세부 코드·테이블 전문은 상단 제출용 PDF(7p·8p·1p)로 바로 열람할 수 있게 연결한다.
  */
 
-const PAPYRUS_DESIGN_SPEC_SVG = `
-<div class="cs-svg-box">
-  <div class="cs-svg-head">
-    <strong>파피루스 사전 시스템 설계서 요약 (아키텍처 · 물리 ERD · REST API 분리)</strong>
-    <span>요구사항 ID · 물리 테이블 정의 · 공개/관리자 API 명세 · Flyway V1~V5 기준 확정 후 개발</span>
-  </div>
-  <svg viewBox="0 0 1040 198" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="파피루스 시스템 설계서 아키텍처 및 물리 ERD">
-    <defs>
-      <marker id="csDesArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#334687" />
-      </marker>
-    </defs>
-    <rect x="4" y="6" width="322" height="186" rx="7" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
-    <rect x="4" y="6" width="322" height="26" rx="7" fill="#1E293B" />
-    <text x="16" y="23" font-size="11" font-weight="700" fill="#FFFFFF">1. 서버 역할 분리 아키텍처</text>
-    <text x="16" y="49" font-size="10.1" font-weight="700" fill="#0F172A">React 19 · Three.js · Leaflet 웹 클라이언트</text>
-    <text x="16" y="70" font-size="9.7" fill="#334155">· 공개 열람(/public/*) vs 관리자 편집(/admin/*)</text>
-    <text x="16" y="94" font-size="10.1" font-weight="700" fill="#334687">Java 21 · Spring Boot 3 · JPA 메인 서버</text>
-    <text x="16" y="114" font-size="9.7" fill="#334155">· 도메인 검증 · 단건 + IN 묶음 조회 · 촌수 계산</text>
-    <text x="16" y="138" font-size="10.1" font-weight="700" fill="#0F172A">Python(FastAPI) AI 보조 서버 + MySQL 8</text>
-    <text x="16" y="158" font-size="9.7" fill="#334155">· 개인정보 마스킹 · 빈칸 스키마 · 429 모델 전환</text>
-    <text x="16" y="178" font-size="9.4" font-weight="700" fill="#475569">· Flyway(V1~V5) 스키마 버전 · JUnit 5 테스트</text>
-
-    <line x1="328" y1="99" x2="356" y2="99" stroke="#334687" stroke-width="2" marker-end="url(#csDesArr)" />
-
-    <rect x="360" y="6" width="344" height="186" rx="7" fill="#EEF2FF" stroke="#334687" stroke-width="1.5" />
-    <rect x="360" y="6" width="344" height="26" rx="7" fill="#334687" />
-    <text x="372" y="23" font-size="11" font-weight="700" fill="#FFFFFF">2. 핵심 물리 ERD · 테이블 정의서 (PK / FK)</text>
-    <text x="372" y="49" font-size="9.8" font-family="monospace" font-weight="700" fill="#0F172A">polity (PK id, start_year, end_year INT)</text>
-    <text x="372" y="67" font-size="9.5" fill="#334155">└ polity_place_span (FK polity_id, place_id) 직접통치 중복 차단</text>
-    <text x="372" y="90" font-size="9.8" font-family="monospace" font-weight="700" fill="#0F172A">historical_event (PK id, FK parent_event_id)</text>
-    <text x="372" y="108" font-size="9.5" fill="#334155">└ event_polity_role · event_causal_link (실존 사건 FK 제한)</text>
-    <text x="372" y="131" font-size="9.8" font-family="monospace" font-weight="700" fill="#0F172A">person · polity_reign · person_family_edge</text>
-    <text x="372" y="149" font-size="9.5" fill="#334155">└ kin_type(BLOOD / ADOPTED / SPOUSE) · 재임 기간 인덱스</text>
-    <text x="372" y="175" font-size="9.4" font-weight="700" fill="#334687">→ 기원전(BC 음수) 부호 연도 복합 인덱스(start_year, end_year)</text>
-
-    <line x1="706" y1="99" x2="734" y2="99" stroke="#334687" stroke-width="2" marker-end="url(#csDesArr)" />
-
-    <rect x="738" y="6" width="298" height="186" rx="7" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
-    <rect x="738" y="6" width="298" height="26" rx="7" fill="#1E293B" />
-    <text x="750" y="23" font-size="11" font-weight="700" fill="#FFFFFF">3. 주요 REST API 명세 (경로 분리)</text>
-    <text x="750" y="50" font-size="9.5" font-family="monospace" font-weight="700" fill="#1E40AF">GET  /api/v1/public/atlas/snapshot</text>
-    <text x="750" y="67" font-size="9.2" fill="#475569">선택 연도 영토·재임 수장·전쟁/동맹선 반환</text>
-    <text x="750" y="88" font-size="9.5" font-family="monospace" font-weight="700" fill="#1E40AF">GET  /api/v1/public/persons/{id}/genealogy</text>
-    <text x="750" y="105" font-size="9.2" fill="#475569">세대별 IN 묶음 조회(6회 이내) 및 복합 촌수</text>
-    <text x="750" y="126" font-size="9.5" font-family="monospace" font-weight="700" fill="#166534">POST /api/v1/admin/ai/events/fill-empty</text>
-    <text x="750" y="143" font-size="9.2" fill="#475569">빈 필드 전용 스키마 호출 (기존 작성 글 보존)</text>
-    <text x="750" y="164" font-size="9.5" font-family="monospace" font-weight="700" fill="#166534">POST /api/v1/admin/ai/events/draft</text>
-    <text x="750" y="180" font-size="9.2" fill="#475569">트랜잭션 밖 LLM 호출 후 동명이인 POSSIBLE 격리</text>
-  </svg>
-</div>
-`;
-
 const PAPYRUS_TX_SEQ_SVG = `
 <div class="cs-svg-box">
   <div class="cs-svg-head">
-    <strong>외부 AI 호출 DB 트랜잭션 분리 시퀀스 &amp; JUnit 5 테스트 검증</strong>
-    <span>10~25초 외부 LLM 대기 구간 HikariCP DB 커넥션 즉시 반납 및 429 예비 모델 자동 전환</span>
+    <strong>외부 AI 호출 DB 트랜잭션 분리 시퀀스 &amp; 기획 예외 규칙 자동 테스트</strong>
+    <span>10~25초 외부 LLM 대기 구간 DB 커넥션 즉시 반납 · 한도 초과 시 예비 모델 전환 · JUnit 5 시나리오 검증</span>
   </div>
   <svg viewBox="0 0 1040 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="외부 AI 호출 DB 트랜잭션 분리 시퀀스 다이어그램">
     <defs>
@@ -73,10 +20,10 @@ const PAPYRUS_TX_SEQ_SVG = `
     </defs>
     <rect x="6" y="10" width="234" height="170" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
     <text x="18" y="32" font-size="10.6" font-weight="700" fill="#1E3A8A">1단계 · 사전 후보 조회 (짧은 읽기)</text>
-    <text x="18" y="54" font-size="9.7" fill="#334155">· readOnly 트랜잭션으로 인접 연도·</text>
-    <text x="18" y="71" font-size="9.7" fill="#334155">  참여국 후보 사건/인물만 빠르게 조회</text>
-    <text x="18" y="96" font-size="9.7" font-weight="700" fill="#0F172A">· 조회 직후 HikariCP 커넥션 즉시 반납</text>
-    <text x="18" y="116" font-size="9.5" fill="#475569">· 원문 내 이메일·전화번호 마스킹 처리</text>
+    <text x="18" y="54" font-size="9.7" fill="#334155">· 읽기 전용 조회로 인접 연도·참여국이</text>
+    <text x="18" y="71" font-size="9.7" fill="#334155">  겹치는 등록 사건·인물 후보만 조회</text>
+    <text x="18" y="96" font-size="9.7" font-weight="700" fill="#0F172A">· 조회 직후 DB 커넥션 즉시 반납</text>
+    <text x="18" y="116" font-size="9.5" fill="#475569">· 원문 내 이메일·전화번호 가림 처리</text>
 
     <line x1="242" y1="95" x2="270" y2="95" stroke="#334687" stroke-width="2" marker-end="url(#csTxArr)" />
 
@@ -86,18 +33,18 @@ const PAPYRUS_TX_SEQ_SVG = `
     <text x="286" y="71" font-size="9.7" fill="#334155">  10~25초 외부 LLM 응답 대기</text>
     <text x="286" y="96" font-size="9.7" font-weight="700" fill="#0F172A">· 429 한도 초과: 60분 제외 후 예비 모델</text>
     <text x="286" y="115" font-size="9.7" font-weight="700" fill="#0F172A">· 일시 지연: 90초 제외 후 즉시 우회</text>
-    <text x="286" y="136" font-size="9.5" fill="#475569">· 전체 실패 시 수동 입력 폼으로 폴백</text>
+    <text x="286" y="136" font-size="9.5" fill="#475569">· 전체 실패 시 수동 입력 폼으로 전환</text>
 
     <line x1="532" y1="95" x2="560" y2="95" stroke="#334687" stroke-width="2" marker-end="url(#csTxArr)" />
 
     <rect x="564" y="10" width="470" height="170" rx="6" fill="#EEF2FF" stroke="#334687" stroke-width="1.4" />
-    <text x="578" y="32" font-size="10.6" font-weight="700" fill="#334687">3단계 · 서버 정합성 검증 &amp; JUnit 5 테스트 케이스</text>
-    <text x="578" y="55" font-size="9.6" fill="#1E293B">· TC-DOM-01: 동일 지역 직접 통치(DIRECT) 기간 중복 시 409 차단</text>
-    <text x="578" y="75" font-size="9.6" fill="#1E293B">· TC-GEN-01: 다중 배우자·입양 5세대 가계도 선 오차 0px 및 복합 촌수 검증</text>
-    <text x="578" y="95" font-size="9.6" fill="#1E293B">· TC-AI-01: 이미 작성된 제목·개요 필드의 응답 스키마 제외 및 보존 확인</text>
-    <text x="578" y="115" font-size="9.6" fill="#1E293B">· TC-AI-02: 3글자 한국 이름 1자 차이 병합 차단 및 동명이인 POSSIBLE 격리</text>
-    <text x="578" y="135" font-size="9.6" fill="#1E293B">· TC-OPS-01: 공개 조회(/public)와 편집·AI(/admin) 경로 분리 및 과금 차단</text>
-    <text x="578" y="160" font-size="9.4" font-weight="700" fill="#334687">→ 상단 ‘시스템 설계서 (4p PDF)’에서 전체 테이블·API·테스트 명세 확인 가능</text>
+    <text x="578" y="32" font-size="10.6" font-weight="700" fill="#334687">3단계 · 서버 정합성 검증 &amp; JUnit 5 자동 테스트</text>
+    <text x="578" y="55" font-size="9.6" fill="#1E293B">· 영토 직접 통치 기간 중복 등록 시 중복 오류(409)로 저장 차단</text>
+    <text x="578" y="75" font-size="9.6" fill="#1E293B">· 다중 배우자·사위 분리 가계도 및 혈연·입양 복합 촌수 계산 검증</text>
+    <text x="578" y="95" font-size="9.6" fill="#1E293B">· 이미 작성된 제목·개요 칸의 AI 요청 제외 및 기존 글 보존 확인</text>
+    <text x="578" y="115" font-size="9.6" fill="#1E293B">· 3글자 한국 이름 1자 차이 병합 차단 및 동명이인 확인 보류 분리</text>
+    <text x="578" y="135" font-size="9.6" fill="#1E293B">· 일반 공개 조회와 관리자 편집·AI 호출 분리로 외부 요금 유출 차단</text>
+    <text x="578" y="160" font-size="9.4" font-weight="700" fill="#334687">→ 상단 ‘서비스 기획서 (4p PDF)’에서 화면별 예외 기획 전문 확인 가능</text>
   </svg>
 </div>
 `;
@@ -350,34 +297,35 @@ const BARAEM_ILGADA_SVG = `
 const CASE_STUDIES = {
   papyrus: {
     kicker: "개인 프로젝트 · Java 21 · Spring Boot · Python(FastAPI) · Three.js (2025.12 ~ 진행 중)",
-    title: "Papyrus — 시스템 설계서 및 핵심 구현 요약",
+    title: "Papyrus — 서비스 기획서 및 핵심 구현 요약",
     summary:
-      "구현 전 확정한 시스템 설계 명세(요구사항·ERD·테이블/API 정의서)와 연도별 지도·3D 흐름도, 가계도 연결선 정렬, 입력 보조 AI 검증을 정리했습니다.",
+      "코딩 전 작성한 서비스 기획서·화면 스토리보드(메뉴 구조 IA, 와이어프레임, 예외 규칙)와 연도별 지도·3D 흐름도, 가계도 연결선 정렬, 입력 보조 AI 검증을 정리했습니다.",
     links: [
-      { label: "시스템 설계서 (4p PDF)", href: "/docs/taeyoung-papyrus-design-doc.pdf" },
+      { label: "서비스 기획서 (4p PDF)", href: "/docs/taeyoung-papyrus-planning-doc.pdf" },
       { label: "파피루스 6p 포트폴리오 PDF", href: "/docs/taeyoung-papyrus-portfolio.pdf" },
     ],
     tabs: [
       {
         id: "country-globe",
         badge: "01",
-        label: "시스템 설계서 · 지도 · 3D 구현",
+        label: "서비스 기획서 · 지도 · 3D 구현",
         items: [
           {
-            tabLabel: "시스템 설계서 (ERD · API 명세)",
-            svg: PAPYRUS_DESIGN_SPEC_SVG,
-            caption: "<strong>구현 착수 전 작성한 시스템 설계 명세서 요약</strong> — 상단 <code>시스템 설계서 (4p PDF)</code>에서 요구사항 정의서·테이블/컬럼 정의서·API 및 테스트 명세 전문을 확인할 수 있습니다.",
-            meta: "요구사항 정의 · 물리 ERD/테이블 정의서 · REST API 명세 · Flyway V1~V5",
-            title: "사전 시스템 설계서 작성 후 단계별 개발",
-            intro: "개인 프로젝트라도 바로 코드부터 작성하지 않고 요구사항 ID(REQ-*), 서버 역할 분리 구조, 물리 ERD·컬럼 제약조건, 공개/관리자 API 명세와 테스트 계획부터 문서로 먼저 확정한 뒤 구현했습니다.",
+            tabLabel: "서비스 기획서 · 화면 스토리보드",
+            img: "/shots/papyrus-planning-storyboard.webp",
+            alt: "파피루스 화면 설계서 스토리보드 실물 (와이어프레임 및 번호별 기능 정의)",
+            caption: "<strong>실제 작성한 화면 설계서 스토리보드 (클릭 시 확대)</strong> — 상단 <code>서비스 기획서 (4p PDF)</code>에서 전체 메뉴 구조도(IA)와 화면별 스토리보드 4페이지 전문을 볼 수 있습니다.",
+            meta: "전체 메뉴 구조도(IA) · 화면 와이어프레임 · 번호별(①~④) 기능·예외 디스크립션",
+            title: "서비스 기획서와 화면 스토리보드 작성 후 개발",
+            intro: "개인 프로젝트라도 바로 코드부터 짜지 않고 현업 절차대로 서비스 기획서(메뉴 구조도 IA)와 주요 화면별 스토리보드(와이어프레임 + 번호별 동작·예외 정의)부터 문서로 먼저 만든 뒤 개발했습니다.",
             points: [
               {
-                title: "<code>Spring Boot</code> 메인 서버와 <code>Python(FastAPI)</code> AI 서버 역할 분리",
-                desc: "관계형 데이터 무결성·트랜잭션·권한 검증은 <code>Java 21 · Spring Boot 3 · JPA</code>가 전담하고, 원문 정제·빈칸 스키마 조립·모델 전환은 <code>Python(FastAPI)</code> 보조 서버로 나누어 설계했습니다.",
+                title: "전체 메뉴 구조(IA)와 끊김 없는 탐색 동선 기획",
+                desc: "세계 정세 지도·사건·국가(내각·정당·조약)·인물(가계도)·관리자 AI 검수의 5개 메뉴와, 지도 전쟁선 클릭부터 사건 상세·인물 가계도까지 이어지는 양방향 동선을 먼저 정의했습니다.",
               },
               {
-                title: "물리 테이블 정의서 · API 경계 · <code>Flyway</code> 형상관리",
-                desc: "기원전 음수 연도 인덱스, 직접 통치 기간 중복 차단 제약, 비로그인 조회(<code>/public/*</code>)와 관리자 편집·AI(<code>/admin/*</code>) 경로 분리 규격을 먼저 정의하고 <code>Flyway</code> 버전별로 반영했습니다.",
+                title: "와이어프레임 및 예외 규칙 사전 확정",
+                desc: "영토 직접 통치 기간 중복 차단, 같은 도시 반복 전투의 3D 높이 분리, 다중 배우자·사위 분리 가계도 규칙, AI 기존 작성 칸 잠금 및 동명이인 확인 배너 정책을 먼저 확정한 뒤 <code>Spring Boot</code>와 <code>Python(FastAPI)</code>로 구현했습니다.",
               },
             ],
           },

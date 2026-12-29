@@ -422,7 +422,7 @@
                 <span class="project-tagline">Java · Spring Boot · Python 기반 역사·시사 관계형 아카이브</span>
               </div>
               <p class="section-meta">개인 프로젝트 · 1인 DB 모델링 · 풀스택 개발 (2025.12 ~ 진행 중)</p>
-              <p class="section-text">실무 주력이던 <code>TypeScript(NestJS)</code>·<code>PHP</code>에 더해 <strong><code>Java 21 · Spring Boot · JPA</code> 백엔드와 <code>Python(FastAPI)</code> 기반 LLM·데이터 처리</strong>를 깊이 다루고자 구축 중인 아카이브입니다. 바로 코드부터 작성하지 않고 <strong>요구사항 정의서, 서버 분리 아키텍처, 물리 ERD·테이블 정의서, REST API 명세서와 테스트 케이스부터 먼저 문서로 확정한 뒤</strong> 개발했습니다.</p>
+              <p class="section-text">실무 주력이던 <code>TypeScript(NestJS)</code>·<code>PHP</code>에 더해 <strong><code>Java 21 · Spring Boot · JPA</code> 백엔드와 <code>Python(FastAPI)</code> 기반 LLM·데이터 처리</strong>를 깊이 다루고자 구축 중인 아카이브입니다. 개인 프로젝트라도 바로 코드부터 짜지 않고 현업 절차대로 <strong>서비스 기획서(전체 메뉴 구조도 IA)와 화면별 설계서(와이어프레임 · 번호별 기능 정의 · 예외 규칙)부터 문서로 먼저 만든 뒤</strong> 개발했습니다.</p>
               <p class="section-text">위키나 뉴스의 문서 단위 줄글 대신 국가·사건·인물·조직(정당·기업·군부대)을 기간과 역할이 있는 외래키(ID)로 묶었습니다. 사건 하나를 열면 참여국 역할과 당시 각국 정상을 나란히 비교하고 앞선 조약부터 전력 비교·이후 사건까지 이어 볼 수 있으며, 국가의 내각·정당 계보·영토 변천과 인물의 가계도·촌수·시기별 관계 변화 이력까지 한 스키마 위에서 동작합니다.</p>
               <p class="section-text">데이터를 등록할 때마다 기존 국가·인물·사건 수십 건을 일일이 찾아 연결하는 수고를 줄이려고 기사 원문 기반 입력 보조 AI를 붙이되, 프롬프트에만 맡기지 않고 <strong>서버 코드가 동명이인·존속 연도를 대조하고 사람이 이미 작성한 칸은 응답 양식에서 빼서 덮어쓰기를 막은 뒤</strong>에만 저장되게 구현했습니다.</p>
 
@@ -477,9 +477,9 @@
 
               <div class="project-deepdive">
                 <div class="project-deepdive-head">
-                  <span class="project-deepdive-label">시스템 설계서 및 핵심 구현 과제 요약 (4개 주제)</span>
+                  <span class="project-deepdive-label">서비스 기획서 및 핵심 구현 과제 요약 (4개 주제)</span>
                   <div class="project-deepdive-actions">
-                    <a class="project-pdf-link" href="/docs/taeyoung-papyrus-design-doc.pdf" target="_blank" rel="noopener">시스템 설계서 (4p) ↗</a>
+                    <a class="project-pdf-link" href="/docs/taeyoung-papyrus-planning-doc.pdf" target="_blank" rel="noopener">서비스 기획서 (4p) ↗</a>
                     <a class="project-pdf-link" href="/docs/taeyoung-papyrus-portfolio.pdf" target="_blank" rel="noopener">포트폴리오 PDF (6p) ↗</a>
                     <button type="button" class="project-deepdive-cta" data-open-case="papyrus">
                       설계 요약 보기 →
@@ -487,7 +487,7 @@
                   </div>
                 </div>
                 <div class="project-topic-grid">
-                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="country-globe"><span class="project-topic-num">01</span>시스템 설계서 · 지도 · 3D 구현</button>
+                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="country-globe"><span class="project-topic-num">01</span>서비스 기획서 · 지도 · 3D 구현</button>
                   <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="genealogy"><span class="project-topic-num">02</span>가계도 연결선 정렬 · 촌수 계산</button>
                   <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="ai-verify"><span class="project-topic-num">03</span>입력 보조 AI — 기존 글 보호 · 동명이인 검증</button>
                   <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="ai-system"><span class="project-topic-num">04</span>AI 대기 중 DB 연결 분리 · 보안</button>
