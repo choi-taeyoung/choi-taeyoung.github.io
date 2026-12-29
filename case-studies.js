@@ -304,7 +304,7 @@ const CASE_STUDIES = {
     summary:
       "대형 사건 트리의 N+1 묶음 조회·다중 테이블 병렬 상한 조회, 국경 다각형 중복 없는 연도별 지도·Three.js 3D·가계도 좌표 직접 계산, SQL 후보 압축·동적 스키마·형태소 서버 없는 한국어 BM25 검색·쿨다운 라우터와 DB 커넥션 풀 분리를 정리했습니다.",
     links: [
-      { label: "파피루스 10p 포트폴리오 PDF", href: "/docs/taeyoung-papyrus-portfolio.pdf" },
+      { label: "파피루스 9p 포트폴리오 PDF", href: "/docs/taeyoung-papyrus-portfolio.pdf" },
       { label: "서비스 기획서 (4p PDF)", href: "/docs/taeyoung-papyrus-planning-doc.pdf" },
     ],
     tabs: [
