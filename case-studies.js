@@ -99,7 +99,7 @@ const BODUMCARE_ARCH_SVG = `
     <text x="602" y="145" font-size="9.1" fill="#64748B">선행 마이그레이션 Job + 루틴 시딩/Diff</text>
 
     <rect x="18" y="168" width="780" height="30" rx="5" fill="#F1F5F9" stroke="#CBD5E1" />
-    <text x="30" y="187" font-size="9.7" font-weight="700" fill="#0F172A">원클릭 로컬·DB 관리 GUI(hosts·3개 물리 DB·프로시저 자동 시딩) &amp; 보안 — AES-256-GCM 주민번호 암호화 · 서버 암호화 쿠키 · ULID 알림톡</text>
+    <text x="30" y="187" font-size="9.7" font-weight="700" fill="#0F172A">로컬 Docker 3개 물리 DB·프로시저 자동 시딩 표준화 &amp; 보안 — AES-256-GCM 주민번호 암호화 · 서버 암호화 쿠키 · ULID 알림톡</text>
 
     <line x1="814" y1="108" x2="840" y2="108" stroke="#334687" stroke-width="2" marker-end="url(#csArchArr)" />
 
@@ -199,7 +199,7 @@ const BODUMCARE_SDK_NX_SVG = `
     <text x="344" y="95" font-size="10.0" fill="#1E293B">· 의존성 순서 자동 빌드로 서버 API 스펙이 바뀌면</text>
     <text x="344" y="114" font-size="10.0" font-weight="700" fill="#334687">  SDK 재생성 → 의존 프론트·앱 컴파일 에러가 배포 전 즉시 검출</text>
     <text x="344" y="136" font-size="10.0" fill="#1E293B">· 변경 영향이 있는 앱만 골라 빌드·테스트해 배포 시간 단축</text>
-    <text x="344" y="159" font-size="9.6" font-weight="700" fill="#334155">+ 윈도우 원클릭 로컬·DB GUI로 3개 DB·프로시저·7개 앱 즉시 기동</text>
+    <text x="344" y="159" font-size="9.6" font-weight="700" fill="#334155">+ Docker 초기화로 3개 물리 DB·프로시저 로컬 환경 표준화</text>
 
     <line x1="690" y1="96" x2="722" y2="96" stroke="#334687" stroke-width="2" marker-end="url(#csSdkArr)" />
 
@@ -217,38 +217,32 @@ const BODUMCARE_SDK_NX_SVG = `
 </div>
 `;
 
-const BODUMCARE_GUI_SVG = `
+const BODUMCARE_LOCAL_DB_SVG = `
 <div class="cs-svg-box">
   <div class="cs-svg-head">
-    <strong>윈도우용 로컬 개발 환경 · DB 실행 도구</strong>
-    <span>Windows hosts 도메인 · Docker 3개 물리 MariaDB·프로시저 자동 세팅 · 서버 일괄 실행 및 로그 확인 · SDK 재생성</span>
+    <strong>3개 물리 DB · 580개 프로시저 로컬 Docker 개발 환경 표준화</strong>
+    <span>Prisma로 생성되지 않는 프로시저·계정 권한 충돌과 3개 물리 MariaDB 초기화를 컨테이너 기동 단계에서 일괄 자동화</span>
   </div>
-  <svg viewBox="0 0 1040 152" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="윈도우 로컬 개발 환경 및 DB 관리 도구 구성도">
-    <rect x="2" y="4" width="1036" height="144" rx="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
-    <text x="18" y="27" font-size="11.5" font-weight="700" fill="#F8FAFC">BodumCare Local Manager (Windows GUI) — 초기 도메인·3개 DB/프로시저 세팅 및 멀티 앱 일괄 실행</text>
-    <rect x="654" y="11" width="118" height="22" rx="4" fill="#1E293B" stroke="#334155" />
-    <text x="713" y="26" text-anchor="middle" font-size="9.5" font-weight="700" fill="#93C5FD">⚙ hosts · DB 초기화</text>
-    <rect x="780" y="11" width="116" height="22" rx="4" fill="#1D4ED8" />
-    <text x="838" y="26" text-anchor="middle" font-size="9.6" font-weight="700" fill="#FFFFFF">▶ 전체 서비스 기동</text>
-    <rect x="904" y="11" width="118" height="22" rx="4" fill="#0F766E" />
-    <text x="963" y="26" text-anchor="middle" font-size="9.6" font-weight="700" fill="#FFFFFF">↻ api-sdk 재생성</text>
+  <svg viewBox="0 0 1040 152" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3개 물리 DB 및 프로시저 로컬 Docker 환경 표준화 구조도">
+    <rect x="2" y="4" width="1036" height="144" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="18" y="27" font-size="11.3" font-weight="700" fill="#0F172A">기존 이틀 걸리던 수동 로컬 DB 구축 병목 → Docker 컨테이너 자동 초기화(db-init) 3단계로 표준화</text>
 
-    <rect x="18" y="42" width="320" height="68" rx="6" fill="#1E293B" />
-    <text x="30" y="60" font-size="10.2" font-weight="700" fill="#38BDF8">1. Windows 초기 환경 · 물리 DB/루틴 세팅</text>
-    <text x="30" y="78" font-size="9.6" fill="#CBD5E1">· 관리자 hosts 도메인 10여 개(local-api·www·biz) 점검/등록</text>
-    <text x="30" y="95" font-size="9.6" fill="#CBD5E1">· 3개 MariaDB 스키마·로컬 권한·프로시저 자동 시딩</text>
+    <rect x="18" y="42" width="322" height="72" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="30" y="60" font-size="10.2" font-weight="700" fill="#1E3A8A">1. 물리 MariaDB 3종 분리 생성 및 권한 구성</text>
+    <text x="30" y="78" font-size="9.6" fill="#334155">· 운영(bodum) · 감사로그(bodum_log) · 재활(bodum_rehab)</text>
+    <text x="30" y="95" font-size="9.6" fill="#334155">· 로컬 계정 다중 DB 접근 권한 및 문자셋 일괄 설정</text>
 
-    <rect x="350" y="42" width="424" height="68" rx="6" fill="#1E293B" />
-    <text x="364" y="60" font-size="10.2" font-weight="700" fill="#4ADE80">2. 컨테이너 · API · 프론트 7개 서버 실행 상태 한눈에 확인</text>
-    <text x="364" y="79" font-size="9.6" font-family="monospace" fill="#E2E8F0">● mariadb(3종) :53306  ● 구형 PHP :443    ● 법정PDF 서버 :3000</text>
-    <text x="364" y="96" font-size="9.6" font-family="monospace" fill="#E2E8F0">● 요양 API :50001      ● 회계 API :50002  ● 센터웹 :8888 · 세무웹 :5173</text>
+    <rect x="354" y="42" width="340" height="72" rx="6" fill="#EEF2FF" stroke="#A5B4FC" />
+    <text x="366" y="60" font-size="10.2" font-weight="700" fill="#334687">2. 실서버 DEFINER 권한 정리 및 프로시저 주입</text>
+    <text x="366" y="78" font-size="9.6" fill="#1E293B">· Prisma migrate로 생성 안 되는 580여 개 루틴 자동 반영</text>
+    <text x="366" y="95" font-size="9.6" fill="#1E293B">· 실서버 전용 계정(DEFINER) 구문 정규화로 권한 오류 제거</text>
 
-    <rect x="786" y="42" width="236" height="68" rx="6" fill="#1E293B" />
-    <text x="798" y="60" font-size="10.2" font-weight="700" fill="#FDE047">3. 빌드 · 실시간 로그 · 브라우저</text>
-    <text x="798" y="78" font-size="9.6" fill="#CBD5E1">· 선행 빌드 후 전체 서버 일괄 기동</text>
-    <text x="798" y="95" font-size="9.6" fill="#CBD5E1">· 앱별 로그 탭 분리 &amp; 로컬 도메인 열기</text>
+    <rect x="708" y="42" width="314" height="72" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="720" y="60" font-size="10.2" font-weight="700" fill="#0F172A">3. 멀티 스키마 배포 및 가짜 테스트 시딩</text>
+    <text x="720" y="78" font-size="9.6" fill="#334155">· Prisma 멀티 스키마 반영 및 api-sdk 타입 동기화</text>
+    <text x="720" y="95" font-size="9.6" fill="#334155">· 실제 개인정보 없는 로컬 검증용 더미 데이터 시딩</text>
 
-    <text x="18" y="131" font-size="9.8" fill="#94A3B8">효과: 프로시저 권한·3개 DB 수동 세팅과 터미널 7개 실행 번거로움 해소 → 신규 동료 로컬 세팅 이틀 → 첫날 바로 개발 시작</text>
+    <text x="18" y="133" font-size="9.8" font-weight="700" fill="#334155">효과: 대용량 수동 덤프 복원과 프로시저 권한 오류 해소 → 신규 합류 동료도 첫날 동일한 로컬 DB 환경에서 즉시 개발 착수</text>
   </svg>
 </div>
 `;
@@ -767,20 +761,20 @@ const CASE_STUDIES = {
             ],
           },
           {
-            tabLabel: "로컬 세팅 시간 줄인 실행 도구",
-            svg: BODUMCARE_GUI_SVG,
-            caption: "<strong>동료 초기 세팅을 돕기 위해 만든 윈도우용 실행 도구</strong> — hosts 도메인, 3개 DB·프로시저 자동 반영, 전체 서버 실행과 로그 확인을 한 창에 묶었습니다.",
-            meta: "Docker Compose 3개 DB·프로시저 자동 세팅 · Windows hosts · 멀티 서버 일괄 실행",
-            title: "윈도우 로컬 환경 · DB 실행 도구",
-            intro: "새로 합류한 동료가 로컬 PC에 개발 환경을 꾸릴 때 잔여 프로시저 권한과 DB 3개, 서버 7개 실행이 너무 복잡해 이틀씩 고생하던 문제를 줄이기 위해 만든 도구입니다.",
+            tabLabel: "3개 DB · 프로시저 로컬 Docker 표준화",
+            svg: BODUMCARE_LOCAL_DB_SVG,
+            caption: "<strong>3개 물리 DB · 580개 프로시저 로컬 Docker 초기화 구조</strong> — 프로시저 계정 권한 충돌과 다중 DB 수동 구축을 컨테이너 초기화 스크립트로 자동화했습니다.",
+            meta: "Docker Compose 3개 물리 DB 자동 구성 · 프로시저 DEFINER 정리 · 더미 데이터 시딩",
+            title: "3개 물리 DB · 프로시저 로컬 환경 표준화",
+            intro: "신규 동료가 로컬 개발 환경을 꾸릴 때 Prisma로 생성되지 않는 580여 개 DB 프로시저와 물리 DB 3개 수동 구성 때문에 이틀씩 걸리던 문제를 해결한 작업입니다.",
             points: [
               {
-                title: "3개 물리 DB와 프로시저 자동 반영",
-                desc: "남아 있던 프로시저들에 실서버 전용 계정명이 들어 있어 로컬 DB에 그대로 넣으면 권한 오류가 났습니다. Docker를 띄울 때 물리 DB 3개 스키마와 로컬 계정 권한, 프로시저 본문이 순서대로 자동 반영되도록 초기화 스크립트를 정리했습니다.",
+                title: "프로시저 계정 권한 충돌 해소와 자동 주입",
+                desc: "운영 DB에서 뽑은 프로시저에 실서버 전용 계정(<code>DEFINER</code>)이 박혀 있어 로컬 DB에 그대로 넣으면 실행 권한 오류가 났습니다. Docker 기동 시 물리 DB 3개 생성과 계정 구문 정리, 프로시저 주입이 순서대로 자동 실행되게 표준화했습니다.",
               },
               {
-                title: "도메인 설정 · 전체 서버 실행 · 로그 확인 통합",
-                desc: "Windows <code>hosts</code> 도메인 10여 개 등록과 터미널 7개 명령어를 매번 따로 치지 않도록 버튼 하나로 묶어, 신규 동료도 첫날 바로 개발을 시작할 수 있게 도왔습니다.",
+                title: "개인정보 없는 로컬 시딩과 당일 개발 착수",
+                desc: "실제 고객 개인정보가 섞인 운영 덤프를 로컬에 복사해 쓰지 않도록 검증용 가짜 데이터 시딩 스크립트를 분리해, 새로 합류한 동료도 첫날 바로 동일한 로컬 환경에서 개발을 시작할 수 있게 맞췄습니다.",
               },
             ],
           },
