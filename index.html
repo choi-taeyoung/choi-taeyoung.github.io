@@ -185,7 +185,7 @@
               <li class="timeline-item">
                 <span class="timeline-period">2025.12 — 현재</span>
                 <h4 class="timeline-role">파피루스 (Papyrus) <span class="section-meta">· 개인 프로젝트 · Java / Spring Boot · Python(FastAPI) · Three.js</span></h4>
-                <p class="timeline-desc">사건 1,034건·국가 510개·인물 743명 규모의 역사·시사 관계형 아카이브입니다(32개 도메인 모델 · 단위 테스트 1,150+건). 기원전·불완전 날짜 시계열 모델링, 연도별 지도·3D 전투 흐름도·다중 배우자 가계도(테스트 75건), 419개국 전수 검증 기반 입력 보조 AI(동명국 오연결 14→0건 · 토큰 90% 절감), 한국어 서브토큰 BM25 근거 검색(1순위 40.6%→78.1%), 1,571회 감사 로그 기반 JSON 절단·모델 강등 장애 해결(18.2%→1.5%)까지 직접 설계·구현했습니다.</p>
+                <p class="timeline-desc">사건 1,034건·국가 510개·인물 743명을 실제로 연결해 검증 중인 역사·시사 웹 아카이브입니다(32개 도메인 · 단위 테스트 1,150+건). 연도별 영토·전선 지도와 반복 전투 겹침을 높이로 푼 3D 흐름도, 재혼·사위·이복형제 연결선이 어긋나지 않는 가계도(테스트 75건), 419개국 점검으로 동명 과거 국가 오연결(14→0건)을 잡은 원문 입력 보조 AI, 한국어 조사 대응 키워드 검색(BM25) 직접 구현(1순위 40.6%→78.1%), 1,571회 호출 로그에서 찾아낸 하위 모델 강등 버그 해결(18.2%→1.5%)까지 직접 구현했습니다.</p>
               </li>
               <li class="timeline-item">
                 <span class="timeline-period">2026.05 — 2026.07</span>
@@ -422,8 +422,8 @@
                 <span class="project-tagline">Java · Spring Boot · Python 기반 역사·시사 관계형 아카이브 (사건 1,034 · 국가 510 · 인물 743건)</span>
               </div>
               <p class="section-meta">개인 프로젝트 · 1인 DB 모델링 · 풀스택 개발 (2025.12 ~ 진행 중 · 32개 도메인 모델 · 단위 테스트 1,150+건)</p>
-              <p class="section-text">실무 주력이던 <code>TypeScript(NestJS)</code>·<code>PHP</code>에 더해 <strong><code>Java 21 · Spring Boot · JPA</code> 백엔드와 <code>Python(FastAPI)</code> 기반 LLM·검색 처리</strong>를 깊이 다루고자 실제 데이터(사건 1,034건 · 국가 510개 · 인물 743명 · 사료/조약 단락 1,438건)를 적재해 운영·검증 중인 아카이브입니다. 위키 요약표를 단순 컬럼으로 옮기면 시간에 따라 바뀌는 영토·당명·직책이나 사료별 추산치가 마지막 값 하나로 덮어써지는 문제를 풀기 위해, <strong>고유 본체와 기간·역할·출처 이력 테이블을 분리하고 기원전(BC)·월일 미상 역사 날짜를 부호 정수 연도 + 정밀도 구조로 정규화</strong>했습니다.</p>
-              <p class="section-text">사건 하나를 열면 참여국 역할과 당시 각국 정상을 나란히 비교하고 그해 정세 지도, 3D 전투 순서, 인물 가계도·촌수, 체결 조약까지 이어 탐색할 수 있습니다. 또한 수기 등록에 5분 넘게 걸리던 작업을 줄이려고 원문 입력 보조 AI와 출처 근거 검색을 구축한 뒤, 실제 <strong>419개국 전수 대조 검증, 32문항 내장 검색 벤치마크, 1,571회 호출 감사 로그 분석</strong>을 통해 오연결·검색 누락·모델 강등 장애를 수치로 추적해 개선했습니다.</p>
+              <p class="section-text">실무 주력이던 <code>TypeScript(NestJS)</code>·<code>PHP</code>에 더해 <strong><code>Java 21 · Spring Boot · JPA</code> 백엔드와 <code>Python(FastAPI)</code> 기반 LLM·검색 처리</strong>를 깊이 다루고자 실제 데이터(사건 1,034건 · 국가 510개 · 인물 743명 · 사료/조약 단락 1,438건)를 적재해 운영·검증 중인 웹 아카이브입니다. 나라 영토·정당명·인물 직책처럼 시대에 따라 바뀌는 정보가 마지막 값 하나로 덮어써지지 않도록 기본 정보와 기간·출처별 이력 테이블을 나누고, 기본 <code>DATETIME</code>에 넣을 수 없는 기원전(BC) 연도와 월·일 미상 옛 날짜도 한 번에 기간 검색이 되도록 설계했습니다.</p>
+              <p class="section-text">사건 하나를 열면 당시 각국 정상 비교부터 그해 세계 지도, 3D 전투 진행 순서, 등장인물의 가계도·촌수, 관련 조약까지 이어서 볼 수 있습니다. 새 문서를 올릴 때 5분 넘게 걸리던 수기 연결을 줄이려고 원문 입력 보조 AI와 근거 문장 검색을 만든 뒤, <strong>등록된 419개국 전체 대조 검증, 32문항 검색 자동 채점, 1,571회 실제 호출 로그 분석</strong>으로 오연결·검색 누락·하위 모델 강등 버그를 직접 찾아 개선했습니다.</p>
 
               <div class="project-showcase">
                 <div class="showcase-tabs" role="tablist" aria-label="Papyrus 대표 화면 전환">
@@ -469,14 +469,14 @@
               </div>
 
               <ul class="section-list">
-                <li><strong>연도별 영토·전선 지도와 Three.js 3D·가계도 좌표 계산(단위 테스트 75건)</strong> — 고정 지역 모양(<code>GeoJSON</code>) 1회 저장 + 보유 기간 매핑(직접 통치 중복 차단·종주권 명도 구분)과 사건·조약 기간 교차 조회로 과거 영토와 전선을 그리고, <code>Three.js</code>로 구면 거리 비례 3D 지구본 곡선과 반복 전투 시간 높이 흐름도를 구현했습니다. 다중 재혼·사위/며느리·이복형제가 섞이는 가계도는 하위 자손 폭 역산 픽셀 공유와 친자녀 중심 X좌표 추출로 직접 구현해 <strong>75개 레이아웃 단위 테스트</strong>로 검증하고, MySQL 세대 묶음 조회(6회 이내)로 입양 복합 촌수까지 도출합니다.</li>
-                <li><strong>419개국 전수 대조 기반 입력 보조 AI(오연결 14→0건 · 토큰 90% 절감)와 한국어 서브토큰 BM25 검색(1순위 40.6%→78.1%)</strong> — 사건 1건 등록 시간을 <strong>5분+ → 약 40초</strong>로 줄이면서, 419개국 전수 점검으로 발견한 동명 과거 국가 오연결을 존속 기간·다단계 이름 검증으로 <strong>14건 → 0건</strong>으로 잡았습니다(확정 계승 892건 중 정답 누락 0건). 1,034건 인과 연결은 SQL 사전 압축(최대 60건 번호 선택)으로 <strong>토큰을 90% 이상 절감</strong>했고, 1,438개 사료·조약 단락 검색은 외부 형태소 서버 없이 <strong>한국어 앞 2~3글자 서브토큰 BM25를 직접 구현해 벡터 순위와 합산(RRF)</strong>하여 32문항 벤치마크 1순위 정답률을 <strong>40.6%(13/32) → 78.1%(25/32)</strong>로 높였습니다.</li>
-                <li><strong>1,571회 호출 감사 로그 기반 모델 강등 장애 해결(18.2% → 1.5%)과 운영·보안(단위 테스트 242건)</strong> — 감사 로그 분석을 통해 정수형 날짜 칸의 숫자 무한 생성 → 출력 토큰 절단 → HTTP 200 내 파싱 실패를 모델 장애로 오판해 하위 경량 모델로 강등시키던 버그를 찾아 ISO 문자열 파싱과 절단 분리로 <strong>강등 비율을 18.2%(12/66) → 1.5%(4/261)</strong>로 낮췄습니다. 일일 한도(60분)·분당 혼잡(90초) 원인별 쿨다운 라우터(전 모델 실패 4.9% 규칙 폴백)와 외부 대기 중 DB 커넥션 분리, <code>SHA-256</code> 감사 로그를 적용했습니다.</li>
+                <li><strong>연도별 세계 지도 · 3D 전투 흐름도와 선이 어긋나지 않는 가계도(테스트 75건)</strong> — 선택한 해의 영토와 전쟁·동맹선을 보여주는 지도는 지역 모양(<code>GeoJSON</code>) 한 번 저장에 보유 기간과 전쟁·조약 기간만 연결해 그렸고(<code>Leaflet</code>), 평면 지도에서 한 도시에 수십 개씩 겹치던 반복 전투는 <code>Three.js</code>로 바닥 지도 위에 발생 시점 높이로 쌓아 순서를 구분했습니다. 인물 클릭 시 펼쳐지는 가계도는 기성 트리 라이브러리가 지원하지 않는 재혼 배우자·사위/며느리 칸·이복형제 연결선을 맞추기 위해 손자녀 넓이를 합산한 픽셀 폭을 카드 칸과 SVG 선이 공유하게 직접 구현해 <strong>75개 테스트</strong>로 검증했습니다.</li>
+                <li><strong>원문 입력 보조 AI 검증(동명국 오연결 14→0건 · 토큰 90% 절감)과 근거 문장 검색(1순위 40.6%→78.1%)</strong> — 기사 한 단락으로 사건 초안을 채워 기존 DB의 국가·인물과 잇는 기능(등록 시간 <strong>5분+ → 약 40초</strong>)에서, 419개국 점검으로 발견한 ‘이름만 같은 옛날 나라와 현대 나라 오연결’을 존속 연도·다단계 이름 대조로 <strong>14건 → 0건</strong>으로 잡았습니다. 앞선 원인 사건 추천은 1,034건 중 시기가 겹치는 최대 60건만 DB에서 먼저 추려 번호만 고르게 해 <strong>입력 토큰을 90% 이상 줄였고</strong>, 1,438개 사료·조약 단락 검색은 형태소 서버 증설 없이 한국어 조사에 대응하는 앞 2~3글자 키워드 검색(BM25)을 직접 구현해 의미 검색과 합쳐 <strong>1순위 정답률을 40.6%(13/32) → 78.1%(25/32)</strong>로 높였습니다.</li>
+                <li><strong>1,571회 호출 로그에서 찾아낸 하위 모델 강등 버그 해결(18.2% → 1.5%)과 운영·보안(테스트 242건)</strong> — 17일간 쌓인 호출 로그를 분석하다 인물 초안에서 하위 경량 모델 응답이 18.2%로 높던 원인을 추적해, 정수형 연도 칸에 숫자가 끝없이 생성되며 잘린 JSON(HTTP 200 내 파싱 실패)을 자동 전환기가 모델 장애로 착각해 하위 모델로 넘기던 버그를 찾아 <strong>18.2%(12/66) → 1.5%(4/261)</strong>로 줄였습니다. 한도 소진 원인별 대기 시간 분리(60분/5분/90초)와 외부 대기 중 DB 커넥션 반납, 개인정보 가명 치환을 적용했습니다.</li>
               </ul>
 
               <div class="project-deepdive">
                 <div class="project-deepdive-head">
-                  <span class="project-deepdive-label">실측 데이터 검증 및 핵심 문제 해결 요약 (4개 주제)</span>
+                  <span class="project-deepdive-label">주요 기능과 문제 해결 과정 요약 (4개 주제)</span>
                   <div class="project-deepdive-actions">
                     <a class="project-pdf-link" href="/docs/taeyoung-papyrus-planning-doc.pdf" target="_blank" rel="noopener">서비스 기획서 (4p) ↗</a>
                     <a class="project-pdf-link" href="/docs/taeyoung-papyrus-portfolio.pdf" target="_blank" rel="noopener">포트폴리오 PDF (6p) ↗</a>
@@ -486,10 +486,10 @@
                   </div>
                 </div>
                 <div class="project-topic-grid">
-                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="country-globe"><span class="project-topic-num">01</span>연도별 지도 · 3D · 시계열 설계</button>
-                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="genealogy"><span class="project-topic-num">02</span>가계도 좌표 계산(75건 검증) · 촌수</button>
-                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="ai-verify"><span class="project-topic-num">03</span>입력 AI 검증 (오연결 14→0건 · 토큰 90%↓)</button>
-                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="ai-system"><span class="project-topic-num">04</span>근거 검색(41→78%) · 로그 장애 해결(18→1.5%)</button>
+                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="country-globe"><span class="project-topic-num">01</span>연도별 지도 · 3D 구현</button>
+                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="genealogy"><span class="project-topic-num">02</span>가계도와 촌수 계산 (75건 검증)</button>
+                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="ai-verify"><span class="project-topic-num">03</span>원문 입력 보조 AI (오연결 14→0건)</button>
+                  <button type="button" class="project-topic-chip" data-open-case="papyrus" data-case-tab="ai-system"><span class="project-topic-num">04</span>근거 검색 개선 · 호출 장애 해결</button>
                 </div>
               </div>
 
